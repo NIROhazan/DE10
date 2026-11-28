@@ -19,7 +19,7 @@ from concurrent.futures import ThreadPoolExecutor
 from load import load
 
 ROOT = "C:/DE10"
-QBIN = next((d for d in ("C:/altera_standard/25.1std/quartus/bin64", "C:/altera_lite/25.1std/quartus/bin64") if os.path.isdir(d)),
+QBIN = next((d for d in ("C:/altera_lite/25.1std/quartus/bin64", "C:/altera_standard/25.1std/quartus/bin64") if os.path.isdir(d)),
             "C:/altera_standard/25.1std/quartus/bin64")
 HERE = os.path.dirname(os.path.abspath(__file__)).replace("\\", "/")
 
