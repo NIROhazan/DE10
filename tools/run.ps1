@@ -24,10 +24,14 @@ if (-not $qs.Contains($Only)) { Write-Host "There is no $Only in tools\questions
 $q = $qs[$Only]
 $dl = if ($Deadline) { [datetime]::Parse($Deadline, $null, [Globalization.DateTimeStyles]::RoundtripKind).ToLocalTime() } else { $null }
 function Test-TimeUp {
+	# 2026-11-28: the lesson time is only a recommendation - never stop the student (students were stopped in
+	# week 6). The window title still shows the planned end.
 	if (-not $dl) { return $false }
 	$left = $dl - (Get-Date)
-	if ($left.TotalSeconds -le 0) { return $true }
-	$Host.UI.RawUI.WindowTitle = "$($q.Id) - {0:mm\:ss} left in this topic" -f $left
+	try {
+		if ($left.TotalSeconds -gt 0) { $Host.UI.RawUI.WindowTitle = "$($q.Id) - {0:hh\:mm\:ss} to the planned end" -f $left }
+		else { $Host.UI.RawUI.WindowTitle = "$($q.Id) - past the planned end, keep working" }
+	} catch { }
 	return $false
 }
 $sid = Get-StudentId

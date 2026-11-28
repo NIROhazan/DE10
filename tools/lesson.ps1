@@ -1,6 +1,7 @@
 # The lesson runner: weekN\LESSON.bat runs this in the week's folder (questions.txt, lesson.txt, sof\ are there).
 # No class clock: the lesson's time starts when the student types the student ID (lesson_start.txt), and lasts the
-# minutes of all the TOPIC lines of lesson.txt together. The topic times are only a recommendation. A menu shows the
+# minutes of all the TOPIC lines of lesson.txt together. All the times are only a recommendation: nothing stops the
+# student when they pass (since 2026-11-28). A menu shows the
 # questions of one topic at a time: left / right arrows = another topic, up / down = a question, Enter = open it -
 # only then is the board programmed (run.ps1).
 # Kept ASCII for PowerShell 5.1.
@@ -83,7 +84,6 @@ function Select-Question($default) {
 	$draw = $true
 	$ask = ""			# R pressed on this question: the next key confirms (Y) or cancels the reset
 	while ($true) {
-		if ((Get-Date) -ge $lessonEnd) { return "" }
 		if ($draw) {
 			$tp = $topics[$p]
 			Show-Plan $p @(((U "pick_topic") -f ($p + 1), $topics.Count, $tp.Name), ((U "lesson_end") -f ('{0:HH:mm}' -f $lessonEnd)), (U "pick_title")) Yellow
@@ -139,10 +139,7 @@ if ($back) {
 }
 $prefer = if ($First) { $First } else { "" }		# the question the menu stands on (-First, or the arrows in a question)
 while ($true) {
-	if ((Get-Date) -ge $lessonEnd) {
-		Show-Plan -1 @((U "over"), (U "over_en")) Green
-		exit 0
-	}
+	# 2026-11-28: no stop at $lessonEnd - the times are only a recommendation (students were stopped in week 6)
 	$def = if ($prefer -and $qs.Contains($prefer)) { $prefer } else { Default-Question }
 	$prefer = ""
 	$pick = Select-Question $def

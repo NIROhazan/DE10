@@ -11,7 +11,7 @@ step_head = שלב {0} מתוך {1}
 mine = הנתונים האישיים שלכם:
 foot = שימו את התשובה על המתגים ולחצו:
 foot_en = KEY0          PASS = correct (this screen moves on by itself)          Err = not yet, try again
-topic_end = השיעור נגמר בשעה {0}
+topic_end = זמן מומלץ לסיום: {0} (אפשר להמשיך לעבוד גם אחרי)
 nav = חץ שמאלה = לשלב הקודם        חץ ימינה = לשלב הבא (אפשר לדלג על שלב; את השלב האחרון צריך לפתור)
 nav_go = עוברים לשלב {0}...
 pass = כל הכבוד! עוברים לשלב הבא.
@@ -51,6 +51,6 @@ pick_keys = Right / Left = another topic     Up / Down = a question     Enter = 
 pick_topic = נושא {0} מתוך {1}: {2}
 reset_ask = להתחיל את שאלה {0} מחדש, מהשלב הראשון? ההתקדמות בשאלה תימחק. הקוד למודל שכבר קיבלתם נשאר.
 reset_ask_en = Y = yes, start it again          any other key = no
-lesson_end = הזמן של השיעור מתחיל כשמכניסים תעודת זהות, ונגמר בשעה {0}. הזמנים של הנושאים הם רק המלצה.
-welcome_back = ברוכים השבים! ההתקדמות נשמרה, והזמן ממשיך מהרגע שהכנסתם תעודת זהות.
+lesson_end = כל הזמנים הם רק המלצה (סיום מומלץ: {0}). אפשר להמשיך לעבוד גם אחרי - שום דבר לא נעצר.
+welcome_back = ברוכים השבים! ההתקדמות נשמרה.
 bits_en = a switch: up = 1, down = 0     (SW9 SW8 = 10: SW9 up, SW8 down)
