@@ -119,6 +119,11 @@ def slides(q, week):
     w = SLIDES.get(str(week))
     x = w and w["q"].get(q.id)
     deck = w and w["deck"]
+    if isinstance(x, dict) and "line" in x:	# slides in two lectures: the whole first line, e.g. "הרצאה 6, שקופית 4     הרצאה 7, שקופית 5"
+        if q.steps:
+            ls, f = q.steps[0]
+            q.steps[0] = ([x["line"]] + list(ls), f)
+        return
     if isinstance(x, dict):			# a question whose slides are in another lecture's deck: {"deck": ..., "s": ...}
         deck, x = x["deck"], x["s"]
     if not x or not q.steps:
