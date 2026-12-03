@@ -2,10 +2,10 @@
 # [Qnn] NAME | title | npub n [| steps n];  B: board;  Pk: printed for login numbers with pub = k;
 # with steps: Sk: the screen of step k (step 0 = login, in run.ps1);  without: L: question, F: answer format
 
-[Q01] DIV3NEXT | המחלק ב-3 משקופית 21 | npub 1 | steps 4 | flat
+[Q01] DIV3NEXT | המחלק ב-3 משקופית 13 בהרצאה 7 | npub 1 | steps 4 | flat
 B: the state = HEX1     SW1 SW0 = your answer   (LEDR1 LEDR0)     answer: SW1 SW0
-S1: הרצאה 6, שקופית 21
-S1: 1. פתחו את המצגת של הרצאה 6, בשקופית 21.
+S1: הרצאה 7, שקופית 13
+S1: 1. פתחו את המצגת של הרצאה 7, בשקופית 13.
 S1: המכונה לא בלוח ולא על המסך - רק בשקופית.
 S1: 2. כמה מצבים יש במכונה שבשקופית?
 S1: 1 = SW0 2 = SW1 3 = SW1+SW0
@@ -22,13 +22,13 @@ S3: אחרי כמה שעונים היא מגיעה למצב שמסומן בשק�
 S3: SW1 SW0 = your answer   (LEDR1 LEDR0)
 S3: 1 = SW0 2 = SW1 3 = SW1+SW0
 
-[Q02] ONEHOT17 | בינארי ואחד-חם משקופית 17 | npub 1 | steps 3 | flat
+[Q02] ONEHOT17 | בינארי ואחד-חם משקופית 11 בהרצאה 7 | npub 1 | steps 3 | flat
 B: binary code = SW9 SW8     one-hot code = LEDR3 LEDR2 LEDR1 LEDR0     HEX3 HEX2 HEX1 HEX0 = a one-hot code     answer: SW1 SW0
-S1: הרצאה 6, שקופית 17
+S1: הרצאה 7, שקופית 11
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 17: בקידוד אחד-חם, כמה ביטים שווים 1 בכל קוד?
+S1: 2. בשקופית 11 בהרצאה 7: בקידוד אחד-חם, כמה ביטים שווים 1 בכל קוד?
 S1: 1 = SW0 2 = SW1 3 = SW1+SW0 4 = SW2
-S2: קידוד מצבים של שקופית 17: בבינארי 2 ביטים, באחד-חם ביט לכל מצב.
+S2: קידוד מצבים של שקופית 11 בהרצאה 7: בבינארי 2 ביטים, באחד-חם ביט לכל מצב.
 S2: S0 = 00 / 0001     S1 = 01 / 0010     S2 = 10 / 0100     S3 = 11 / 1000
 S2: בלוח ממיר מקוד בינארי לקוד אחד-חם.
 S2: binary code = SW9 SW8     one-hot code = LEDR3 LEDR2 LEDR1 LEDR0
@@ -38,12 +38,12 @@ S2: SW1 SW0 = the binary code
 
 [Q03] D3AFTER | המחלק ב-3 אחרי כמה שעונים | npub 1 | steps 4 | flat
 B: S = SW9 SW8   (HEX3)     next state = HEX0     q = LEDR0     HEX1 = the number of clocks     answer: SW1 SW0
-S1: הרצאה 6, שקופית 21
+S1: הרצאה 7, שקופית 13
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 21: לאיזה מצב מגיע החץ שיוצא מהמצב הזה?
+S1: 2. בשקופית 13 בהרצאה 7: לאיזה מצב מגיע החץ שיוצא מהמצב הזה?
 S1: S1
 S1: S0 = all 0     S1 = SW0     S2 = SW1
-S2: המחלק ב-3 של שקופית 21. בלוח לוגיקת המצב הבא והיציאה שלו.
+S2: המחלק ב-3 של שקופית 13 בהרצאה 7. בלוח לוגיקת המצב הבא והיציאה שלו.
 S2: S0 -> S1 -> S2 -> S0     q = 1 in S0
 S2: S = SW9 SW8   (HEX3)     next state = HEX0     q = LEDR0
 S2: HEX1 = the number of clocks
@@ -61,7 +61,7 @@ S3: כבויה - השאירו למטה.
 
 [Q04] D3RESET | המחלק ב-3 והאיפוס | npub 1 | steps 3 | flat
 B: state bits = SW9 SW8     reset = SW7     q = LEDR2     next state bits = LEDR1 LEDR0     the state to set = HEX3     reset = HEX0     answer: SW1 SW0
-S1: המחלק ב-3 של שקופית 21, עם האיפוס. בלוח לוגיקת המצב הבא והיציאה שלו.
+S1: המחלק ב-3 של שקופית 13 בהרצאה 7, עם האיפוס. בלוח לוגיקת המצב הבא והיציאה שלו.
 S1: if (reset) state <= S0;     S0 -> S1 -> S2 -> S0     q = 1 in S0
 S1: S0 = 00     S1 = 01     S2 = 10
 S1: state bits = SW9 SW8     reset = SW7     q = LEDR2     next state bits = LEDR1 LEDR0
@@ -81,11 +81,11 @@ S2: SW1 SW0 = next state bits
 
 [Q05] D3EQ | משוואה של המחלק ב-3 | npub 1 | steps 4 | flat
 B: S1 S0 = SW9 SW8     q = LEDR2     S'1 = LEDR1     S'0 = LEDR0     HEX0 = the LED to study (LEDR0, LEDR1 or LEDR2)     answer: SW3..SW0
-S1: הרצאה 6, שקופיות 5-6 ו-21
+S1: הרצאה 6, שקופיות 4-5     הרצאה 7, שקופית 13
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 6: באיזה שלב של התהליך כותבים משוואות בוליאניות?
+S1: 2. בשקופית 5: באיזה שלב של התהליך כותבים משוואות בוליאניות?
 S1: 1 = SW0 2 = SW1 3 = SW1+SW0 4 = SW2 5 = SW2+SW0 6 = SW2+SW1 7 = SW2+SW1+SW0
-S2: שלבי התכנון של שקופית 5 על המחלק ב-3 של שקופית 21: מהטבלה המקודדת למשוואה.
+S2: שלבי התכנון של שקופית 4 על המחלק ב-3 של שקופית 13 בהרצאה 7: מהטבלה המקודדת למשוואה.
 S2: S0 = 00     S1 = 01     S2 = 10     11 = default -> S0
 S2: S1 S0 = SW9 SW8     q = LEDR2     S'1 = LEDR1     S'0 = LEDR0
 S2: HEX0 = the LED to study (LEDR0, LEDR1 or LEDR2)
@@ -99,9 +99,9 @@ S3: ~S1 & S0 = all 0     ~S1 & ~S0 = SW0     S1 & ~S0 = SW1     S1 ^ S0 = SW1+SW
 
 [Q06] FFCOUNT | כמה דלגלגים? | npub 1 | steps 4 | flat
 B: the number of states = HEX1 HEX0     answer: SW4..SW0
-S1: הרצאה 6, שקופית 17
+S1: הרצאה 7, שקופית 11
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 17: איזה קידוד צריך יותר דלגלגים?
+S1: 2. בשקופית 11 בהרצאה 7: איזה קידוד צריך יותר דלגלגים?
 S1: 1 - בינארי     2 - אחד-חם
 S1: 1 = SW0 2 = SW1
 S2: בתצוגה מספר המצבים של מכונה. כמה דלגלגים צריך בקידוד אחד-חם (ביט לכל מצב)?
@@ -111,9 +111,9 @@ S3: 1 = SW0 2 = SW1 3 = SW1+SW0 4 = SW2
 
 [Q07] DIVN | מחלק ב-N | npub 1 | steps 5 | flat
 B: S = SW9 SW8 SW7 SW6   (HEX3)     next state = HEX0     q = LEDR0     answer: SW3..SW0
-S1: הרצאה 6, שקופית 21
+S1: הרצאה 7, שקופית 13
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 21: המכונה עוברת חץ אחד בכל שעון. אחרי כמה שעונים היא חוזרת למצב שממנו התחילה?
+S1: 2. בשקופית 13 בהרצאה 7: המכונה עוברת חץ אחד בכל שעון. אחרי כמה שעונים היא חוזרת למצב שממנו התחילה?
 S1: 1 = SW0 2 = SW1 3 = SW1+SW0 4 = SW2
 S2: בלוח הלוגיקה של מחלק תדר, בלי כניסות: המצב הנוכחי על המתגים, המצב הבא בתצוגה.
 S2: S = SW9 SW8 SW7 SW6   (HEX3)     next state = HEX0
@@ -130,9 +130,9 @@ S4: 1 = SW0 2 = SW1 3 = SW1+SW0 4 = SW2
 
 [Q08] RHO | שובל ומחזור | npub 1 | steps 5 | flat
 B: S = SW9 SW8 SW7   (HEX3)     next state = HEX0     answer: SW3..SW0
-S1: הרצאה 6, שקופיות 2-4
+S1: הרצאה 6, שקופית 2     הרצאה 7, שקופיות 15-16
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 3: המצב הבא נקבע לפי המצב הנוכחי ולפי מה?
+S1: 2. בשקופית 15 בהרצאה 7: המצב הבא נקבע לפי המצב הנוכחי ולפי מה?
 S1: 1 - הכניסות     2 - היציאות     3 - השעון בלבד
 S1: 1 = SW0 2 = SW1 3 = SW1+SW0
 S2: בלוח הלוגיקה של מכונה בלי כניסות: המצב הנוכחי על המתגים, המצב הבא בתצוגה.
@@ -150,9 +150,9 @@ S4: 1 = SW0 2 = SW1 3 = SW1+SW0 4 = SW2 5 = SW2+SW0
 
 [Q09] NEXT2 | טבלת מעברים של שני מצבים | npub 1 | steps 4 | flat
 B: S = SW9     a = SW8     next state = LEDR0     answer: SW3..SW0
-S1: הרצאה 6, שקופיות 5 ו-11
+S1: הרצאה 6, שקופית 4     הרצאה 7, שקופית 5
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 11: כמה שורות יש בטבלת המעברים?
+S1: 2. בשקופית 5 בהרצאה 7: כמה שורות יש בטבלת המעברים?
 S1: 1 = SW0 2 = SW1 3 = SW1+SW0 4 = SW2 5 = SW2+SW0 6 = SW2+SW1 7 = SW2+SW1+SW0 8 = SW3
 S2: בלוח הלוגיקה של מכונה עם שני מצבים: המצב והכניסה על המתגים, המצב הבא בנורה.
 S2: S = SW9     a = SW8     next state = LEDR0
@@ -164,9 +164,9 @@ S3: 1 = SW0 2 = SW1 3 = SW1+SW0 4 = SW2
 
 [Q10] NEXTEQ | משוואת המצב הבא | npub 1 | steps 5 | flat
 B: S = SW9     a = SW8     next state = LEDR0     answer: SW3..SW0
-S1: הרצאה 6, שקופיות 11-12
+S1: הרצאה 7, שקופיות 5-6
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 12: מה הקוד של המצב הזה?
+S1: 2. בשקופית 6 בהרצאה 7: מה הקוד של המצב הזה?
 S1: S2
 S1: SW1 SW0 = the code
 S2: בלוח הלוגיקה של מכונה עם שני מצבים: המצב והכניסה על המתגים, המצב הבא בנורה.
@@ -184,9 +184,9 @@ S4: ~S = SW2     S | a = SW2+SW0     ~S & a = SW2+SW1     S | ~a = SW2+SW1+SW0
 
 [Q11] OUTTAB | טבלת יציאות של מכונת מור | npub 1 | steps 4 | flat
 B: S1 S0 = SW9 SW8   (HEX3)     Y1 Y0 = LEDR1 LEDR0     answer: SW3..SW0
-S1: הרצאה 6, שקופית 13
+S1: הרצאה 7, שקופית 7
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 13: מה הקוד של הצבע הצהוב?
+S1: 2. בשקופית 7 בהרצאה 7: מה הקוד של הצבע הצהוב?
 S1: SW1 SW0 = the code
 S2: בלוח לוגיקת היציאה של מכונת מור עם 4 מצבים: המצב על המתגים, היציאות בנורות.
 S2: S1 S0 = SW9 SW8   (HEX3)     Y1 Y0 = LEDR1 LEDR0
@@ -201,9 +201,9 @@ S3: S = 00 -> SW0     01 -> SW1     10 -> SW2     11 -> SW3
 
 [Q12] MOOREMEALY | מור או מילי? | npub 1 | steps 4 | flat
 B: S = SW9 SW8 SW7   (HEX3)     a = SW6     y = LEDR0     answer: SW3..SW0
-S1: הרצאה 6, שקופיות 3-4
+S1: הרצאה 7, שקופיות 15-16
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 4: באיזו מכונה היציאות תלויות רק במצב הנוכחי?
+S1: 2. בשקופית 16 בהרצאה 7: באיזו מכונה היציאות תלויות רק במצב הנוכחי?
 S1: 1 - מור     2 - מילי
 S1: 1 = SW0 2 = SW1
 S2: בלוח לוגיקת היציאה של מכונה עם 8 מצבים: המצב והכניסה על המתגים, היציאה בנורה.
@@ -218,9 +218,9 @@ S3: 1 = SW0 2 = SW1 3 = SW1+SW0 4 = SW2 5 = SW2+SW0 6 = SW2+SW1 7 = SW2+SW1+SW0 
 
 [Q13] STATEDIAG | דיאגרמת מצבים של 4 מצבים | npub 1 | steps 6 | flat
 B: S1 S0 = SW9 SW8   (HEX3)     a = SW7     next state = HEX0     answer: SW3..SW0
-S1: הרצאה 6, שקופית 10
+S1: הרצאה 7, שקופית 4
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 10: מה מצייר חץ (קשת) בדיאגרמה?
+S1: 2. בשקופית 4 בהרצאה 7: מה מצייר חץ (קשת) בדיאגרמה?
 S1: 1 - מצב     2 - מעבר     3 - יציאה
 S1: 1 = SW0 2 = SW1 3 = SW1+SW0
 S2: בלוח הלוגיקה של מכונה עם 4 מצבים וכניסה אחת: המצב והכניסה על המתגים, המצב הבא בתצוגה. ציירו את הדיאגרמה.
@@ -262,9 +262,9 @@ S5: SW3 SW2 = next when a = 0     SW1 SW0 = next when a = 1     (binary)
 
 [Q14] SHORTEST | הדרך הקצרה ביותר | npub 1 | steps 3 | flat
 B: S1 S0 = SW9 SW8   (HEX3)     a = SW7     next state = HEX0     answer: SW3..SW0
-S1: הרצאה 6, שקופית 10
+S1: הרצאה 7, שקופית 4
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 10: באיזה צבע הרמזור הזה במצב שבשקופית?
+S1: 2. בשקופית 4 בהרצאה 7: באיזה צבע הרמזור הזה במצב שבשקופית?
 S1: LA
 S1: 1 - ירוק     2 - צהוב     3 - אדום
 S1: 1 = SW0 2 = SW1 3 = SW1+SW0
@@ -277,9 +277,9 @@ S2: 1 = SW0 2 = SW1 3 = SW1+SW0 4 = SW2
 
 [Q15] UNREACH | מצב שאי אפשר להגיע אליו | npub 1 | steps 4 | flat
 B: S1 S0 = SW9 SW8   (HEX3)     a = SW7     next state = HEX0     answer: SW3..SW0
-S1: הרצאה 6, שקופית 10
+S1: הרצאה 7, שקופית 4
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 10: במכונת מור, איפה כתובות היציאות?
+S1: 2. בשקופית 4 בהרצאה 7: במכונת מור, איפה כתובות היציאות?
 S1: 1 - על החצים     2 - בתוך כל מצב     3 - מתחת לדיאגרמה
 S1: 1 = SW0 2 = SW1 3 = SW1+SW0
 S2: בלוח הלוגיקה של מכונה עם 4 מצבים וכניסה אחת: המצב והכניסה על המתגים, המצב הבא בתצוגה.
@@ -297,9 +297,9 @@ S3: S0 = all 0     S1 = SW0     S2 = SW1     S3 = SW1+SW0
 
 [Q16] TRAP | מצב מלכודת | npub 1 | steps 4 | flat
 B: S1 S0 = SW9 SW8   (HEX3)     a = SW7     next state = HEX0     answer: SW3..SW0
-S1: הרצאה 6, שקופית 10
+S1: הרצאה 7, שקופית 4
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 10: באיזה צבע הרמזור הזה במצב שבשקופית?
+S1: 2. בשקופית 4 בהרצאה 7: באיזה צבע הרמזור הזה במצב שבשקופית?
 S1: LB
 S1: 1 - ירוק     2 - צהוב     3 - אדום
 S1: 1 = SW0 2 = SW1 3 = SW1+SW0
@@ -327,12 +327,12 @@ S3: binary = all 0     one-hot = SW0     Gray = SW1
 
 [Q18] TLNEXT | טבלת המעברים של הרמזור | npub 1 | steps 4 | flat
 B: S1 S0 = SW9 SW8     TA = SW7     TB = SW6     S'1 S'0 = LEDR1 LEDR0     the state to set = HEX3     TA = HEX1     TB = HEX0     answer: SW1 SW0
-S1: הרצאה 6, שקופיות 11-12
+S1: הרצאה 7, שקופיות 5-6
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 12: מה המצב הבא בשורה הזו?
+S1: 2. בשקופית 6 בהרצאה 7: מה המצב הבא בשורה הזו?
 S1: S = S0     TA = 0
 S1: S0 = all 0     S1 = SW0     S2 = SW1     S3 = SW1+SW0
-S2: בקר הרמזור, טבלת המעברים המקודדת של שקופיות 11-12. בלוח לוגיקת המצב הבא שלו.
+S2: בקר הרמזור, טבלת המעברים המקודדת של שקופיות 5-6 בהרצאה 7. בלוח לוגיקת המצב הבא שלו.
 S2: S0 = 00     S1 = 01     S2 = 10     S3 = 11
 S2: S1 S0 = SW9 SW8     TA = SW7     TB = SW6     S'1 S'0 = LEDR1 LEDR0
 S2: the state to set = HEX3     TA = HEX1     TB = HEX0
@@ -348,13 +348,13 @@ S3: עוברת - השאירו למטה.
 
 [Q19] TLOUT | טבלת היציאות של הרמזור | npub 1 | steps 4 | flat
 B: S1 S0 = SW9 SW8     LA1 LA0 = LEDR3 LEDR2     LB1 LB0 = LEDR1 LEDR0     HEX3 = the state to set     answer: SW1 SW0
-S1: הרצאה 6, שקופית 13
+S1: הרצאה 7, שקופית 7
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 13: באיזה צבע הרמזור במצב הזה?
+S1: 2. בשקופית 7 בהרצאה 7: באיזה צבע הרמזור במצב הזה?
 S1: S2     LB = ?
 S1: 1 - ירוק     2 - צהוב     3 - אדום
 S1: 1 = SW0 2 = SW1 3 = SW1+SW0
-S2: בקר הרמזור, טבלת היציאות של שקופית 13. בלוח לוגיקת היציאה שלו, וכל רמזור בשני ביטים.
+S2: בקר הרמזור, טבלת היציאות של שקופית 7 בהרצאה 7. בלוח לוגיקת היציאה שלו, וכל רמזור בשני ביטים.
 S2: S0 = 00     S1 = 01     S2 = 10     S3 = 11
 S2: green = 00     yellow = 01     red = 10
 S2: S1 S0 = SW9 SW8     LA1 LA0 = LEDR3 LEDR2     LB1 LB0 = LEDR1 LEDR0
@@ -369,14 +369,14 @@ S3: HEX3 = the state to set
 S3: LB = ?
 S3: green = all 0     yellow = SW0     red = SW1
 
-[Q20] TL1HOT | הרמזור באחד-חם משקופית 18 | npub 1 | steps 4 | flat
+[Q20] TL1HOT | הרמזור באחד-חם משקופית 12 בהרצאה 7 | npub 1 | steps 4 | flat
 B: S3 S2 S1 S0 = SW9 SW8 SW7 SW6   (one-hot)     TA = SW5     TB = SW4     S'3 S'2 S'1 S'0 = LEDR3 LEDR2 LEDR1 LEDR0     the state to set = HEX3     TA = HEX1     TB = HEX0     answer: SW3..SW0
-S1: הרצאה 6, שקופית 18
+S1: הרצאה 7, שקופית 12
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 18: מה הקוד אחד-חם של המצב הזה?
+S1: 2. בשקופית 12 בהרצאה 7: מה הקוד אחד-חם של המצב הזה?
 S1: S2
 S1: SW3 SW2 SW1 SW0 = the code
-S2: בקר הרמזור בקידוד אחד-חם, הטבלה של שקופית 18. בלוח לוגיקת המצב הבא שלו.
+S2: בקר הרמזור בקידוד אחד-חם, הטבלה של שקופית 12 בהרצאה 7. בלוח לוגיקת המצב הבא שלו.
 S2: S0 = 0001     S1 = 0010     S2 = 0100     S3 = 1000
 S2: S3 S2 S1 S0 = SW9 SW8 SW7 SW6   (one-hot)     TA = SW5     TB = SW4     S'3 S'2 S'1 S'0 = LEDR3 LEDR2 LEDR1 LEDR0
 S2: the state to set = HEX3     TA = HEX1     TB = HEX0
@@ -390,12 +390,12 @@ S3: S0 = all 0     S1 = SW0     S2 = SW1     S3 = SW1+SW0
 
 [Q21] TLSTAY | חץ לעצמו בדיאגרמת הרמזור | npub 1 | steps 4 | flat
 B: S1 S0 = SW9 SW8     TA = SW7     TB = SW6     next state = HEX0     HEX3 = the state to set     lights = LEDR7..5, LEDR2..0     answer: SW1 SW0
-S1: הרצאה 6, שקופית 10
+S1: הרצאה 7, שקופית 4
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 10: מה כתוב ליד החץ שנכנס למצב?
+S1: 2. בשקופית 4 בהרצאה 7: מה כתוב ליד החץ שנכנס למצב?
 S1: 1 - שעון     2 - איפוס     3 - חיישן
 S1: 1 = SW0 2 = SW1 3 = SW1+SW0
-S2: בקר הרמזור, דיאגרמת המעברים של שקופית 10. בלוח לוגיקת המצב הבא שלו.
+S2: בקר הרמזור, דיאגרמת המעברים של שקופית 4 בהרצאה 7. בלוח לוגיקת המצב הבא שלו.
 S2: S0 = 00     S1 = 01     S2 = 10     S3 = 11
 S2: S1 S0 = SW9 SW8     TA = SW7     TB = SW6     next state = HEX0
 S2: HEX3 = the state to set
@@ -408,14 +408,14 @@ S3: S1 S0 = SW9 SW8     TA = SW7     TB = SW6     next state = HEX0
 S3: HEX3 = the state to set
 S3: none = all 0     TA = SW0     TB = SW1
 
-[Q22] TLOUTBIT | משוואת יציאה משקופיות 13-14 | npub 1 | steps 4 | flat
+[Q22] TLOUTBIT | משוואת יציאה משקופיות 7-8 בהרצאה 7 | npub 1 | steps 4 | flat
 B: S1 S0 = SW9 SW8     LA1 LA0 = LEDR3 LEDR2     LB1 LB0 = LEDR1 LEDR0     HEX1 = the street (A or b)     HEX0 = the bit (1 or 0)     answer: SW3..SW0
-S1: הרצאה 6, שקופיות 13-14
+S1: הרצאה 7, שקופיות 7-8
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 14: מה המשוואה של היציאה הזו?
+S1: 2. בשקופית 8 בהרצאה 7: מה המשוואה של היציאה הזו?
 S1: LA1 = ?
 S1: S0 = all 0     S1 = SW0     S1 S0 = SW1
-S2: בקר הרמזור, טבלת היציאות ומשוואות היציאה של שקופיות 13-14. בלוח לוגיקת היציאה שלו.
+S2: בקר הרמזור, טבלת היציאות ומשוואות היציאה של שקופיות 7-8 בהרצאה 7. בלוח לוגיקת היציאה שלו.
 S2: S0 = 00     S1 = 01     S2 = 10     S3 = 11
 S2: green = 00     yellow = 01     red = 10
 S2: S1 S0 = SW9 SW8     LA1 LA0 = LEDR3 LEDR2     LB1 LB0 = LEDR1 LEDR0
@@ -430,13 +430,13 @@ S3: S1 = all 0     ~S1 = SW0     ~S1 & S0 = SW1     S1 & S0 = SW1+SW0
 
 [Q23] TLTRACE | שני שעונים ברמזור | npub 1 | steps 4 | flat
 B: S1 S0 = SW9 SW8     TA = SW7     TB = SW6     next state = HEX2     the start state = HEX3     TA = HEX1     TB = HEX0     answer: SW1 SW0
-S1: הרצאה 6, שקופיות 15-16
+S1: הרצאה 7, שקופיות 9-10
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 16: באיזה מחזור המצב הנוכחי משתנה בפעם הראשונה ל:
+S1: 2. בשקופית 10 בהרצאה 7: באיזה מחזור המצב הנוכחי משתנה בפעם הראשונה ל:
 S1: S = S1
 S1: Cycle = ?
 S1: 1 = SW0 2 = SW1 3 = SW1+SW0 4 = SW2 5 = SW2+SW0 6 = SW2+SW1 7 = SW2+SW1+SW0 8 = SW3 9 = SW3+SW0 10 = SW3+SW1
-S2: בקר הרמזור, דיאגרמת הזמנים של שקופיות 15-16. בלוח לוגיקת המצב הבא שלו.
+S2: בקר הרמזור, דיאגרמת הזמנים של שקופיות 9-10 בהרצאה 7. בלוח לוגיקת המצב הבא שלו.
 S2: S0 = 00     S1 = 01     S2 = 10     S3 = 11
 S2: S1 S0 = SW9 SW8     TA = SW7     TB = SW6     next state = HEX2
 S2: the start state = HEX3     TA = HEX1     TB = HEX0
@@ -451,11 +451,11 @@ S3: S0 = all 0     S1 = SW0     S2 = SW1     S3 = SW1+SW0
 
 [Q24] TLWAIT | מתי יהיה ירוק? | npub 1 | steps 4 | flat
 B: S1 S0 = SW9 SW8     TA = SW7     TB = SW6     next state = HEX0     HEX3 = the start state     HEX1 = the street (A or b)     lights = LEDR7..5, LEDR2..0     answer: SW1 SW0
-S1: הרצאה 6, שקופיות 8-10
+S1: הרצאה 7, שקופיות 2-4
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 9: כמה כניסות יש לבקר?
+S1: 2. בשקופית 3 בהרצאה 7: כמה כניסות יש לבקר?
 S1: 1 = SW0 2 = SW1 3 = SW1+SW0 4 = SW2 5 = SW2+SW0 6 = SW2+SW1
-S2: בקר הרמזור של שקופיות 8-10. בלוח לוגיקת המצב הבא והיציאות שלו.
+S2: בקר הרמזור של שקופיות 2-4 בהרצאה 7. בלוח לוגיקת המצב הבא והיציאות שלו.
 S2: S0 = 00     S1 = 01     S2 = 10     S3 = 11
 S2: S1 S0 = SW9 SW8     TA = SW7     TB = SW6     next state = HEX0
 S2: HEX3 = the start state     HEX1 = the street (A or b)
@@ -473,9 +473,9 @@ S3: 1 = SW0 2 = SW1 3 = SW1+SW0
 
 [Q25] TRAFFIC | בקר הרמזור | npub 1 | steps 4 | flat
 B: S = SW9 SW8 SW7   (HEX3)     next state = HEX0     TA, TB = SW6, SW5 (in some order)     lights = LEDR7..5, LEDR2..0     answer: SW3..SW0
-S1: הרצאה 6, שקופיות 8-12
+S1: הרצאה 7, שקופיות 2-6
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 9: כמה יציאות יש לבקר?
+S1: 2. בשקופית 3 בהרצאה 7: כמה יציאות יש לבקר?
 S1: 1 = SW0 2 = SW1 3 = SW1+SW0 4 = SW2 5 = SW2+SW0 6 = SW2+SW1
 S2: בלוח הלוגיקה של בקר הרמזור מההרצאה, עם כמה מצבים לצהוב: המצב והחיישנים על המתגים, המצב הבא בתצוגה.
 S2: S = SW9 SW8 SW7   (HEX3)     next state = HEX0
@@ -495,9 +495,9 @@ S3: 1 = SW0 2 = SW1 3 = SW1+SW0
 
 [Q26] TLCYCLE | מחזור שלם של הרמזור | npub 1 | steps 6 | flat
 B: S = SW9 SW8 SW7   (HEX3)     next state = HEX0     TA = SW6     TB = SW5     lights = LEDR7..5, LEDR2..0     answer: SW3..SW0
-S1: הרצאה 6, שקופיות 10-12
+S1: הרצאה 7, שקופיות 4-6
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 11: לכמה מצבים יש שתי שורות בטבלה (המעבר תלוי בחיישן)?
+S1: 2. בשקופית 5 בהרצאה 7: לכמה מצבים יש שתי שורות בטבלה (המעבר תלוי בחיישן)?
 S1: 1 = SW0 2 = SW1 3 = SW1+SW0 4 = SW2
 S2: בלוח הלוגיקה של בקר הרמזור, אבל הצהוב של כל רחוב נמשך זמן אחר. המצב והחיישנים על המתגים, המצב הבא בתצוגה.
 S2: S = SW9 SW8 SW7   (HEX3)     next state = HEX0
@@ -521,12 +521,12 @@ S5: 1 = SW0 2 = SW1 3 = SW1+SW0
 
 [Q27] TRAFFICRESET | מצב האיפוס של הרמזור | npub 1 | steps 4 | flat
 B: S1 S0 = SW9 SW8   (HEX3)     next state = HEX0     TA, TB = SW7, SW6 (in some order)     lights = LEDR7..5, LEDR2..0     answer: SW3..SW0
-S1: הרצאה 6, שקופית 12
+S1: הרצאה 7, שקופית 6
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 12: מה הקוד של המצב הזה?
+S1: 2. בשקופית 6 בהרצאה 7: מה הקוד של המצב הזה?
 S1: S3
 S1: SW1 SW0 = the code
-S2: בלוח הלוגיקה של בקר הרמזור, אבל הקידוד של המצבים אולי שונה משקופית 12.
+S2: בלוח הלוגיקה של בקר הרמזור, אבל הקידוד של המצבים אולי שונה משקופית 6 בהרצאה 7.
 S2: אחרי איפוס אוגר המצב מכיל 00. מה מראה אז הרמזור של הרחוב הראשון?
 S2: S1 S0 = SW9 SW8 = 00
 S2: LA:  green = LEDR7   yellow = LEDR6   red = LEDR5
@@ -541,9 +541,9 @@ S3: SW7 = all 0     SW6 = SW0
 
 [Q28] TLPOLARITY | חיישן פעיל בנמוך | npub 1 | steps 5 | flat
 B: S1 S0 = SW9 SW8   (HEX3)     next state = HEX0     TA = SW7     TB = SW6     lights = LEDR7..5, LEDR2..0     answer: SW3..SW0
-S1: הרצאה 6, שקופיות 8-11
+S1: הרצאה 7, שקופיות 2-5
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 8: מתי החיישן שווה 1?
+S1: 2. בשקופית 2 בהרצאה 7: מתי החיישן שווה 1?
 S1: TA
 S1: 1 - כשיש תנועה     2 - כשאין תנועה
 S1: 1 = SW0 2 = SW1
@@ -575,9 +575,9 @@ S4: A green forever = all 0     B green forever = SW0     full cycle = SW1
 
 [Q29] LIGHTCODE | קידוד הצבעים | npub 1 | steps 5 | flat
 B: S1 S0 = SW9 SW8   (HEX3)     LA1 LA0 = LEDR3 LEDR2     LB1 LB0 = LEDR1 LEDR0     answer: SW1 SW0
-S1: הרצאה 6, שקופית 13
+S1: הרצאה 7, שקופית 7
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 13: מה הקוד של הצבע האדום?
+S1: 2. בשקופית 7 בהרצאה 7: מה הקוד של הצבע האדום?
 S1: SW1 SW0 = the code
 S2: בלוח לוגיקת היציאה של בקר הרמזור: המצב על המתגים, וכל רמזור בשני ביטים.
 S2: S1 S0 = SW9 SW8   (HEX3)     LA1 LA0 = LEDR3 LEDR2     LB1 LB0 = LEDR1 LEDR0
@@ -593,12 +593,12 @@ S4: S1: LA yellow     S = 1     SW1 SW0 = LA1 LA0
 
 [Q30] TLOUTEQ | משוואת יציאה של הרמזור | npub 1 | steps 5 | flat
 B: S1 S0 = SW9 SW8   (HEX3)     lights = LEDR7..5, LEDR2..0     answer: SW3..SW0
-S1: הרצאה 6, שקופיות 13-14
+S1: הרצאה 7, שקופיות 7-8
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 14: מה המשוואה של היציאה הזו?
+S1: 2. בשקופית 8 בהרצאה 7: מה המשוואה של היציאה הזו?
 S1: LB1 = ?
 S1: S1 = all 0     S1' = SW0     S0 = SW1
-S2: בלוח לוגיקת היציאה של בקר הרמזור בקידוד בינארי, אבל לא בקידוד של שקופית 13. קוד המצב על המתגים.
+S2: בלוח לוגיקת היציאה של בקר הרמזור בקידוד בינארי, אבל לא בקידוד של שקופית 7 בהרצאה 7. קוד המצב על המתגים.
 S2: S1 S0 = SW9 SW8   (HEX3)
 S2: LA:  green = LEDR7   yellow = LEDR6   red = LEDR5
 S2: LB:  green = LEDR2   yellow = LEDR1   red = LEDR0
@@ -621,9 +621,9 @@ S4: ~S0 = SW1+SW0     S1 ^ S0 = SW2     ~(S1 ^ S0) = SW2+SW0
 
 [Q31] ONEHOT | קידוד אחד-חם של הרמזור | npub 1 | steps 5 | flat
 B: state bits = SW9 SW8 SW7 SW6   (one-hot)     next state bits = LEDR3 LEDR2 LEDR1 LEDR0     TA = SW5     TB = SW4     LA:  green = LEDR7   yellow = LEDR6   red = LEDR5     answer: SW1 SW0
-S1: הרצאה 6, שקופיות 17-18
+S1: הרצאה 7, שקופיות 11-12
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 18: כמה ביטים יש בכל קוד אחד-חם?
+S1: 2. בשקופית 12 בהרצאה 7: כמה ביטים יש בכל קוד אחד-חם?
 S1: 1 = SW0 2 = SW1 3 = SW1+SW0 4 = SW2 5 = SW2+SW0 6 = SW2+SW1 7 = SW2+SW1+SW0 8 = SW3
 S2: בלוח הלוגיקה של בקר הרמזור בקידוד אחד-חם: ביט לכל מצב, ובדיוק אחד למעלה. סדר הביטים נסתר.
 S2: state bits = SW9 SW8 SW7 SW6   (one-hot)     next state bits = LEDR3 LEDR2 LEDR1 LEDR0
@@ -656,12 +656,12 @@ S4: SW6 = all 0     SW7 = SW0     SW8 = SW1     SW9 = SW1+SW0
 
 [Q32] TRAFFICBUG | מעבר שגוי ברמזור | npub 1 | steps 4 | flat
 B: S1 S0 = SW9 SW8   (HEX3)     next state = HEX0     TA = SW7     TB = SW6     answer: SW3..SW0
-S1: הרצאה 6, שקופית 10
+S1: הרצאה 7, שקופית 4
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 10: מה כתוב בתוך המצב, מתחת לשם שלו?
+S1: 2. בשקופית 4 בהרצאה 7: מה כתוב בתוך המצב, מתחת לשם שלו?
 S1: 1 - הצבעים של שני הרמזורים     2 - החיישנים     3 - הקוד הבינארי
 S1: 1 = SW0 2 = SW1 3 = SW1+SW0
-S2: בלוח לוגיקת המצב הבא של בקר הרמזור, אבל מעבר אחד שונה משקופית 10:
+S2: בלוח לוגיקת המצב הבא של בקר הרמזור, אבל מעבר אחד שונה משקופית 4 בהרצאה 7:
 S2: S0: TA -> S0, else S1
 S2: S1 -> S2
 S2: S2: TB -> S2, else S3
@@ -675,9 +675,9 @@ S3: S1 S0 = SW9 SW8   (HEX3)     next state = HEX0
 S3: TA = SW7     TB = SW6
 S3: S0 = all 0     S1 = SW0     S2 = SW1     S3 = SW1+SW0
 
-[Q33] MOORE01 | גלאי המור משקופית 23 | npub 1 | steps 3 | flat
+[Q33] MOORE01 | גלאי המור משקופית 25 בהרצאה 7 | npub 1 | steps 3 | flat
 B: state bits = SW9 SW8     a = SW7     smile = LEDR2     next state bits = LEDR1 LEDR0     the state to set = HEX3     a = HEX0     answer: SW1 SW0
-S1: גלאי הרצף של מור של שקופית 23. בלוח הלוגיקה שלו.
+S1: גלאי הרצף של מור של שקופית 25 בהרצאה 7. בלוח הלוגיקה שלו.
 S1: typedef enum logic [1:0] {S0, S1, S2}     assign smile = (state == S2);
 S1: S0 = 00     S1 = 01     S2 = 10
 S1: state bits = SW9 SW8     a = SW7     smile = LEDR2     next state bits = LEDR1 LEDR0
@@ -693,9 +693,9 @@ S2: state bits = SW9 SW8     a = SW7     smile = LEDR2     next state bits = LED
 S2: the state to set = HEX3     a = HEX0
 S2: S0 = all 0     S1 = SW0     S2 = SW1
 
-[Q34] MEALY01 | גלאי המילי משקופית 25 | npub 1 | steps 3 | flat
+[Q34] MEALY01 | גלאי המילי משקופית 26 בהרצאה 7 | npub 1 | steps 3 | flat
 B: state = SW9     a = SW8     smile = LEDR1     next state = LEDR0     the state to set = HEX3     a = HEX0     answer: SW0
-S1: גלאי הרצף של מילי של שקופית 25. בלוח הלוגיקה שלו.
+S1: גלאי הרצף של מילי של שקופית 26 בהרצאה 7. בלוח הלוגיקה שלו.
 S1: typedef enum logic {S0, S1}     S0 = 0     S1 = 1
 S1: state = SW9     a = SW8     smile = LEDR1     next state = LEDR0
 S1: the state to set = HEX3     a = HEX0
@@ -711,7 +711,7 @@ S2: S0 = all 0     S1 = SW0
 
 [Q35] DIV3CASE | ה-case של המחלק ב-3 | npub 1 | steps 3 | flat
 B: state bits = SW9 SW8     q = LEDR2     next state bits = LEDR1 LEDR0     HEX3 HEX2 = the state bits to set     answer: SW1 SW0
-S1: המחלק ב-3 של שקופית 21. בלוח לוגיקת המצב הבא והיציאה שלו.
+S1: המחלק ב-3 של שקופית 13 בהרצאה 7. בלוח לוגיקת המצב הבא והיציאה שלו.
 S1: typedef enum logic [1:0] {S0, S1, S2}     S0: nextstate = S1;   S1: nextstate = S2;   S2: nextstate = S0;   default: nextstate = S0;
 S1: state bits = SW9 SW8     q = LEDR2     next state bits = LEDR1 LEDR0
 S1: HEX3 HEX2 = the state bits to set
@@ -726,11 +726,11 @@ S2: SW1 SW0 = next state bits
 
 [Q36] MOORESTAY | מתי גלאי המור נשאר במקום? | npub 1 | steps 4 | flat
 B: state bits = SW9 SW8     a = SW7     smile = LEDR2     next state bits = LEDR1 LEDR0     HEX3 = the state to set     answer: SW1 SW0
-S1: הרצאה 6, שקופית 23
+S1: הרצאה 7, שקופית 25
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 23: באיזה מצב החיוך דולק?
+S1: 2. בשקופית 25 בהרצאה 7: באיזה מצב החיוך דולק?
 S1: S0 = all 0     S1 = SW0     S2 = SW1
-S2: גלאי הרצף של מור של שקופית 23. בלוח הלוגיקה שלו.
+S2: גלאי הרצף של מור של שקופית 25 בהרצאה 7. בלוח הלוגיקה שלו.
 S2: S0: if (a) S0 else S1     S1: if (a) S2 else S1     S2: if (a) S0 else S1
 S2: S0 = 00     S1 = 01     S2 = 10
 S2: state bits = SW9 SW8     a = SW7     smile = LEDR2     next state bits = LEDR1 LEDR0
@@ -748,12 +748,12 @@ S3: none = all 0     a=0 = SW0     a=1 = SW1
 
 [Q37] MOORESEQ | ארבעה ביטים לגלאי המור | npub 1 | steps 4 | flat
 B: state bits = SW9 SW8     a = SW7     smile = LEDR2     next state bits = LEDR1 LEDR0     the input bits = HEX3 HEX2 HEX1 HEX0   (HEX3 = the first)     answer: SW1 SW0
-S1: הרצאה 6, שקופית 23
+S1: הרצאה 7, שקופית 25
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 23: לאן הולך החץ שיוצא מהמצב הזה כשהכניסה 1?
+S1: 2. בשקופית 25 בהרצאה 7: לאן הולך החץ שיוצא מהמצב הזה כשהכניסה 1?
 S1: S1
 S1: S0 = all 0     S1 = SW0     S2 = SW1
-S2: גלאי הרצף של מור של שקופית 23. בלוח הלוגיקה שלו.
+S2: גלאי הרצף של מור של שקופית 25 בהרצאה 7. בלוח הלוגיקה שלו.
 S2: S0 = 00     S1 = 01     S2 = 10
 S2: state bits = SW9 SW8     a = SW7     smile = LEDR2     next state bits = LEDR1 LEDR0
 S2: the input bits = HEX3 HEX2 HEX1 HEX0   (HEX3 = the first)
@@ -768,11 +768,11 @@ S3: 1 = SW0 2 = SW1
 
 [Q38] MEALYSEQ | ארבעה ביטים לגלאי המילי | npub 1 | steps 4 | flat
 B: state = SW9     a = SW8     smile = LEDR1     next state = LEDR0     the input bits = HEX3 HEX2 HEX1 HEX0   (HEX3 = the first)     answer: SW2..SW0
-S1: הרצאה 6, שקופית 25
+S1: הרצאה 7, שקופית 26
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 25: כמה מצבים יש בגלאי המילי?
+S1: 2. בשקופית 26 בהרצאה 7: כמה מצבים יש בגלאי המילי?
 S1: 1 = SW0 2 = SW1 3 = SW1+SW0 4 = SW2
-S2: גלאי הרצף של מילי של שקופית 25. בלוח הלוגיקה שלו.
+S2: גלאי הרצף של מילי של שקופית 26 בהרצאה 7. בלוח הלוגיקה שלו.
 S2: S0 = 0     S1 = 1
 S2: state = SW9     a = SW8     smile = LEDR1     next state = LEDR0
 S2: the input bits = HEX3 HEX2 HEX1 HEX0   (HEX3 = the first)
@@ -786,16 +786,16 @@ S3: the input bits = HEX3 HEX2 HEX1 HEX0   (HEX3 = the first)
 S3: 0 = all 0
 S3: 1 = SW0 2 = SW1
 
-[Q39] BOTHDET | מור ומילי של שקופיות 23 ו-25 על אותם ביטים | npub 1 | steps 4 | flat
+[Q39] BOTHDET | מור ומילי של שקופיות 25-26 בהרצאה 7 על אותם ביטים | npub 1 | steps 4 | flat
 B: Moore:  state bits = SW9 SW8     smile = LEDR7     next state bits = LEDR6 LEDR5     Mealy:  state = SW7     smile = LEDR1     next state = LEDR0     a = SW6     the input bits = HEX3 HEX2 HEX1   (HEX3 = the first)     answer: SW1 SW0
-S1: הרצאה 6, שקופיות 23 ו-25
+S1: הרצאה 7, שקופיות 25-26
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 25: מה היציאה שכתובה על החץ הזה?
+S1: 2. בשקופית 26 בהרצאה 7: מה היציאה שכתובה על החץ הזה?
 S1: S1 -> S0
 S1: 1 - הרימו:
 S1: SW0
 S1: 0 - השאירו למטה.
-S2: שני גלאי הרצף של שקופיות 23 ו-25, מור ומילי, על אותה כניסה. בלוח הלוגיקה של שניהם.
+S2: שני גלאי הרצף של שקופיות 25-26 בהרצאה 7, מור ומילי, על אותה כניסה. בלוח הלוגיקה של שניהם.
 S2: Moore:  S0 = 00     S1 = 01     S2 = 10
 S2: Moore:  state bits = SW9 SW8     smile = LEDR7     next state bits = LEDR6 LEDR5
 S2: Mealy:  state = SW7     smile = LEDR1     next state = LEDR0
@@ -816,9 +816,9 @@ S3: 1 = SW0 2 = SW1 3 = SW1+SW0
 
 [Q40] SEQDET | גלאי רצף | npub 1 | steps 4 | flat
 B: S = SW9 SW8 SW7 = the last three bits (SW9 = the oldest)     a = SW6     smile = LEDR0     answer: SW2..SW0
-S1: הרצאה 6, שקופיות 23 ו-25
+S1: הרצאה 7, שקופיות 25-26
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 23: כמה חצים יוצאים מכל מצב?
+S1: 2. בשקופית 25 בהרצאה 7: כמה חצים יוצאים מכל מצב?
 S1: 1 = SW0 2 = SW1 3 = SW1+SW0 4 = SW2
 S2: בלוח לוגיקת היציאה של גלאי רצף של 3 ביטים. המצב הוא שלושת הביטים האחרונים, והכניסה היא הביט הבא.
 S2: S = SW9 SW8 SW7 = the last three bits (SW9 = the oldest)     a = SW6     smile = LEDR0
@@ -830,9 +830,9 @@ S3: SW2 = first bit     SW1 = second     SW0 = last
 
 [Q41] SEQCOUNT | כמה פעמים הגלאי מזהה? | npub 1 | steps 4 | flat
 B: S1 S0 = SW9 SW8   (HEX3)     a = SW7     next state = HEX0     smile = LEDR0     answer: SW3..SW0
-S1: הרצאה 6, שקופית 23
+S1: הרצאה 7, שקופית 25
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 23: מה היציאה במצב הזה?
+S1: 2. בשקופית 25 בהרצאה 7: מה היציאה במצב הזה?
 S1: S2
 S1: 1 - הרימו:
 S1: SW0
@@ -853,9 +853,9 @@ S3: 1 = SW0 2 = SW1 3 = SW1+SW0 4 = SW2 5 = SW2+SW0 6 = SW2+SW1
 
 [Q42] TWODET | מור ומילי זה ליד זה | npub 1 | steps 4 | flat
 B: S = SW9 SW8 = the last two bits (SW9 = the older)     a = SW7     LEDR1 LEDR0     answer: SW3..SW0
-S1: הרצאה 6, שקופיות 23 ו-25
+S1: הרצאה 7, שקופיות 25-26
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 23: לאן הולך החץ שיוצא מהמצב הזה כשהכניסה 0?
+S1: 2. בשקופית 25 בהרצאה 7: לאן הולך החץ שיוצא מהמצב הזה כשהכניסה 0?
 S1: S2
 S1: S0 = all 0     S1 = SW0     S2 = SW1
 S2: בלוח לוגיקת היציאה של שני גלאים של אותו רצף של 2 ביטים: אחד מור ואחד מילי.
@@ -868,9 +868,9 @@ S3: SW1 = first bit     SW0 = second bit
 
 [Q43] OVERLAP | רצף חופף או לא? | npub 1 | steps 4 | flat
 B: S1 S0 = SW9 SW8   (HEX3)     a = SW7     next state = HEX0     smile = LEDR0     answer: SW3..SW0
-S1: הרצאה 6, שקופית 23
+S1: הרצאה 7, שקופית 25
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 23: לאן הולך החץ שיוצא מהמצב הזה כשהכניסה 0?
+S1: 2. בשקופית 25 בהרצאה 7: לאן הולך החץ שיוצא מהמצב הזה כשהכניסה 0?
 S1: S1
 S1: S0 = all 0     S1 = SW0     S2 = SW1
 S2: בלוח הלוגיקה של גלאי מור של רצף של 2 ביטים: המצב והכניסה על המתגים, המצב הבא בתצוגה.
@@ -887,9 +887,9 @@ S3: לא חופף - השאירו למטה.
 
 [Q44] MEALYOUT | טבלת יציאות של מכונת מילי | npub 1 | steps 3 | flat
 B: S = SW9     a = SW8     y = LEDR0     answer: SW3..SW0
-S1: הרצאה 6, שקופיות 3-4 ו-25
+S1: הרצאה 7, שקופיות 15-16 ו-26
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 4: במכונת מילי, היציאות תלויות במה?
+S1: 2. בשקופית 16 בהרצאה 7: במכונת מילי, היציאות תלויות במה?
 S1: 1 - רק במצב הנוכחי     2 - במצב הנוכחי ובכניסות
 S1: 1 = SW0 2 = SW1
 S2: בלוח לוגיקת היציאה של מכונת מילי עם שני מצבים: המצב והכניסה על המתגים, היציאה בנורה.
@@ -901,7 +901,7 @@ S2: S=0 a=0 -> SW0     S=0 a=1 -> SW1     S=1 a=0 -> SW2     S=1 a=1 -> SW3
 
 [Q45] LATCH | שכחו את ברירת המחדל | npub 1 | steps 3 | flat
 B: S = SW9 = the last bit     a = SW8     two Mealy detectors = LEDR1 LEDR0     answer: SW3..SW0
-S1: בלוח לוגיקת היציאה של שני גלאי מילי של אותו רצף של 2 ביטים, כמו בשקופית 25. באחד מהם חסרה השורה
+S1: בלוח לוגיקת היציאה של שני גלאי מילי של אותו רצף של 2 ביטים, כמו בשקופית 26 בהרצאה 7. באחד מהם חסרה השורה
 S1: smile = 1'b0;
 S1: בתחילת
 S1: always_comb
@@ -915,7 +915,7 @@ S2: SW1 = first bit     SW0 = second bit
 
 [Q46] ENUM | קידוד של enum | npub 1 | steps 4 | flat
 B: state bits = SW9 SW8     q = LEDR2     next state bits = LEDR1 LEDR0     answer: SW1 SW0
-S1: בלוח הלוגיקה של המחלק ב-3 משקופית 21: ביטי המצב על המתגים, ביטי המצב הבא בנורות.
+S1: בלוח הלוגיקה של המחלק ב-3 משקופית 13 בהרצאה 7: ביטי המצב על המתגים, ביטי המצב הבא בנורות.
 S1: S0 -> S1 -> S2 -> S0     q = 1 in S0
 S1: typedef enum logic [1:0] {?, ?, ?} statetype;     (the first name = 00, the second = 01, the third = 10)
 S1: state bits = SW9 SW8     q = LEDR2     next state bits = LEDR1 LEDR0
@@ -936,7 +936,7 @@ S3: SW1 SW0
 
 [Q47] DEFAULT | הקוד שאין לו שם | npub 1 | steps 3 | flat
 B: state bits = SW9 SW8     q = LEDR2     next state bits = LEDR1 LEDR0     answer: SW3..SW0
-S1: בלוח הלוגיקה של המחלק ב-3 משקופית 21. לקוד 11 אין שם, ומה שקורה בו נקבע בשורה
+S1: בלוח הלוגיקה של המחלק ב-3 משקופית 13 בהרצאה 7. לקוד 11 אין שם, ומה שקורה בו נקבע בשורה
 S1: default: nextstate = ?;
 S1: S0 = 00     S1 = 01     S2 = 10     q = 1 in S0
 S1: state bits = SW9 SW8     q = LEDR2     next state bits = LEDR1 LEDR0
@@ -952,7 +952,7 @@ S2: never = all 0     1 = SW0     2 = SW1     3 = SW1+SW0
 
 [Q48] DIVCODE | שורה שגויה במכונת המצבים | npub 1 | steps 4 | flat
 B: S = SW9 SW8 SW7   (HEX3)     next state = HEX0     answer: SW3..SW0
-S1: בלוח לוגיקת המצב הבא של מחלק כמו בשקופית 21, אבל באחת השורות של
+S1: בלוח לוגיקת המצב הבא של מחלק כמו בשקופית 13 בהרצאה 7, אבל באחת השורות של
 S1: S0 -> S1 -> ... -> S0     case (state)
 S1: המצב הבא שגוי. לכל קוד אחר יש
 S1: default: nextstate = S0;
@@ -970,12 +970,12 @@ S3: 1 = SW0 2 = SW1 3 = SW1+SW0 4 = SW2
 
 [Q49] BLOCKBUG | איזה בלוק שבור? | npub 1 | steps 5 | flat
 B: S1 S0 = SW9 SW8   (HEX3)     reset = SW7     next state = HEX0     q = LEDR0     answer: SW3..SW0
-S1: הרצאה 6, שקופיות 20-21
+S1: הרצאה 6, שקופית 3     הרצאה 7, שקופית 13
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 20: איזה בלוק שומר את המצב?
+S1: 2. בשקופית 3: איזה בלוק שומר את המצב?
 S1: 1 - לוגיקת המצב הבא     2 - אוגר המצב     3 - לוגיקת היציאה
 S1: 1 = SW0 2 = SW1 3 = SW1+SW0
-S2: בלוח הלוגיקה של המחלק ב-3 משקופית 21, אבל אחד משלושת הבלוקים שלו שבור. המצב והאיפוס על המתגים, המצב הבא בתצוגה.
+S2: בלוח הלוגיקה של המחלק ב-3 משקופית 13 בהרצאה 7, אבל אחד משלושת הבלוקים שלו שבור. המצב והאיפוס על המתגים, המצב הבא בתצוגה.
 S2: S1 S0 = SW9 SW8   (HEX3)     reset = SW7     next state = HEX0     q = LEDR0
 S2: הרימו את האיפוס. מה המצב הבא?
 S2: S0 = all 0     S1 = SW0     S2 = SW1
@@ -984,16 +984,16 @@ S3: q
 S3: דולקת?
 S3: S1 S0 = SW9 SW8   (HEX3)     reset = SW7     next state = HEX0     q = LEDR0
 S3: S0 = all 0     S1 = SW0     S2 = SW1
-S4: השוו לשקופית 21. איזה בלוק שבור?
+S4: השוו לשקופית 13 בהרצאה 7. איזה בלוק שבור?
 S4: S0 -> S1 -> S2 -> S0     reset -> S0     q = 1 in S0
 S4: S1 S0 = SW9 SW8   (HEX3)     reset = SW7     next state = HEX0     q = LEDR0
 S4: state register = all 0     next state logic = SW0     output logic = SW1
 
 [Q50] UPDOWN | מונה למעלה ולמטה | npub 1 | steps 4 | flat
 B: S = SW9 SW8 SW7 SW6   (HEX3)     up, down = SW5, SW4 (in some order)     next state = HEX0     answer: SW3..SW0
-S1: הרצאה 6, שקופיות 5-6
+S1: הרצאה 6, שקופיות 4-5
 S1: 1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה.
-S1: 2. בשקופית 6: באיזה שלב של התהליך משרטטים את דיאגרמת המעברים?
+S1: 2. בשקופית 5: באיזה שלב של התהליך משרטטים את דיאגרמת המעברים?
 S1: 1 = SW0 2 = SW1 3 = SW1+SW0 4 = SW2 5 = SW2+SW0 6 = SW2+SW1 7 = SW2+SW1+SW0
 S2: בלוח הלוגיקה של מונה: מתג אחד סופר למעלה ואחד למטה. המצב והכניסות על המתגים, המצב הבא בתצוגה.
 S2: S = SW9 SW8 SW7 SW6   (HEX3)     up, down = SW5, SW4 (in some order)     next state = HEX0

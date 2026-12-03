@@ -356,7 +356,7 @@ W.append(Q(id="TRAFFICRESET", name="TRAFFICRESET", title="מצב האיפוס ש
     tables=lambda p: ft(OTS, 2, 2, lambda s, inb: {**tl_leds((s + p[1]) & 3), **dig(0, ts_next(p, s, inb))}),
     answer=lambda p: (p[0], 0x1), describe=lambda p: f"code 00 = S{p[1]}, TA = SW{6 if p[0] else 7}",
     B=[L2 + "     TA, TB = SW7, SW6 (in some order)     lights = LEDG7..5, LEDG2..0     answer: SW3..SW0"], L=[], F=[],
-    steps=[(["בלוח הלוגיקה של בקר הרמזור, אבל הקידוד של המצבים אולי שונה משקופית 12.",
+    steps=[(["בלוח הלוגיקה של בקר הרמזור, אבל הקידוד של המצבים אולי שונה משקופית 6 בהרצאה 7.",
              "אחרי איפוס אוגר המצב מכיל 00. מה מראה אז הרמזור של הרחוב הראשון?", "S1 S0 = SW9 SW8 = 00", LA_ONLY] +
             code(["green", "yellow", "red"]), lambda q, p: (TL_OUT[(p[1]) & 3][0], 0x3)),
            (["מצאו את המצב שבו הרחוב הראשון ירוק. איזה מתג הוא", "TA", "? (כשהוא למעלה, המצב הבא לא משתנה)",
@@ -414,7 +414,7 @@ W.append(Q(id="TLOUTEQ", name="TLOUTEQ", title="משוואת יציאה של ה�
     tables=lambda p: ft(OLT, 2, 0, lambda c, a: tl_leds(p.index(c))),
     answer=lambda p: (oe_eq(p), 0x7), describe=lambda p: " ".join(f"S{s}={p[s]:02b}" for s in range(4)) + f", LA red = {OEN6[oe_eq(p)]}",
     B=[LOE + "     lights = LEDG7..5, LEDG2..0     answer: SW3..SW0"], L=[], F=[],
-    steps=[(["בלוח לוגיקת היציאה של בקר הרמזור בקידוד בינארי, אבל לא בקידוד של שקופית 13. קוד המצב על המתגים.", LOE] + LIGHTS +
+    steps=[(["בלוח לוגיקת היציאה של בקר הרמזור בקידוד בינארי, אבל לא בקידוד של שקופית 7 בהרצאה 7. קוד המצב על המתגים.", LOE] + LIGHTS +
             ["מה הקוד של", "S0", "(הרחוב הראשון ירוק)?", "SW1 SW0 = S1 S0"], lambda q, p: (p[0], 0x3)),
            (["מה הקוד של", "S2", "(הרחוב השני ירוק)?", LOE, "LB green = LEDG2", "SW1 SW0 = S1 S0"], lambda q, p: (p[2], 0x3)),
            (["הרמזור של הרחוב הראשון אדום בדיוק בשני מצבים. מה משוואת היציאה שלו?", LOE,
@@ -459,7 +459,7 @@ W.append(Q(id="TRAFFICBUG", name="TRAFFICBUG", title="מעבר שגוי ברמז
     tables=lambda p: ft(OTB, 2, 2, lambda s, inb: dig(0, tb_next(p, s, inb))),
     answer=lambda p: (p[1], 0x3), describe=lambda p: f"{TLS[p[0]]} goes to S{p[1]} instead",
     B=[L2 + "     " + LTB + "     answer: SW3..SW0"], L=[], F=[],
-    steps=[(["בלוח לוגיקת המצב הבא של בקר הרמזור, אבל מעבר אחד שונה משקופית 10:"] + TLS + [L2, LTB,
+    steps=[(["בלוח לוגיקת המצב הבא של בקר הרמזור, אבל מעבר אחד שונה משקופית 4 בהרצאה 7:"] + TLS + [L2, LTB,
              "מאיזה מצב יוצא המעבר השגוי?"] + code(["S0", "S1", "S2", "S3"]), lambda q, p: (p[0], 0x3)),
            (["ולאיזה מצב הוא הולך במקום?", L2, LTB] + code(["S0", "S1", "S2", "S3"]), lambda q, p: (p[1], 0x3))]))
 
@@ -577,7 +577,7 @@ W.append(Q(id="LATCH", name="LATCH", title="שכחו את ברירת המחדל"
     tables=lambda p: ft(OLA, 1, 1, lambda s, a: la_out(p, s, a)),
     answer=lambda p: (p[1], 0x3), describe=lambda p: f"pattern {p[1]:02b}, the latch (no default) on LEDG{p[0]}",
     B=[LLA + "     answer: SW3..SW0"], L=[], F=[],
-    steps=[(["בלוח לוגיקת היציאה של שני גלאי מילי של אותו רצף של 2 ביטים, כמו בשקופית 25. באחד מהם חסרה השורה", "smile = 1'b0;",
+    steps=[(["בלוח לוגיקת היציאה של שני גלאי מילי של אותו רצף של 2 ביטים, כמו בשקופית 26 בהרצאה 7. באחד מהם חסרה השורה", "smile = 1'b0;",
              "בתחילת", "always_comb", "ולכן היציאה נשמרת (תפס).", LLA,
              "איזו נורה היא הגלאי עם הבאג (נדלקת ולא נכבית יותר)?"] + code(["LEDG0", "LEDG1"]), lambda q, p: (p[0], 0x1)),
            (["מה הרצף? (לפי הגלאי התקין)", LLA, "SW1 = first bit     SW0 = second bit"], lambda q, p: (p[1], 0x3))]))
@@ -596,7 +596,7 @@ W.append(Q(id="ENUM", name="ENUM", title="קידוד של enum", inputs=[9, 8], 
     tables=lambda p: ft(OEU, 2, 0, lambda c, a: eu_f(p, c)),
     answer=lambda p: (p[2], 0x3), describe=lambda p: "typedef enum logic [1:0] {" + ", ".join(f"S{p.index(c)}" for c in range(3)) + "}",
     B=[LEU + "     answer: SW1 SW0"], L=[], F=[],
-    steps=[(["בלוח הלוגיקה של המחלק ב-3 משקופית 21: ביטי המצב על המתגים, ביטי המצב הבא בנורות.",
+    steps=[(["בלוח הלוגיקה של המחלק ב-3 משקופית 13 בהרצאה 7: ביטי המצב על המתגים, ביטי המצב הבא בנורות.",
              "S0 -> S1 -> S2 -> S0     q = 1 in S0",
              "typedef enum logic [1:0] {?, ?, ?} statetype;     (the first name = 00, the second = 01, the third = 10)", LEU,
              "מה הקוד של", "S0", "?", "SW1 SW0"], lambda q, p: (p[0], 0x3)),
@@ -615,7 +615,7 @@ W.append(Q(id="DEFAULT", name="DEFAULT", title="הקוד שאין לו שם", in
     tables=lambda p: ft(ODF, 2, 0, lambda s, a: {("G", 2): int(s == 0), ("G", 1): df_next(p, s) >> 1, ("G", 0): df_next(p, s) & 1}),
     answer=lambda p: (df_press(p), 0x3), describe=lambda p: "default: nextstate = " + ["S0", "S1", "S2", "state (stuck)"][p],
     B=[LEU + "     answer: SW3..SW0"], L=[], F=[],
-    steps=[(["בלוח הלוגיקה של המחלק ב-3 משקופית 21. לקוד 11 אין שם, ומה שקורה בו נקבע בשורה", "default: nextstate = ?;",
+    steps=[(["בלוח הלוגיקה של המחלק ב-3 משקופית 13 בהרצאה 7. לקוד 11 אין שם, ומה שקורה בו נקבע בשורה", "default: nextstate = ?;",
              "S0 = 00     S1 = 01     S2 = 10     q = 1 in S0", LEU,
              "הציבו את הקוד 11. מה המצב הבא?", "SW9 SW8 = 11"] + code(["S0", "S1", "S2", "stays 11"]),
             lambda q, p: (p, 0x3)),
@@ -642,7 +642,7 @@ W.append(Q(id="DIVCODE", name="DIVCODE", title="שורה שגויה במכונת
     tables=lambda p: ft(ODC, 3, 0, lambda s, a: dig(0, dc_next(p, s))),
     answer=lambda p: (p[1], 0x7), describe=lambda p: f"divide by {p[0]}: S{p[1]} goes to S{p[2]}",
     B=[LRH + "     answer: SW3..SW0"], L=[], F=[],
-    steps=[(["בלוח לוגיקת המצב הבא של מחלק כמו בשקופית 21, אבל באחת השורות של", "S0 -> S1 -> ... -> S0     case (state)",
+    steps=[(["בלוח לוגיקת המצב הבא של מחלק כמו בשקופית 13 בהרצאה 7, אבל באחת השורות של", "S0 -> S1 -> ... -> S0     case (state)",
              "המצב הבא שגוי. לכל קוד אחר יש", "default: nextstate = S0;", LRH,
              "כמה מצבים יש בקוד? (בין 3 ל-5: המצב הגדול שיש לו שורה משלו ועוד 1)"] + cnt(5), lambda q, p: (p[0], 0x7)),
            (["מאיזה מצב יש מעבר שגוי?", LRH, "0 = all down"] + cnt(4), lambda q, p: (p[1], 0x7)),
@@ -673,10 +673,10 @@ W.append(Q(id="BLOCKBUG", name="BLOCKBUG", title="איזה בלוק שבור?", 
     tables=lambda p: ft(OBB, 2, 1, lambda s, r: bb_f(p, s, r)),
     answer=lambda p: (["reg", "next", "out"].index(p[0]), 0x3), describe=lambda p: f"bug {p}",
     B=[LBB + "     answer: SW3..SW0"], L=[], F=[],
-    steps=[(["בלוח הלוגיקה של המחלק ב-3 משקופית 21, אבל אחד משלושת הבלוקים שלו שבור. המצב והאיפוס על המתגים, המצב הבא בתצוגה.",
+    steps=[(["בלוח הלוגיקה של המחלק ב-3 משקופית 13 בהרצאה 7, אבל אחד משלושת הבלוקים שלו שבור. המצב והאיפוס על המתגים, המצב הבא בתצוגה.",
              LBB, "הרימו את האיפוס. מה המצב הבא?"] + code(["S0", "S1", "S2"]), lambda q, p: (bb_rst(p), 0x3)),
            (["באיזה מצב", "q", "דולקת?", LBB] + code(["S0", "S1", "S2"]), lambda q, p: (bb_q(p), 0x3)),
-           (["השוו לשקופית 21. איזה בלוק שבור?", "S0 -> S1 -> S2 -> S0     reset -> S0     q = 1 in S0", LBB] + code(BLK),
+           (["השוו לשקופית 13 בהרצאה 7. איזה בלוק שבור?", "S0 -> S1 -> S2 -> S0     reset -> S0     q = 1 in S0", LBB] + code(BLK),
             lambda q, p: (["reg", "next", "out"].index(p[0]), 0x3))]))
 
 # an up / down counter: which switch counts up, modulo what
@@ -713,12 +713,12 @@ SET = "הציבו במתגים את מה שבתצוגה."
 OD3S = [("G", 1), ("G", 0)] + hexd(1)
 TD3S = "the state = HEX1"
 AD3S = "SW1 SW0 = your answer   (LEDG1 LEDG0)"
-W.append(Q(id="DIV3NEXT", name="DIV3NEXT", title="המחלק ב-3 משקופית 21", inputs=[1, 0], flat=True,
+W.append(Q(id="DIV3NEXT", name="DIV3NEXT", title="המחלק ב-3 משקופית 13 בהרצאה 7", inputs=[1, 0], flat=True,
     outs=OD3S, hexes=[None, None, None, None], variants=[0, 1, 2],
     tables=lambda p: ft(OD3S, 2, 0, lambda s, a: {("G", 1): s >> 1, ("G", 0): s & 1, **dig(1, p)}),
     answer=lambda p: ((3 - p) % 3 or 3, 0x3), describe=lambda p: f"start S{p}: next S{(p + 1) % 3}, back to S0 after {(3 - p) % 3 or 3} clocks",
     B=[TD3S + "     " + AD3S + "     answer: SW1 SW0"], L=[], F=[],
-    steps=[(["1. פתחו את המצגת של הרצאה 6, בשקופית 21.", "המכונה לא בלוח ולא על המסך - רק בשקופית.",
+    steps=[(["1. פתחו את המצגת של הרצאה 7, בשקופית 13.", "המכונה לא בלוח ולא על המסך - רק בשקופית.",
              "2. כמה מצבים יש במכונה שבשקופית?"] + cnt(3), lambda q, p: (3, 0x3)),
            (["3. בתצוגה יש מספר של מצב:", "the state = HEX1     (0 = S0   1 = S1   2 = S2)",
              "מצאו בשקופית את העיגול של המצב הזה. מהעיגול יוצא חץ אחד.", "לאיזה מצב מגיע החץ?", AD3S] + code(["S0", "S1", "S2"]),
@@ -735,13 +735,13 @@ LD3 = "S = SW9 SW8   (HEX3)     next state = HEX0     q = LEDG0"
 OOH17 = [("G", i) for i in (3, 2, 1, 0)] + hexd(3) + hexd(2) + hexd(1) + hexd(0)
 LOH17 = "binary code = SW9 SW8     one-hot code = LEDG3 LEDG2 LEDG1 LEDG0"
 TOH17 = "HEX3 HEX2 HEX1 HEX0 = a one-hot code"
-W.append(Q(id="ONEHOT17", name="ONEHOT17", title="בינארי ואחד-חם משקופית 17", inputs=[9, 8], flat=True,
+W.append(Q(id="ONEHOT17", name="ONEHOT17", title="בינארי ואחד-חם משקופית 11 בהרצאה 7", inputs=[9, 8], flat=True,
     outs=OOH17, hexes=[None, None, None, None], variants=[0, 1, 2, 3],
     tables=lambda p: ft(OOH17, 2, 0, lambda s, a: {**{("G", i): int(s == i) for i in range(4)},
                                                     **{o: v for d in range(4) for o, v in dig(d, int(d == p)).items()}}),
     answer=lambda p: (p, 0x3), describe=lambda p: f"one-hot {1 << p:04b} = S{p} = binary {p:02b}",
     B=[LOH17 + "     " + TOH17 + "     answer: SW1 SW0"], L=[], F=[],
-    steps=[(["קידוד מצבים של שקופית 17: בבינארי 2 ביטים, באחד-חם ביט לכל מצב.", "S0 = 00 / 0001     S1 = 01 / 0010     S2 = 10 / 0100     S3 = 11 / 1000",
+    steps=[(["קידוד מצבים של שקופית 11 בהרצאה 7: בבינארי 2 ביטים, באחד-חם ביט לכל מצב.", "S0 = 00 / 0001     S1 = 01 / 0010     S2 = 10 / 0100     S3 = 11 / 1000",
              "בלוח ממיר מקוד בינארי לקוד אחד-חם.", LOH17, TOH17,
              "מצאו את הקוד הבינארי שנותן בנורות את הקוד שבתצוגה.", "SW1 SW0 = the binary code"], lambda q, p: (p, 0x3))]))
 
@@ -760,7 +760,7 @@ W.append(Q(id="TLNEXT", name="TLNEXT", title="טבלת המעברים של הר�
     tables=lambda p: ft(OTN, 2, 2, lambda s, inb: {("G", 1): tb_next((9, 9), s, inb) >> 1, ("G", 0): tb_next((9, 9), s, inb) & 1, **tgt(p)}),
     answer=lambda p: (int(tn_nx(p) == p[0]), 0x1), describe=lambda p: f"S{p[0]} TA={p[1]} TB={p[2]} -> S{tn_nx(p)}",
     B=[LTN + "     " + TSET + "     answer: SW1 SW0"], L=[], F=[],
-    steps=[(["בקר הרמזור, טבלת המעברים המקודדת של שקופיות 11-12. בלוח לוגיקת המצב הבא שלו.", STC, LTN, TSET,
+    steps=[(["בקר הרמזור, טבלת המעברים המקודדת של שקופיות 5-6 בהרצאה 7. בלוח לוגיקת המצב הבא שלו.", STC, LTN, TSET,
              SET, "מה המצב הבא?", "SW1 SW0 = S'1 S'0"], lambda q, p: (tn_nx(p), 0x3)),
            (["האם המכונה נשארת באותו מצב (חץ לעצמו)?", LTN, TSET] + UP0("נשארת", "עוברת"),
             lambda q, p: (int(tn_nx(p) == p[0]), 0x1))]))
@@ -777,7 +777,7 @@ W.append(Q(id="TLOUT", name="TLOUT", title="טבלת היציאות של הרמ�
                                                 ("G", 1): TL_OUT[s][1] >> 1, ("G", 0): TL_OUT[s][1] & 1, **dig(3, p)}),
     answer=lambda p: (TL_OUT[p][1], 0x3), describe=lambda p: f"S{p}: LA {COLORS[TL_OUT[p][0]]}, LB {COLORS[TL_OUT[p][1]]}",
     B=[LTO + "     " + TTO + "     answer: SW1 SW0"], L=[], F=[],
-    steps=[(["בקר הרמזור, טבלת היציאות של שקופית 13. בלוח לוגיקת היציאה שלו, וכל רמזור בשני ביטים.", STC, CTO, LTO, TTO,
+    steps=[(["בקר הרמזור, טבלת היציאות של שקופית 7 בהרצאה 7. בלוח לוגיקת היציאה שלו, וכל רמזור בשני ביטים.", STC, CTO, LTO, TTO,
              "הציבו במתגים את המצב שבתצוגה. מה הצבע של הרחוב הראשון?", "LA = ?"] + code(COLORS),
             lambda q, p: (TL_OUT[p][0], 0x3)),
            (["ומה הצבע של הרחוב השני באותו מצב?", CTO, LTO, TTO, "LB = ?"] + code(COLORS), lambda q, p: (TL_OUT[p][1], 0x3))]))
@@ -789,12 +789,12 @@ C1H = "S0 = 0001     S1 = 0010     S2 = 0100     S3 = 1000"
 def h1_f(p, c, inb):
     nx = 1 << tb_next((9, 9), c.bit_length() - 1, inb) if c in (1, 2, 4, 8) else 0
     return {**{("G", i): (nx >> i) & 1 for i in range(4)}, **tgt(p)}
-W.append(Q(id="TL1HOT", name="TL1HOT", title="הרמזור באחד-חם משקופית 18", inputs=[9, 8, 7, 6, 5, 4], flat=True, small=True,
+W.append(Q(id="TL1HOT", name="TL1HOT", title="הרמזור באחד-חם משקופית 12 בהרצאה 7", inputs=[9, 8, 7, 6, 5, 4], flat=True, small=True,
     outs=O1H, hexes=[None, None, None, None], variants=VTN,
     tables=lambda p: ft(O1H, 4, 2, lambda c, inb: h1_f(p, c, inb)),
     answer=lambda p: (tn_nx(p), 0x3), describe=lambda p: f"S{p[0]} TA={p[1]} TB={p[2]} -> S{tn_nx(p)} = {1 << tn_nx(p):04b}",
     B=[L1H + "     " + TSET + "     answer: SW3..SW0"], L=[], F=[],
-    steps=[(["בקר הרמזור בקידוד אחד-חם, הטבלה של שקופית 18. בלוח לוגיקת המצב הבא שלו.", C1H, L1H, TSET,
+    steps=[(["בקר הרמזור בקידוד אחד-חם, הטבלה של שקופית 12 בהרצאה 7. בלוח לוגיקת המצב הבא שלו.", C1H, L1H, TSET,
              SET, "מה המצב הבא?", "SW3 SW2 SW1 SW0 = S'3 S'2 S'1 S'0"], lambda q, p: (1 << tn_nx(p), 0xF)),
            (["איזה מצב זה?", C1H, L1H] + code(["S0", "S1", "S2", "S3"]), lambda q, p: (tn_nx(p), 0x3))]))
 
@@ -808,24 +808,24 @@ OMO = [("G", 2), ("G", 1), ("G", 0)] + hexd(3) + hexd(0)
 LMO = "state bits = SW9 SW8     a = SW7     smile = LEDG2     next state bits = LEDG1 LEDG0"
 TMO = "the state to set = HEX3     a = HEX0"
 CMO = "S0 = 00     S1 = 01     S2 = 10"
-W.append(Q(id="MOORE01", name="MOORE01", title="גלאי המור משקופית 23", inputs=[9, 8, 7], flat=True,
+W.append(Q(id="MOORE01", name="MOORE01", title="גלאי המור משקופית 25 בהרצאה 7", inputs=[9, 8, 7], flat=True,
     outs=OMO, hexes=[None, None, None, None], variants=[(s, a) for s in range(3) for a in range(2)],
     tables=lambda p: ft(OMO, 2, 1, lambda s, a: mo_f(p, s, a)),
     answer=lambda p: (mo_nx(*p), 0x3), describe=lambda p: f"S{p[0]} a={p[1]} -> S{mo_nx(*p)}, smile {int(p[0] == 2)}",
     B=[LMO + "     " + TMO + "     answer: SW1 SW0"], L=[], F=[],
-    steps=[(["גלאי הרצף של מור של שקופית 23. בלוח הלוגיקה שלו.", "typedef enum logic [1:0] {S0, S1, S2}     assign smile = (state == S2);",
+    steps=[(["גלאי הרצף של מור של שקופית 25 בהרצאה 7. בלוח הלוגיקה שלו.", "typedef enum logic [1:0] {S0, S1, S2}     assign smile = (state == S2);",
              CMO, LMO, TMO, SET, "האם החיוך דולק?"] + UP0("דולק", "כבוי"), lambda q, p: (int(p[0] == 2), 0x1)),
            (["מה המצב הבא?", CMO, LMO, TMO] + code(["S0", "S1", "S2"]), lambda q, p: (mo_nx(*p), 0x3))]))
 
 # topic 3: the Mealy detector of slides 25-26 (S0 = 0, S1 = 1; smile when S1 and a)
 OML = [("G", 1), ("G", 0)] + hexd(3) + hexd(0)
 LML = "state = SW9     a = SW8     smile = LEDG1     next state = LEDG0"
-W.append(Q(id="MEALY01", name="MEALY01", title="גלאי המילי משקופית 25", inputs=[9, 8], flat=True,
+W.append(Q(id="MEALY01", name="MEALY01", title="גלאי המילי משקופית 26 בהרצאה 7", inputs=[9, 8], flat=True,
     outs=OML, hexes=[None, None, None, None], variants=[(s, a) for s in range(2) for a in range(2)],
     tables=lambda p: ft(OML, 1, 1, lambda s, a: {("G", 1): s & a, ("G", 0): 1 - a, **dig(3, p[0]), **dig(0, p[1])}),
     answer=lambda p: (1 - p[1], 0x1), describe=lambda p: f"S{p[0]} a={p[1]} -> S{1 - p[1]}, smile {p[0] & p[1]}",
     B=[LML + "     " + TMO + "     answer: SW0"], L=[], F=[],
-    steps=[(["גלאי הרצף של מילי של שקופית 25. בלוח הלוגיקה שלו.", "typedef enum logic {S0, S1}     S0 = 0     S1 = 1",
+    steps=[(["גלאי הרצף של מילי של שקופית 26 בהרצאה 7. בלוח הלוגיקה שלו.", "typedef enum logic {S0, S1}     S0 = 0     S1 = 1",
              LML, TMO, SET, "האם החיוך דולק?"] + UP0("דולק", "כבוי"), lambda q, p: (p[0] & p[1], 0x1)),
            (["מה המצב הבא?", LML, TMO] + code(["S0", "S1"]), lambda q, p: (1 - p[1], 0x1))]))
 
@@ -840,7 +840,7 @@ W.append(Q(id="DIV3CASE", name="DIV3CASE", title="ה-case של המחלק ב-3",
                                                   **dig(3, p >> 1), **dig(2, p & 1)}),
     answer=lambda p: (D3N[p], 0x3), describe=lambda p: f"code {p:02b}: line {['S0', 'S1', 'S2', 'default'][p]}, next {D3N[p]:02b}",
     B=[LD3C + "     " + TD3C + "     answer: SW1 SW0"], L=[], F=[],
-    steps=[(["המחלק ב-3 של שקופית 21. בלוח לוגיקת המצב הבא והיציאה שלו.",
+    steps=[(["המחלק ב-3 של שקופית 13 בהרצאה 7. בלוח לוגיקת המצב הבא והיציאה שלו.",
              "typedef enum logic [1:0] {S0, S1, S2}     S0: nextstate = S1;   S1: nextstate = S2;   S2: nextstate = S0;   default: nextstate = S0;",
              LD3C, TD3C, "איזו שורה של ה-", "case", "מתבצעת בקוד שבתצוגה?"] + code(["S0", "S1", "S2", "default"]),
             lambda q, p: (p, 0x3)),
@@ -854,7 +854,7 @@ W.append(Q(id="D3AFTER", name="D3AFTER", title="המחלק ב-3 אחרי כמה 
     tables=lambda p: ft(OD3, 2, 0, lambda s, a: {("G", 0): int(s == 0), **dig(1, p), **dig(0, (s + 1) % 3 if s < 3 else 0)}),
     answer=lambda p: (int(p % 3 == 0), 0x1), describe=lambda p: f"{p} clocks from S0 -> S{p % 3}, q {int(p % 3 == 0)}",
     B=[LD3 + "     " + LKA + "     answer: SW1 SW0"], L=[], F=[],
-    steps=[(["המחלק ב-3 של שקופית 21. בלוח לוגיקת המצב הבא והיציאה שלו.", "S0 -> S1 -> S2 -> S0     q = 1 in S0", LD3, LKA, FOLLOW,
+    steps=[(["המחלק ב-3 של שקופית 13 בהרצאה 7. בלוח לוגיקת המצב הבא והיציאה שלו.", "S0 -> S1 -> S2 -> S0     q = 1 in S0", LD3, LKA, FOLLOW,
              "התחילו במצב 0 ותנו את מספר השעונים שבתצוגה. באיזה מצב אתם?"] + code(["S0", "S1", "S2"]), lambda q, p: (p % 3, 0x3)),
            (["האם היציאה", "q", "דולקת במצב הזה?", LD3, LKA] + UP0("דולקת", "כבויה"), lambda q, p: (int(p % 3 == 0), 0x1))]))
 
@@ -871,7 +871,7 @@ W.append(Q(id="D3RESET", name="D3RESET", title="המחלק ב-3 והאיפוס",
                                                  **dig(3, p[0]), **dig(0, p[1])}),
     answer=lambda p: (rs_nx(*p), 0x3), describe=lambda p: f"S{p[0]} reset={p[1]} -> S{rs_nx(*p)}",
     B=[LRS + "     " + TRS + "     answer: SW1 SW0"], L=[], F=[],
-    steps=[(["המחלק ב-3 של שקופית 21, עם האיפוס. בלוח לוגיקת המצב הבא והיציאה שלו.",
+    steps=[(["המחלק ב-3 של שקופית 13 בהרצאה 7, עם האיפוס. בלוח לוגיקת המצב הבא והיציאה שלו.",
              "if (reset) state <= S0;     S0 -> S1 -> S2 -> S0     q = 1 in S0", CD3, LRS, TRS, SET,
              "האם היציאה", "q", "דולקת?"] + UP0("דולקת", "כבויה"), lambda q, p: (int(p[0] == 0), 0x1)),
            (["מה המצב הבא?", CD3, LRS, TRS, "SW1 SW0 = next state bits"], lambda q, p: (rs_nx(*p), 0x3))]))
@@ -891,7 +891,7 @@ W.append(Q(id="D3EQ", name="D3EQ", title="משוואה של המחלק ב-3", in
     answer=lambda p: (EQ3.index("~S1 & S0" if p == 1 else "~S1 & ~S0"), 0x3),
     describe=lambda p: f"LEDG{p}: codes {eq3_mask(p):04b}, " + ("~S1 & S0" if p == 1 else "~S1 & ~S0"),
     B=[LEQ + "     " + TEQ + "     answer: SW3..SW0"], L=[], F=[],
-    steps=[(["שלבי התכנון של שקופית 5 על המחלק ב-3 של שקופית 21: מהטבלה המקודדת למשוואה.",
+    steps=[(["שלבי התכנון של שקופית 4 על המחלק ב-3 של שקופית 13 בהרצאה 7: מהטבלה המקודדת למשוואה.",
              CD3 + "     11 = default -> S0", LEQ, TEQ,
              "הציבו כל קוד. בכל קוד שבו הנורה שבתצוגה דולקת, הרימו את המתג שלו:",
              "S1 S0 = 00 -> SW0     01 -> SW1     10 -> SW2     11 -> SW3"], lambda q, p: (eq3_mask(p), 0xF)),
@@ -908,7 +908,7 @@ W.append(Q(id="TLSTAY", name="TLSTAY", title="חץ לעצמו בדיאגרמת �
     tables=lambda p: ft(OST, 2, 2, lambda s, inb: {**tl_leds(s), **dig(3, p), **dig(0, tb_next((9, 9), s, inb))}),
     answer=lambda p: ([1, 0, 2, 0][p], 0x3), describe=lambda p: f"S{p}: stays with {STAY[[1, 0, 2, 0][p]]}",
     B=[LST + "     " + TST + "     lights = LEDG7..5, LEDG2..0     answer: SW1 SW0"], L=[], F=[],
-    steps=[(["בקר הרמזור, דיאגרמת המעברים של שקופית 10. בלוח לוגיקת המצב הבא שלו.", STC, LST, TST, SET,
+    steps=[(["בקר הרמזור, דיאגרמת המעברים של שקופית 4 בהרצאה 7. בלוח לוגיקת המצב הבא שלו.", STC, LST, TST, SET,
              "שני החיישנים למטה. מה המצב הבא?", "TA = 0     TB = 0"] + code(["S0", "S1", "S2", "S3"]),
             lambda q, p: ([1, 2, 3, 0][p], 0x3)),
            (["באותו מצב: הרימו כל חיישן לבד. איזה חיישן משאיר את המכונה במקום (חץ לעצמו)?", LST, TST] + code(STAY),
@@ -925,13 +925,13 @@ def ob_eq(k):
     return [0, 2, 1, 3][k]
 OOB = [("G", i) for i in (3, 2, 1, 0)] + hexd(1) + hexd(0)
 TOB = "HEX1 = the street (A or b)     HEX0 = the bit (1 or 0)"
-W.append(Q(id="TLOUTBIT", name="TLOUTBIT", title="משוואת יציאה משקופיות 13-14", inputs=[9, 8], flat=True,
+W.append(Q(id="TLOUTBIT", name="TLOUTBIT", title="משוואת יציאה משקופיות 7-8 בהרצאה 7", inputs=[9, 8], flat=True,
     outs=OOB, hexes=[None, None, None, None], variants=[0, 1, 2, 3],
     tables=lambda p: ft(OOB, 2, 0, lambda s, a: {**{("G", 3 - k): ob_bit(k, s) for k in range(4)},
                                                 **dig(1, 10 if OB[p][0] else 11), **dig(0, OB[p][1])}),
     answer=lambda p: (ob_eq(p), 0x3), describe=lambda p: f"{'LA' if OB[p][0] else 'LB'}{OB[p][1]} = {EQB[ob_eq(p)]}",
     B=[LTO + "     " + TOB + "     answer: SW3..SW0"], L=[], F=[],
-    steps=[(["בקר הרמזור, טבלת היציאות ומשוואות היציאה של שקופיות 13-14. בלוח לוגיקת היציאה שלו.", STC, CTO, LTO, TOB,
+    steps=[(["בקר הרמזור, טבלת היציאות ומשוואות היציאה של שקופיות 7-8 בהרצאה 7. בלוח לוגיקת היציאה שלו.", STC, CTO, LTO, TOB,
              "הציבו כל מצב. בכל מצב שבו הביט שבתצוגה דולק, הרימו את המתג שלו:", SL4.replace("S = ", "S1 S0 = ")],
             lambda q, p: (sum(ob_bit(p, s) << s for s in range(4)), 0xF)),
            (["מה המשוואה של הביט הזה?", LTO, TOB, "bit = ?"] + code(EQB), lambda q, p: (ob_eq(p), 0x3))]))
@@ -950,7 +950,7 @@ W.append(Q(id="TLTRACE", name="TLTRACE", title="שני שעונים ברמזור
     tables=lambda p: ft(OTT, 2, 2, lambda s, inb: {**dig(3, p[0]), **dig(2, tb_next((9, 9), s, inb)), **dig(1, p[1]), **dig(0, p[2])}),
     answer=lambda p: (tt_after(p, 2), 0x3), describe=lambda p: f"S{p[0]} TA={p[1]} TB={p[2]}: S{tt_after(p, 1)}, S{tt_after(p, 2)}",
     B=[LTT + "     " + TTT + "     answer: SW1 SW0"], L=[], F=[],
-    steps=[(["בקר הרמזור, דיאגרמת הזמנים של שקופיות 15-16. בלוח לוגיקת המצב הבא שלו.", STC, LTT, TTT, SET,
+    steps=[(["בקר הרמזור, דיאגרמת הזמנים של שקופיות 9-10 בהרצאה 7. בלוח לוגיקת המצב הבא שלו.", STC, LTT, TTT, SET,
              "החיישנים לא משתנים. באיזה מצב תהיו אחרי שעון אחד?"] + code(["S0", "S1", "S2", "S3"]), lambda q, p: (tt_after(p, 1), 0x3)),
            (["ואחרי שעון נוסף?", FOLLOW, LTT, TTT] + code(["S0", "S1", "S2", "S3"]), lambda q, p: (tt_after(p, 2), 0x3))]))
 
@@ -969,7 +969,7 @@ W.append(Q(id="TLWAIT", name="TLWAIT", title="מתי יהיה ירוק?", inputs
                                                    **dig(0, tb_next((9, 9), s, inb))}),
     answer=lambda p: (wt(p), 0x3), describe=lambda p: f"from S{p[0]}, street {'A' if p[1] else 'B'} green after {wt(p)} clocks",
     B=[LWT + "     " + TWT + "     lights = LEDG7..5, LEDG2..0     answer: SW1 SW0"], L=[], F=[],
-    steps=[(["בקר הרמזור של שקופיות 8-10. בלוח לוגיקת המצב הבא והיציאות שלו.", STC, LWT, TWT] + LIGHTS +
+    steps=[(["בקר הרמזור של שקופיות 2-4 בהרצאה 7. בלוח לוגיקת המצב הבא והיציאות שלו.", STC, LWT, TWT] + LIGHTS +
             ["הציבו את מצב ההתחלה. מה הצבע עכשיו של הרחוב שבתצוגה?"] + code(COLORS),
             lambda q, p: (TL_OUT[p[0]][0 if p[1] else 1], 0x3)),
            (["שני החיישנים למטה. אחרי כמה שעונים הרחוב שבתצוגה ירוק?", FOLLOW, LWT, TWT, "TA = 0     TB = 0",
@@ -986,7 +986,7 @@ W.append(Q(id="MOORESTAY", name="MOORESTAY", title="מתי גלאי המור נ�
     tables=lambda p: ft(OMS, 2, 1, lambda s, a: {("G", 2): int(s == 2), ("G", 1): mo_nx(s, a) >> 1, ("G", 0): mo_nx(s, a) & 1, **dig(3, p)}),
     answer=lambda p: (ms_stay(p), 0x3), describe=lambda p: f"S{p}: smile {int(p == 2)}, stays with {STAYM[ms_stay(p)]}",
     B=[LMO + "     " + TMS + "     answer: SW1 SW0"], L=[], F=[],
-    steps=[(["גלאי הרצף של מור של שקופית 23. בלוח הלוגיקה שלו.", "S0: if (a) S0 else S1     S1: if (a) S2 else S1     S2: if (a) S0 else S1",
+    steps=[(["גלאי הרצף של מור של שקופית 25 בהרצאה 7. בלוח הלוגיקה שלו.", "S0: if (a) S0 else S1     S1: if (a) S2 else S1     S2: if (a) S0 else S1",
              CMO, LMO, TMS, SET, "האם החיוך דולק?"] + UP0("דולק", "כבוי"), lambda q, p: (int(p == 2), 0x1)),
            (["הזיזו רק את הכניסה. באיזה ערך שלה המצב הבא שווה למצב הנוכחי?", CMO, LMO, TMS] + code(STAYM),
             lambda q, p: (ms_stay(p), 0x3))]))
@@ -1008,7 +1008,7 @@ W.append(Q(id="MOORESEQ", name="MOORESEQ", title="ארבעה ביטים לגלא
     tables=lambda p: ft(OMQ, 2, 1, lambda s, a: {("G", 2): int(s == 2), ("G", 1): mo_nx(s, a) >> 1, ("G", 0): mo_nx(s, a) & 1, **seqhex(p)}),
     answer=lambda p: (mo_run(p).count(2), 0x3), describe=lambda p: f"{p:04b}: states {mo_run(p)}, smile {mo_run(p).count(2)} times",
     B=[LMO + "     " + TSQ + "     answer: SW1 SW0"], L=[], F=[],
-    steps=[(["גלאי הרצף של מור של שקופית 23. בלוח הלוגיקה שלו.", CMO, LMO, TSQ, FOLLOW,
+    steps=[(["גלאי הרצף של מור של שקופית 25 בהרצאה 7. בלוח הלוגיקה שלו.", CMO, LMO, TSQ, FOLLOW,
              "התחילו במצב 0 והכניסו את הביטים שבתצוגה, ביט בכל שעון. באיזה מצב אתם בסוף?"] + code(["S0", "S1", "S2"]),
             lambda q, p: (mo_run(p)[-1], 0x3)),
            (["אחרי כמה מארבעת השעונים החיוך דלק?", LMO, TSQ, "0 = all down"] + cnt(2), lambda q, p: (mo_run(p).count(2), 0x3))]))
@@ -1028,7 +1028,7 @@ W.append(Q(id="MEALYSEQ", name="MEALYSEQ", title="ארבעה ביטים לגלא
     tables=lambda p: ft(OLQ, 1, 1, lambda s, a: {("G", 1): s & a, ("G", 0): 1 - a, **seqhex(p)}),
     answer=lambda p: (sum(me_run(p)), 0x3), describe=lambda p: f"{p:04b}: smiles {me_run(p)}",
     B=[LML + "     " + TSQ + "     answer: SW2..SW0"], L=[], F=[],
-    steps=[(["גלאי הרצף של מילי של שקופית 25. בלוח הלוגיקה שלו.", "S0 = 0     S1 = 1", LML, TSQ, FOLLOW,
+    steps=[(["גלאי הרצף של מילי של שקופית 26 בהרצאה 7. בלוח הלוגיקה שלו.", "S0 = 0     S1 = 1", LML, TSQ, FOLLOW,
              "התחילו במצב 0. בכל ביט: הציבו אותו בכניסה, הסתכלו על החיוך, ואז שעון. באיזה ביט החיוך דולק לראשונה?",
              "0 = never = all down"] + cnt(4), lambda q, p: (me_first(p), 0x7)),
            (["בכמה מארבעת הביטים החיוך דלק?", LML, TSQ, "0 = all down"] + cnt(2), lambda q, p: (sum(me_run(p)), 0x3))]))
@@ -1042,12 +1042,12 @@ def bd_f(p, st, a):
     ms, me = st >> 1, st & 1
     nx = mo_nx(ms, a)
     return {("G", 7): int(ms == 2), ("G", 6): nx >> 1, ("G", 5): nx & 1, ("G", 1): me & a, ("G", 0): 1 - a, **seqhex(p, 3)}
-W.append(Q(id="BOTHDET", name="BOTHDET", title="מור ומילי של שקופיות 23 ו-25 על אותם ביטים", inputs=[9, 8, 7, 6], flat=True, small=True,
+W.append(Q(id="BOTHDET", name="BOTHDET", title="מור ומילי של שקופיות 25-26 בהרצאה 7 על אותם ביטים", inputs=[9, 8, 7, 6], flat=True, small=True,
     outs=OBD, hexes=[None, None, None, None], variants=list(range(8)),
     tables=lambda p: ft(OBD, 3, 1, lambda st, a: bd_f(p, st, a)),
     answer=lambda p: (me_first(p, 3), 0x3), describe=lambda p: f"{p:03b}: Mealy smiles in bit {me_first(p, 3)}, Moore after clock {me_first(p, 3)}",
     B=[LBD[0] + "     " + LBD[1] + "     " + LBD[2] + "     " + TBD + "     answer: SW1 SW0"], L=[], F=[],
-    steps=[(["שני גלאי הרצף של שקופיות 23 ו-25, מור ומילי, על אותה כניסה. בלוח הלוגיקה של שניהם.", "Moore:  " + CMO] + LBD + [TBD, FOLLOW,
+    steps=[(["שני גלאי הרצף של שקופיות 25-26 בהרצאה 7, מור ומילי, על אותה כניסה. בלוח הלוגיקה של שניהם.", "Moore:  " + CMO] + LBD + [TBD, FOLLOW,
              "התחילו את שניהם במצב 0. בכל ביט: הציבו אותו בכניסה, הסתכלו, ואז שעון.",
              "באיזה ביט החיוך של המילי דולק לראשונה (לפני השעון)?", "0 = never = all down"] + cnt(3), lambda q, p: (me_first(p, 3), 0x3)),
            (["ואחרי כמה שעונים החיוך של המור דולק לראשונה?"] + LBD + [TBD, "0 = never = all down"] + cnt(3),
@@ -1119,46 +1119,46 @@ def opts(*names):				# a Hebrew choice: "1 - x     2 - y ..." and the count swit
 LOOK = "1. פתחו את המצגת בשקופית שלמעלה, והסתכלו בה."
 COL3 = ("ירוק", "צהוב", "אדום")
 SLIDEQ = {
-    "ONEHOT17": (["2. בשקופית 17: בקידוד אחד-חם, כמה ביטים שווים 1 בכל קוד?"] + cnt(4), 1),
-    "D3AFTER": (["2. בשקופית 21: לאיזה מצב מגיע החץ שיוצא מהמצב הזה?", "S1"] + code(["S0", "S1", "S2"]), 2),
-    "D3EQ": (["2. בשקופית 6: באיזה שלב של התהליך כותבים משוואות בוליאניות?"] + cnt(7), 6),
-    "FFCOUNT": (["2. בשקופית 17: איזה קידוד צריך יותר דלגלגים?"] + opts("בינארי", "אחד-חם"), 2),
-    "DIVN": (["2. בשקופית 21: המכונה עוברת חץ אחד בכל שעון. אחרי כמה שעונים היא חוזרת למצב שממנו התחילה?"] + cnt(4), 3),
-    "RHO": (["2. בשקופית 3: המצב הבא נקבע לפי המצב הנוכחי ולפי מה?"] + opts("הכניסות", "היציאות", "השעון בלבד"), 1),
-    "NEXT2": (["2. בשקופית 11: כמה שורות יש בטבלת המעברים?"] + cnt(8), 6),
-    "NEXTEQ": (["2. בשקופית 12: מה הקוד של המצב הזה?", "S2", "SW1 SW0 = the code"], 2, 0x3),
-    "OUTTAB": (["2. בשקופית 13: מה הקוד של הצבע הצהוב?", "SW1 SW0 = the code"], 1, 0x3),
-    "MOOREMEALY": (["2. בשקופית 4: באיזו מכונה היציאות תלויות רק במצב הנוכחי?"] + opts("מור", "מילי"), 1),
-    "STATEDIAG": (["2. בשקופית 10: מה מצייר חץ (קשת) בדיאגרמה?"] + opts("מצב", "מעבר", "יציאה"), 2),
-    "SHORTEST": (["2. בשקופית 10: באיזה צבע הרמזור הזה במצב שבשקופית?", "LA"] + opts(*COL3), 1),
-    "UNREACH": (["2. בשקופית 10: במכונת מור, איפה כתובות היציאות?"] + opts("על החצים", "בתוך כל מצב", "מתחת לדיאגרמה"), 2),
-    "TRAP": (["2. בשקופית 10: באיזה צבע הרמזור הזה במצב שבשקופית?", "LB"] + opts(*COL3), 3),
-    "TLNEXT": (["2. בשקופית 12: מה המצב הבא בשורה הזו?", "S = S0     TA = 0"] + code(["S0", "S1", "S2", "S3"]), 1),
-    "TLOUT": (["2. בשקופית 13: באיזה צבע הרמזור במצב הזה?", "S2     LB = ?"] + opts(*COL3), 1),
-    "TL1HOT": (["2. בשקופית 18: מה הקוד אחד-חם של המצב הזה?", "S2", "SW3 SW2 SW1 SW0 = the code"], 4),
-    "TLSTAY": (["2. בשקופית 10: מה כתוב ליד החץ שנכנס למצב?"] + opts("שעון", "איפוס", "חיישן"), 2),
-    "TLOUTBIT": (["2. בשקופית 14: מה המשוואה של היציאה הזו?", "LA1 = ?"] + code(["S0", "S1", "S1 S0"]), 1),
-    "TLTRACE": (["2. בשקופית 16: באיזה מחזור המצב הנוכחי משתנה בפעם הראשונה ל:", "S = S1", "Cycle = ?"] + cnt(10), 5),
-    "TLWAIT": (["2. בשקופית 9: כמה כניסות יש לבקר?"] + cnt(6), 4),
-    "TRAFFIC": (["2. בשקופית 9: כמה יציאות יש לבקר?"] + cnt(6), 2),
-    "TLCYCLE": (["2. בשקופית 11: לכמה מצבים יש שתי שורות בטבלה (המעבר תלוי בחיישן)?"] + cnt(4), 2),
-    "TRAFFICRESET": (["2. בשקופית 12: מה הקוד של המצב הזה?", "S3", "SW1 SW0 = the code"], 3, 0x3),
-    "TLPOLARITY": (["2. בשקופית 8: מתי החיישן שווה 1?", "TA"] + opts("כשיש תנועה", "כשאין תנועה"), 1),
-    "LIGHTCODE": (["2. בשקופית 13: מה הקוד של הצבע האדום?", "SW1 SW0 = the code"], 2, 0x3),
-    "TLOUTEQ": (["2. בשקופית 14: מה המשוואה של היציאה הזו?", "LB1 = ?"] + code(["S1", "S1'", "S0"]), 1),
-    "ONEHOT": (["2. בשקופית 18: כמה ביטים יש בכל קוד אחד-חם?"] + cnt(8), 4),
-    "TRAFFICBUG": (["2. בשקופית 10: מה כתוב בתוך המצב, מתחת לשם שלו?"] + opts("הצבעים של שני הרמזורים", "החיישנים", "הקוד הבינארי"), 1),
-    "MOORESTAY": (["2. בשקופית 23: באיזה מצב החיוך דולק?"] + code(["S0", "S1", "S2"]), 2),
-    "MOORESEQ": (["2. בשקופית 23: לאן הולך החץ שיוצא מהמצב הזה כשהכניסה 1?", "S1"] + code(["S0", "S1", "S2"]), 2),
-    "MEALYSEQ": (["2. בשקופית 25: כמה מצבים יש בגלאי המילי?"] + cnt(4), 2),
-    "BOTHDET": (["2. בשקופית 25: מה היציאה שכתובה על החץ הזה?", "S1 -> S0"] + UP0("1", "0"), 1, 0x1),
-    "SEQDET": (["2. בשקופית 23: כמה חצים יוצאים מכל מצב?"] + cnt(4), 2),
-    "SEQCOUNT": (["2. בשקופית 23: מה היציאה במצב הזה?", "S2"] + UP0("1", "0"), 1, 0x1),
-    "TWODET": (["2. בשקופית 23: לאן הולך החץ שיוצא מהמצב הזה כשהכניסה 0?", "S2"] + code(["S0", "S1", "S2"]), 1),
-    "OVERLAP": (["2. בשקופית 23: לאן הולך החץ שיוצא מהמצב הזה כשהכניסה 0?", "S1"] + code(["S0", "S1", "S2"]), 1),
-    "MEALYOUT": (["2. בשקופית 4: במכונת מילי, היציאות תלויות במה?"] + opts("רק במצב הנוכחי", "במצב הנוכחי ובכניסות"), 2),
-    "BLOCKBUG": (["2. בשקופית 20: איזה בלוק שומר את המצב?"] + opts("לוגיקת המצב הבא", "אוגר המצב", "לוגיקת היציאה"), 2),
-    "UPDOWN": (["2. בשקופית 6: באיזה שלב של התהליך משרטטים את דיאגרמת המעברים?"] + cnt(7), 2),
+    "ONEHOT17": (["2. בשקופית 11 בהרצאה 7: בקידוד אחד-חם, כמה ביטים שווים 1 בכל קוד?"] + cnt(4), 1),
+    "D3AFTER": (["2. בשקופית 13 בהרצאה 7: לאיזה מצב מגיע החץ שיוצא מהמצב הזה?", "S1"] + code(["S0", "S1", "S2"]), 2),
+    "D3EQ": (["2. בשקופית 5: באיזה שלב של התהליך כותבים משוואות בוליאניות?"] + cnt(7), 6),
+    "FFCOUNT": (["2. בשקופית 11 בהרצאה 7: איזה קידוד צריך יותר דלגלגים?"] + opts("בינארי", "אחד-חם"), 2),
+    "DIVN": (["2. בשקופית 13 בהרצאה 7: המכונה עוברת חץ אחד בכל שעון. אחרי כמה שעונים היא חוזרת למצב שממנו התחילה?"] + cnt(4), 3),
+    "RHO": (["2. בשקופית 15 בהרצאה 7: המצב הבא נקבע לפי המצב הנוכחי ולפי מה?"] + opts("הכניסות", "היציאות", "השעון בלבד"), 1),
+    "NEXT2": (["2. בשקופית 5 בהרצאה 7: כמה שורות יש בטבלת המעברים?"] + cnt(8), 6),
+    "NEXTEQ": (["2. בשקופית 6 בהרצאה 7: מה הקוד של המצב הזה?", "S2", "SW1 SW0 = the code"], 2, 0x3),
+    "OUTTAB": (["2. בשקופית 7 בהרצאה 7: מה הקוד של הצבע הצהוב?", "SW1 SW0 = the code"], 1, 0x3),
+    "MOOREMEALY": (["2. בשקופית 16 בהרצאה 7: באיזו מכונה היציאות תלויות רק במצב הנוכחי?"] + opts("מור", "מילי"), 1),
+    "STATEDIAG": (["2. בשקופית 4 בהרצאה 7: מה מצייר חץ (קשת) בדיאגרמה?"] + opts("מצב", "מעבר", "יציאה"), 2),
+    "SHORTEST": (["2. בשקופית 4 בהרצאה 7: באיזה צבע הרמזור הזה במצב שבשקופית?", "LA"] + opts(*COL3), 1),
+    "UNREACH": (["2. בשקופית 4 בהרצאה 7: במכונת מור, איפה כתובות היציאות?"] + opts("על החצים", "בתוך כל מצב", "מתחת לדיאגרמה"), 2),
+    "TRAP": (["2. בשקופית 4 בהרצאה 7: באיזה צבע הרמזור הזה במצב שבשקופית?", "LB"] + opts(*COL3), 3),
+    "TLNEXT": (["2. בשקופית 6 בהרצאה 7: מה המצב הבא בשורה הזו?", "S = S0     TA = 0"] + code(["S0", "S1", "S2", "S3"]), 1),
+    "TLOUT": (["2. בשקופית 7 בהרצאה 7: באיזה צבע הרמזור במצב הזה?", "S2     LB = ?"] + opts(*COL3), 1),
+    "TL1HOT": (["2. בשקופית 12 בהרצאה 7: מה הקוד אחד-חם של המצב הזה?", "S2", "SW3 SW2 SW1 SW0 = the code"], 4),
+    "TLSTAY": (["2. בשקופית 4 בהרצאה 7: מה כתוב ליד החץ שנכנס למצב?"] + opts("שעון", "איפוס", "חיישן"), 2),
+    "TLOUTBIT": (["2. בשקופית 8 בהרצאה 7: מה המשוואה של היציאה הזו?", "LA1 = ?"] + code(["S0", "S1", "S1 S0"]), 1),
+    "TLTRACE": (["2. בשקופית 10 בהרצאה 7: באיזה מחזור המצב הנוכחי משתנה בפעם הראשונה ל:", "S = S1", "Cycle = ?"] + cnt(10), 5),
+    "TLWAIT": (["2. בשקופית 3 בהרצאה 7: כמה כניסות יש לבקר?"] + cnt(6), 4),
+    "TRAFFIC": (["2. בשקופית 3 בהרצאה 7: כמה יציאות יש לבקר?"] + cnt(6), 2),
+    "TLCYCLE": (["2. בשקופית 5 בהרצאה 7: לכמה מצבים יש שתי שורות בטבלה (המעבר תלוי בחיישן)?"] + cnt(4), 2),
+    "TRAFFICRESET": (["2. בשקופית 6 בהרצאה 7: מה הקוד של המצב הזה?", "S3", "SW1 SW0 = the code"], 3, 0x3),
+    "TLPOLARITY": (["2. בשקופית 2 בהרצאה 7: מתי החיישן שווה 1?", "TA"] + opts("כשיש תנועה", "כשאין תנועה"), 1),
+    "LIGHTCODE": (["2. בשקופית 7 בהרצאה 7: מה הקוד של הצבע האדום?", "SW1 SW0 = the code"], 2, 0x3),
+    "TLOUTEQ": (["2. בשקופית 8 בהרצאה 7: מה המשוואה של היציאה הזו?", "LB1 = ?"] + code(["S1", "S1'", "S0"]), 1),
+    "ONEHOT": (["2. בשקופית 12 בהרצאה 7: כמה ביטים יש בכל קוד אחד-חם?"] + cnt(8), 4),
+    "TRAFFICBUG": (["2. בשקופית 4 בהרצאה 7: מה כתוב בתוך המצב, מתחת לשם שלו?"] + opts("הצבעים של שני הרמזורים", "החיישנים", "הקוד הבינארי"), 1),
+    "MOORESTAY": (["2. בשקופית 25 בהרצאה 7: באיזה מצב החיוך דולק?"] + code(["S0", "S1", "S2"]), 2),
+    "MOORESEQ": (["2. בשקופית 25 בהרצאה 7: לאן הולך החץ שיוצא מהמצב הזה כשהכניסה 1?", "S1"] + code(["S0", "S1", "S2"]), 2),
+    "MEALYSEQ": (["2. בשקופית 26 בהרצאה 7: כמה מצבים יש בגלאי המילי?"] + cnt(4), 2),
+    "BOTHDET": (["2. בשקופית 26 בהרצאה 7: מה היציאה שכתובה על החץ הזה?", "S1 -> S0"] + UP0("1", "0"), 1, 0x1),
+    "SEQDET": (["2. בשקופית 25 בהרצאה 7: כמה חצים יוצאים מכל מצב?"] + cnt(4), 2),
+    "SEQCOUNT": (["2. בשקופית 25 בהרצאה 7: מה היציאה במצב הזה?", "S2"] + UP0("1", "0"), 1, 0x1),
+    "TWODET": (["2. בשקופית 25 בהרצאה 7: לאן הולך החץ שיוצא מהמצב הזה כשהכניסה 0?", "S2"] + code(["S0", "S1", "S2"]), 1),
+    "OVERLAP": (["2. בשקופית 25 בהרצאה 7: לאן הולך החץ שיוצא מהמצב הזה כשהכניסה 0?", "S1"] + code(["S0", "S1", "S2"]), 1),
+    "MEALYOUT": (["2. בשקופית 16 בהרצאה 7: במכונת מילי, היציאות תלויות במה?"] + opts("רק במצב הנוכחי", "במצב הנוכחי ובכניסות"), 2),
+    "BLOCKBUG": (["2. בשקופית 3: איזה בלוק שומר את המצב?"] + opts("לוגיקת המצב הבא", "אוגר המצב", "לוגיקת היציאה"), 2),
+    "UPDOWN": (["2. בשקופית 5: באיזה שלב של התהליך משרטטים את דיאגרמת המעברים?"] + cnt(7), 2),
 }
 for q in W:
     if q.name in SLIDEQ:
