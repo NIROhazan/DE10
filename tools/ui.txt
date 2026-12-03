@@ -54,3 +54,6 @@ reset_ask_en = Y = yes, start it again          any other key = no
 lesson_end = כל הזמנים הם רק המלצה (סיום מומלץ: {0}). אפשר להמשיך לעבוד גם אחרי - שום דבר לא נעצר.
 welcome_back = ברוכים השבים! ההתקדמות נשמרה.
 bits_en = a switch: up = 1, down = 0     (SW9 SW8 = 10: SW9 up, SW8 down)
+sec_given = נתון
+sec_ask = השאלה
+sec_answer = התשובה

@@ -143,6 +143,15 @@ function Write-Line([string]$s, [string]$color = "Gray") {
 		Write-Host "  $s" -ForegroundColor $color
 	}
 }
+# a full-width bar with a Hebrew label in the middle (the given / question / answer blocks of a question screen)
+function Write-Section([string]$label, [string]$color = "Gray") {
+	$w = 100
+	try { $w = [Math]::Max(60, $Host.UI.RawUI.WindowSize.Width - 2) } catch { }
+	$mid = "  " + (ConvertTo-Visual $label.Trim()) + "  "
+	$side = [Math]::Max(4, [int][Math]::Floor(($w - $mid.Length) / 2))
+	$bar = [string][char]0x2501
+	Write-Host (($bar * $side) + $mid + ($bar * $side)) -ForegroundColor $color
+}
 
 # ---- the fixed screen texts, in Hebrew (ui.txt, UTF-8). U "key" -> the text; a missing key shows the key itself.
 $script:UI = @{}

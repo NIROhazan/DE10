@@ -106,17 +106,41 @@ function Show-Step($k) {
 	Write-Line "$($q.Id)" Cyan
 	Write-Line ("$($q.Title)     " + ((U "step_head") -f $k, $last)) Cyan
 	Write-Host ""
-	$q.B | ForEach-Object { Write-Line $_ White }	# the data of the question: bright white, never faint gray
 	# only the data THIS step needs: the student's own text (statement, expression, story...) appears where the step
 	# has an "@P" line, and nowhere else (gen.py puts "@P" into every step that uses it)
 	$mine = if ($q.P.ContainsKey($pub)) { @($q.P[$pub]) } else { @() }
-	Write-Host ""
-	foreach ($l in $q.S[$k]) {
-		if ($l -eq "@P") { $mine | ForEach-Object { Write-Line $_ White } } else { Write-Line $l Yellow }
+	$lines = @($q.S[$k])
+	if ($lines -contains "@Q") {
+		# 2026-12-03: three blocks, physically apart (student feedback: given, question and answer were mixed):
+		#   @G given (white, with the B lines) - @Q the question (yellow) - @A how to answer (green, with the footer)
+		#   - @H hint (gray, last). Lines before the first mark belong to the given.
+		$sec = @{ G = @(); Q = @(); A = @(); H = @() }; $cur = "G"
+		foreach ($l in $lines) {
+			if ($l -match '^@([GQAH])$') { $cur = $Matches[1]; continue }
+			if ($l -eq "@P") { $sec[$cur] += $mine } else { $sec[$cur] += $l }
+		}
+		Write-Section (U "sec_given") White
+		$q.B | ForEach-Object { Write-Line $_ White }
+		$sec.G | ForEach-Object { Write-Line $_ White }
+		Write-Host ""
+		Write-Section (U "sec_ask") Yellow
+		$sec.Q | ForEach-Object { Write-Line $_ Yellow }
+		Write-Host ""
+		Write-Section (U "sec_answer") Green
+		$sec.A | ForEach-Object { Write-Line $_ Green }
+		Write-Line (U "foot") Green
+		Write-Line (U "foot_en") Green
+		if ($sec.H.Count) { Write-Host ""; $sec.H | ForEach-Object { Write-Line $_ DarkCyan } }
+	} else {
+		$q.B | ForEach-Object { Write-Line $_ White }	# the data of the question: bright white, never faint gray
+		Write-Host ""
+		foreach ($l in $lines) {
+			if ($l -eq "@P") { $mine | ForEach-Object { Write-Line $_ White } } else { Write-Line $l Yellow }
+		}
+		Write-Host ""
+		Write-Line (U "foot") Green
+		Write-Line (U "foot_en") Green
 	}
-	Write-Host ""
-	Write-Line (U "foot") Green
-	Write-Line (U "foot_en") Green
 	Write-Line (U "bits_en") White			# the screens write switch positions as bits
 	if ($dl) { Write-Line ((U "topic_end") -f ('{0:HH:mm}' -f $dl)) DarkGray }
 	Write-Line (U "nav") DarkGray
