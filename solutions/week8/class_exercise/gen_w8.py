@@ -57,7 +57,8 @@ numq("TPDMAX", "כמה זמן מותר ללוגיקה?", 4,
      lambda p: f"Tc {p[0]} tpcq {p[1]} tsetup {p[2]}: tpd max {p[0] - p[1] - p[2]}")
 
 L5 = "HEX3 = tccq     HEX2 = tcd     HEX1 = thold"
-numq("HOLDOK", "אילוץ ההחזקה", 3, rv(83, 200, lambda r: (r.randint(1, 9), r.randint(0, 9), r.randint(1, 9))),
+numq("HOLDOK", "אילוץ ההחזקה", 3,
+     rv(83, 200, lambda r: (lambda a, b, c: (a, b, c) if a + b != c else None)(r.randint(1, 9), r.randint(0, 9), r.randint(1, 9))),
      lambda p: [list(p)], L5,
      [(["בתצוגה ההשהיות של מסלול בין שני אוגרים:", L5, UNIT, "האם אילוץ ההחזקה מתקיים?", HOLDC] + UP0("מתקיים", "לא מתקיים"),
        lambda q, p: (int(p[0] + p[1] >= p[2]), 0x1)),
@@ -72,7 +73,8 @@ numq("SLACK", "האם המעגל עומד בזמן?", 4,
      lambda p: [[p[0] // 10, p[0] % 10, p[1], p[2]], [0, 0, p[3], 0]], "Tc, tpcq, tpd on page 1; tsetup on page 2",
      [(["בתצוגה שני דפים (המתג השמאלי מחליף):", L6, L6b, UNIT, "האם אילוץ ההתקנה מתקיים?", SETUP] + UP0("מתקיים", "לא מתקיים"),
        lambda q, p: (int(p[0] >= p[1] + p[2] + p[3]), 0x1)),
-      (["בכמה זמן המחזור גדול (או קטן) מהדרוש? כתבו את ההפרש בערך מוחלט:", "| Tc - (tpcq + tpd + tsetup) |"] + BIN6,
+      (["בתצוגה שני דפים (המתג השמאלי מחליף):", L6, L6b, UNIT,
+        "בכמה זמן המחזור גדול (או קטן) מהדרוש? כתבו את ההפרש בערך מוחלט:", "| Tc - (tpcq + tpd + tsetup) |"] + BIN6,
        lambda q, p: (abs(p[0] - p[1] - p[2] - p[3]), 0x3F))],
      lambda p: f"Tc {p[0]} needs {p[1] + p[2] + p[3]}", pages2=True)
 
@@ -92,13 +94,14 @@ numq("EXAMPLE", "הדוגמה משקופיות 10-11: שני שערים בטור
 # fixing a hold violation with buffers
 LB = "HEX3 = tccq     HEX2 = thold     HEX1 = tcd of one buffer"
 numq("BUFFERS", "כמה מאגרים לתקן את ההחזקה?", 3,
-     rv(86, 120, lambda r: (lambda a, h, b: (a, h, b) if h > a else None)(r.randint(0, 5), r.randint(3, 9), r.randint(1, 3))),
+     rv(86, 120, lambda r: (lambda a, h, b: (a, h, b) if h != a else None)(r.randint(0, 7), r.randint(2, 8), r.randint(1, 3))),
      lambda p: [list(p)], LB,
      [(["בתצוגה מסלול בלי לוגיקה בין שני אוגרים (חוט ישר):", LB, UNIT,
-        "האם אילוץ ההחזקה מתקיים בלי שום דבר באמצע?", HOLDC] + UP0("מתקיים", "לא מתקיים"), lambda q, p: (int(p[0] >= p[1]), 0x1)),
-      (["כמה מאגרים צריך לפחות להוסיף בדרך כדי שיתקיים?", "tccq + n tcd >= thold"] + cnt(9),
-       lambda q, p: (math.ceil((p[1] - p[0]) / p[2]), 0xF))],
-     lambda p: f"n = {math.ceil((p[1] - p[0]) / p[2])}")
+        "האם אילוץ ההחזקה מתקיים בלי שום דבר באמצע? לחוט אין השהיה:", "tcd = 0", HOLDC] + UP0("מתקיים", "לא מתקיים"),
+       lambda q, p: (int(p[0] >= p[1]), 0x1)),
+      (["כמה מאגרים צריך לפחות להוסיף בדרך כדי שיתקיים? (0 אם הוא כבר מתקיים)", "tccq + n tcd >= thold"] + cnt(9, 0),
+       lambda q, p: (max(0, math.ceil((p[1] - p[0]) / p[2])), 0xF))],
+     lambda p: f"n = {max(0, math.ceil((p[1] - p[0]) / p[2]))}")
 
 # ================================================================ topic 2: clock skew, metastability, synchronizers
 LS = "page 1 (SW9 down):  HEX3 = tpcq   HEX2 = tpd   HEX1 = tsetup   HEX0 = tskew"
@@ -131,17 +134,17 @@ numq("SKEWSLACK", "הטיה מותרת לפי אילוץ ההתקנה", 3,
 # a synchronizer: how many flip-flops between the switch and the LED (no clock button: the flip-flops' values are on
 # switches, and the LED shows the synchronized output after the next clock edge)
 SYN = ["A", "Q1", "Q2"]
-LSY = ["A = SW9 (the asynchronous input)     Q1 Q2 Q3 = SW8 SW7 SW6 (the flip-flops, now)",
+LSY = ["A = SW9 (the asynchronous input)     Q1 Q2 = SW8 SW7 (the flip-flops before the last one, now)",
        "Y = LEDG0 = the synchronized output after the next clock edge"]
-W.append(Q(id="SYNC", name="SYNC", title="מסנכרן", inputs=[9, 8, 7, 6], flat=True,
+W.append(Q(id="SYNC", name="SYNC", title="מסנכרן", inputs=[9, 8, 7], flat=True,
     outs=[("G", 0)], hexes=[None, None, None, None], variants=[1, 2, 3],
-    tables=lambda n: [[(r >> (4 - n)) & 1 for r in range(16)]],
+    tables=lambda n: [[(r >> (3 - n)) & 1 for r in range(8)]],
     answer=lambda n: (int(n >= 2), 0x1), describe=lambda n: f"{n} flip-flops",
     B=["     ".join(LSY) + "     answer: SW3..SW0"], L=[], F=[],
     steps=[(["בלוח מסנכרן: שרשרת של דלגלגים. הכניסה האסינכרונית נכנסת לדלגלג הראשון, והיציאה היא הדלגלג האחרון.",
-             "A -> Q1 -> Q2 -> Q3 -> ..."] + LSY + ["את איזה ערך היציאה מעתיקה בעליית השעון הבאה?"] + code(SYN),
+             "A -> Q1 -> Q2 -> ..."] + LSY + ["את איזה ערך היציאה מעתיקה בעליית השעון הבאה?"] + code(SYN),
             lambda q, n: (n - 1, 0x3)),
-           (["בלוח אותו מסנכרן:", "A -> Q1 -> Q2 -> Q3 -> ..."] + LSY +
+           (["בלוח אותו מסנכרן:", "A -> Q1 -> Q2 -> ..."] + LSY +
             ["כמה דלגלגים יש במסנכרן? (היציאה היא הדלגלג האחרון)"] + cnt(3), lambda q, n: (n, 0xF)),
            (["בלוח אותו מסנכרן.", "מסנכרן טוב בנוי משני דלגלגים לפחות. הוא מספיק?"] + UP0("כן", "לא"),
             lambda q, n: (int(n >= 2), 0x1))]))
@@ -161,15 +164,20 @@ numq("RESOLVE", "כמה זמן יש להתייצבות?", 3,
 # ================================================================ topic 3: parallelism, delays in SystemVerilog
 def per_hour(minutes):
     return 60 // minutes
-LC = "HEX3 = minutes of step 1     HEX2 HEX1 = minutes of step 2"
-VCK = [(a, b) for a in range(1, 10) for b in range(10, 60) if 60 % (a + b) == 0 and 60 % b == 0]
-numq("LATENCY", "זמן אחזור וקצב: עוגיות", 3, VCK, lambda p: [[p[0], p[1] // 10, p[1] % 10]], LC,
-     [(["אפייה בשני שלבים (הכנה ואפייה), מגש אחד בכל פעם. הזמנים בתצוגה:", LC,
+LC = "HEX3 = minutes of step 1     HEX2 HEX1 = minutes of step 2     HEX0 = hours"
+LC2 = "HEX3 = minutes of step 1     HEX2 HEX1 = minutes of step 2"
+VCK = [(a, b, h) for a in range(1, 10) for b in range(10, 60) for h in range(1, 10)
+       if 60 * h % (a + b) == 0 and 60 * h % b == 0 and 60 * h // b <= 63]
+numq("LATENCY", "זמן אחזור וקצב: עוגיות", 4, VCK, lambda p: [[p[0], p[1] // 10, p[1] % 10, p[2]]], LC,
+     [(["אפייה בשני שלבים (הכנה ואפייה), מגש אחד בכל פעם. הזמנים בתצוגה:", LC2,
         "מה זמן האחזור של מגש אחד (בדקות)?", "latency = step 1 + step 2"] + BIN6, lambda q, p: (p[0] + p[1], 0x3F)),
-      (["כמה מגשים בשעה, בלי מקביליות?", "throughput = 60 / latency"] + BIN6, lambda q, p: (per_hour(p[0] + p[1]), 0x3F)),
-      (["עם צנרת (מגש חדש מתחיל הכנה כשהקודם בתנור): כמה מגשים בשעה?", "throughput = 60 / the longest step"] + BIN6,
-       lambda q, p: (per_hour(max(p)), 0x3F))],
-     lambda p: f"latency {p[0] + p[1]}, {per_hour(p[0] + p[1])}/h, pipelined {per_hour(max(p))}/h")
+      (["בלי מקביליות: מגש חדש מתחיל הכנה רק כשהקודם יוצא מהתנור. בתצוגה:", LC,
+        "כמה מגשים יוצאים במספר השעות שבתצוגה?", "trays = hours x 60 / latency"] + BIN6,
+       lambda q, p: (p[2] * 60 // (p[0] + p[1]), 0x3F)),
+      (["עם צנרת: מגש חדש מתחיל הכנה כשהקודם בתנור. בתצוגה:", LC,
+        "כמה מגשים יוצאים במספר השעות שבתצוגה?", "trays = hours x 60 / the longest step"] + BIN6,
+       lambda q, p: (p[2] * 60 // max(p[:2]), 0x3F))],
+     lambda p: f"latency {p[0] + p[1]}, in {p[2]} h: {p[2] * 60 // (p[0] + p[1])}, pipelined {p[2] * 60 // max(p[:2])}")
 
 LP = "HEX3 = workers     HEX2 HEX1 = minutes for one tray (latency)"
 VSP = [(n, l) for n in range(2, 6) for l in (10, 12, 15, 20, 30)]
@@ -386,8 +394,8 @@ LNT = "HEX3 = stages     HEX2 HEX1 = tokens     HEX0 = Tc (ns)"
 numq("NTOKENS", "כמה זמן לכמה אסימונים?", 4,
      rv(108, 220, lambda r: (lambda k, n, tc: (k, n, tc) if (k + n - 1) * tc <= 511 else None)(r.randint(2, 5), r.randint(10, 40), r.randint(1, 9))),
      lambda p: [[p[0], p[1] // 10, p[1] % 10, p[2]]], LNT,
-     [(["צנרת: אסימון חדש נכנס בכל מחזור. בתצוגה:", "HEX3 = stages", "אחרי כמה מחזורים יוצא האסימון הראשון?", "latency = stages"] + cnt(5),
-       lambda q, p: (p[0], 0xF)),
+     [(["צנרת: אסימון חדש נכנס בכל מחזור. בתצוגה:", "HEX3 = stages     HEX0 = Tc (ns)",
+        "כמה ננו-שניות עד שהאסימון הראשון יוצא?", "latency = stages x Tc"] + binl(6), lambda q, p: (p[0] * p[2], 0x3F)),
       (["צנרת: אסימון חדש נכנס בכל מחזור. בתצוגה:", "HEX3 = stages     HEX2 HEX1 = tokens",
         "אחרי כמה מחזורים יוצא האסימון האחרון?", "cycles = stages + tokens - 1"] + binl(6), lambda q, p: (p[0] + p[1] - 1, 0x3F)),
       (["צנרת: אסימון חדש נכנס בכל מחזור. בתצוגה:", LNT,
@@ -565,7 +573,7 @@ numq("TCQ4", "שקופית 4: מתי היציאה משתנה", 2,
 L7a = "HEX3 = tpcq     HEX2 = tsetup"
 L7 = "HEX3 = tpcq     HEX2 = tsetup     HEX1 = tpd of the logic"
 numq("OVERHEAD7", "שקופית 7: התקורה של האוגרים", 3,
-     rv(132, 200, lambda r: (lambda a, b, c: (a, b, c) if a + b != c else None)(r.randint(1, 7), r.randint(1, 7), r.randint(2, 14))),
+     rv(132, 200, lambda r: (lambda a, b, c: (a, b, c) if a + b != c else None)(r.randint(1, 5), r.randint(1, 5), r.randint(2, 9))),
      lambda p: [list(p)], L7,
      [(["השקופית של אילוץ ההתקנה (7): החלק של האוגרים בזמן המחזור נקרא תקורה.", "sequencing overhead = tpcq + tsetup",
         "בתצוגה:", L7a, UNIT, "מה התקורה?"] + binl(5), lambda q, p: (p[0] + p[1], 0x1F)),

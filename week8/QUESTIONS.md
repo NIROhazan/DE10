@@ -302,6 +302,10 @@
 
 **שלב 2**
 
+- בתצוגה שני דפים (המתג השמאלי מחליף):
+- `page 1 (SW9 down):  HEX3 HEX2 = Tc     HEX1 = tpcq     HEX0 = tpd`
+- `page 2 (SW9 up):    HEX1 = tsetup`
+- `all times in units of 10 ps (5 = 50 ps)`
 - בכמה זמן המחזור גדול (או קטן) מהדרוש? כתבו את ההפרש בערך מוחלט:
 - `| Tc - (tpcq + tpd + tsetup) |`
 - `32 = SW5     16 = SW4     8 = SW3     4 = SW2     2 = SW1     1 = SW0`
@@ -659,15 +663,15 @@
 
 ### Q29 - מסנכרן
 
-- **מתגים ונורות:** `A = SW9 (the asynchronous input)     Q1 Q2 Q3 = SW8 SW7 SW6 (the flip-flops, now)     Y = LEDR0 = the synchronized output after the next clock edge     answer: SW3..SW0`
+- **מתגים ונורות:** `A = SW9 (the asynchronous input)     Q1 Q2 = SW8 SW7 (the flip-flops before the last one, now)     Y = LEDR0 = the synchronized output after the next clock edge     answer: SW3..SW0`
 - **שלבים:** 3
 
 **שלב 1**
 
 - הרצאה 8, שקופיות 21-23
 - בלוח מסנכרן: שרשרת של דלגלגים. הכניסה האסינכרונית נכנסת לדלגלג הראשון, והיציאה היא הדלגלג האחרון.
-- `A -> Q1 -> Q2 -> Q3 -> ...`
-- `A = SW9 (the asynchronous input)     Q1 Q2 Q3 = SW8 SW7 SW6 (the flip-flops, now)`
+- `A -> Q1 -> Q2 -> ...`
+- `A = SW9 (the asynchronous input)     Q1 Q2 = SW8 SW7 (the flip-flops before the last one, now)`
 - `Y = LEDR0 = the synchronized output after the next clock edge`
 - את איזה ערך היציאה מעתיקה בעליית השעון הבאה?
 - `A = all down     Q1 = SW0     Q2 = SW1`
@@ -675,8 +679,8 @@
 **שלב 2**
 
 - בלוח אותו מסנכרן:
-- `A -> Q1 -> Q2 -> Q3 -> ...`
-- `A = SW9 (the asynchronous input)     Q1 Q2 Q3 = SW8 SW7 SW6 (the flip-flops, now)`
+- `A -> Q1 -> Q2 -> ...`
+- `A = SW9 (the asynchronous input)     Q1 Q2 = SW8 SW7 (the flip-flops before the last one, now)`
 - `Y = LEDR0 = the synchronized output after the next clock edge`
 - כמה דלגלגים יש במסנכרן? (היציאה היא הדלגלג האחרון)
 - `1 = SW0 2 = SW1 3 = SW1+SW0`
@@ -796,7 +800,7 @@
 
 ### Q39 - זמן אחזור וקצב: עוגיות
 
-- **מתגים ונורות:** `HEX3 = minutes of step 1     HEX2 HEX1 = minutes of step 2     answer: SW8..SW0`
+- **מתגים ונורות:** `HEX3 = minutes of step 1     HEX2 HEX1 = minutes of step 2     HEX0 = hours     answer: SW8..SW0`
 - **שלבים:** 3
 
 **שלב 1**
@@ -810,14 +814,18 @@
 
 **שלב 2**
 
-- כמה מגשים בשעה, בלי מקביליות?
-- `throughput = 60 / latency`
+- בלי מקביליות: מגש חדש מתחיל הכנה רק כשהקודם יוצא מהתנור. בתצוגה:
+- `HEX3 = minutes of step 1     HEX2 HEX1 = minutes of step 2     HEX0 = hours`
+- כמה מגשים יוצאים במספר השעות שבתצוגה?
+- `trays = hours x 60 / latency`
 - `32 = SW5     16 = SW4     8 = SW3     4 = SW2     2 = SW1     1 = SW0`
 
 **שלב 3**
 
-- עם צנרת (מגש חדש מתחיל הכנה כשהקודם בתנור): כמה מגשים בשעה?
-- `throughput = 60 / the longest step`
+- עם צנרת: מגש חדש מתחיל הכנה כשהקודם בתנור. בתצוגה:
+- `HEX3 = minutes of step 1     HEX2 HEX1 = minutes of step 2     HEX0 = hours`
+- כמה מגשים יוצאים במספר השעות שבתצוגה?
+- `trays = hours x 60 / the longest step`
 - `32 = SW5     16 = SW4     8 = SW3     4 = SW2     2 = SW1     1 = SW0`
 
 ### Q41 - מקביליות מרחבית וזמנית יחד
@@ -900,10 +908,10 @@
 
 - הרצאה 8, שקופית 29
 - צנרת: אסימון חדש נכנס בכל מחזור. בתצוגה:
-- `HEX3 = stages`
-- אחרי כמה מחזורים יוצא האסימון הראשון?
-- `latency = stages`
-- `1 = SW0 2 = SW1 3 = SW1+SW0 4 = SW2 5 = SW2+SW0`
+- `HEX3 = stages     HEX0 = Tc (ns)`
+- כמה ננו-שניות עד שהאסימון הראשון יוצא?
+- `latency = stages x Tc`
+- `32 = SW5   16 = SW4   8 = SW3   4 = SW2   2 = SW1   1 = SW0`
 
 **שלב 2**
 

@@ -206,6 +206,10 @@ S1: Tc >= tpcq + tpd + tsetup
 S1: מתקיים - הרימו:
 S1: SW0
 S1: לא מתקיים - השאירו למטה.
+S2: בתצוגה שני דפים (המתג השמאלי מחליף):
+S2: page 1 (SW9 = 0):  HEX3 HEX2 = Tc     HEX1 = tpcq     HEX0 = tpd
+S2: page 2 (SW9 = 1):    HEX1 = tsetup
+S2: all times in units of 10 ps (5 = 50 ps)
 S2: בכמה זמן המחזור גדול (או קטן) מהדרוש? כתבו את ההפרש בערך מוחלט:
 S2: | Tc - (tpcq + tpd + tsetup) |
 S2: 32 = SW5     16 = SW4     8 = SW3     4 = SW2     2 = SW1     1 = SW0
@@ -255,14 +259,15 @@ B: HEX3 = tccq     HEX2 = thold     HEX1 = tcd of one buffer     answer: SW8..SW
 S1: בתצוגה מסלול בלי לוגיקה בין שני אוגרים (חוט ישר):
 S1: HEX3 = tccq     HEX2 = thold     HEX1 = tcd of one buffer
 S1: all times in units of 10 ps (5 = 50 ps)
-S1: האם אילוץ ההחזקה מתקיים בלי שום דבר באמצע?
+S1: האם אילוץ ההחזקה מתקיים בלי שום דבר באמצע? לחוט אין השהיה:
+S1: tcd = 0
 S1: tccq + tcd >= thold
 S1: מתקיים - הרימו:
 S1: SW0
 S1: לא מתקיים - השאירו למטה.
-S2: כמה מאגרים צריך לפחות להוסיף בדרך כדי שיתקיים?
+S2: כמה מאגרים צריך לפחות להוסיף בדרך כדי שיתקיים? (0 אם הוא כבר מתקיים)
 S2: tccq + n tcd >= thold
-S2: 1 = SW0 2 = SW1 3 = SW1+SW0 4 = SW2 5 = SW2+SW0 6 = SW2+SW1 7 = SW2+SW1+SW0 8 = SW3 9 = SW3+SW0
+S2: 0 = all 0 1 = SW0 2 = SW1 3 = SW1+SW0 4 = SW2 5 = SW2+SW0 6 = SW2+SW1 7 = SW2+SW1+SW0 8 = SW3 9 = SW3+SW0
 
 [Q17] SKEW14 | שקופית 14: השעון השני מקדים | npub 1 | steps 3 | flat
 B: HEX3 = tpcq     HEX2 = tpd     HEX1 = tsetup     HEX0 = tskew     answer: SW8..SW0
@@ -466,17 +471,17 @@ S3: tskew <= min(Tc - (tpcq + tpd + tsetup), tccq + tcd - thold)
 S3: 8 = SW3     4 = SW2     2 = SW1     1 = SW0
 
 [Q29] SYNC | מסנכרן | npub 1 | steps 4 | flat
-B: A = SW9 (the asynchronous input)     Q1 Q2 Q3 = SW8 SW7 SW6 (the flip-flops, now)     Y = LEDR0 = the synchronized output after the next clock edge     answer: SW3..SW0
+B: A = SW9 (the asynchronous input)     Q1 Q2 = SW8 SW7 (the flip-flops before the last one, now)     Y = LEDR0 = the synchronized output after the next clock edge     answer: SW3..SW0
 S1: הרצאה 8, שקופיות 21-23
 S1: בלוח מסנכרן: שרשרת של דלגלגים. הכניסה האסינכרונית נכנסת לדלגלג הראשון, והיציאה היא הדלגלג האחרון.
-S1: A -> Q1 -> Q2 -> Q3 -> ...
-S1: A = SW9 (the asynchronous input)     Q1 Q2 Q3 = SW8 SW7 SW6 (the flip-flops, now)
+S1: A -> Q1 -> Q2 -> ...
+S1: A = SW9 (the asynchronous input)     Q1 Q2 = SW8 SW7 (the flip-flops before the last one, now)
 S1: Y = LEDR0 = the synchronized output after the next clock edge
 S1: את איזה ערך היציאה מעתיקה בעליית השעון הבאה?
 S1: A = all 0     Q1 = SW0     Q2 = SW1
 S2: בלוח אותו מסנכרן:
-S2: A -> Q1 -> Q2 -> Q3 -> ...
-S2: A = SW9 (the asynchronous input)     Q1 Q2 Q3 = SW8 SW7 SW6 (the flip-flops, now)
+S2: A -> Q1 -> Q2 -> ...
+S2: A = SW9 (the asynchronous input)     Q1 Q2 = SW8 SW7 (the flip-flops before the last one, now)
 S2: Y = LEDR0 = the synchronized output after the next clock edge
 S2: כמה דלגלגים יש במסנכרן? (היציאה היא הדלגלג האחרון)
 S2: 1 = SW0 2 = SW1 3 = SW1+SW0
@@ -676,18 +681,22 @@ S2: 64 = SW6   32 = SW5   16 = SW4   8 = SW3   4 = SW2   2 = SW1
 S2: 1 = SW0
 
 [Q39] LATENCY | זמן אחזור וקצב: עוגיות | npub 1 | steps 4 | flat
-B: HEX3 = minutes of step 1     HEX2 HEX1 = minutes of step 2     answer: SW8..SW0
+B: HEX3 = minutes of step 1     HEX2 HEX1 = minutes of step 2     HEX0 = hours     answer: SW8..SW0
 S1: הרצאה 8, שקופיות 29-31
 S1: אפייה בשני שלבים (הכנה ואפייה), מגש אחד בכל פעם. הזמנים בתצוגה:
 S1: HEX3 = minutes of step 1     HEX2 HEX1 = minutes of step 2
 S1: מה זמן האחזור של מגש אחד (בדקות)?
 S1: latency = step 1 + step 2
 S1: 32 = SW5     16 = SW4     8 = SW3     4 = SW2     2 = SW1     1 = SW0
-S2: כמה מגשים בשעה, בלי מקביליות?
-S2: throughput = 60 / latency
+S2: בלי מקביליות: מגש חדש מתחיל הכנה רק כשהקודם יוצא מהתנור. בתצוגה:
+S2: HEX3 = minutes of step 1     HEX2 HEX1 = minutes of step 2     HEX0 = hours
+S2: כמה מגשים יוצאים במספר השעות שבתצוגה?
+S2: trays = hours x 60 / latency
 S2: 32 = SW5     16 = SW4     8 = SW3     4 = SW2     2 = SW1     1 = SW0
-S3: עם צנרת (מגש חדש מתחיל הכנה כשהקודם בתנור): כמה מגשים בשעה?
-S3: throughput = 60 / the longest step
+S3: עם צנרת: מגש חדש מתחיל הכנה כשהקודם בתנור. בתצוגה:
+S3: HEX3 = minutes of step 1     HEX2 HEX1 = minutes of step 2     HEX0 = hours
+S3: כמה מגשים יוצאים במספר השעות שבתצוגה?
+S3: trays = hours x 60 / the longest step
 S3: 32 = SW5     16 = SW4     8 = SW3     4 = SW2     2 = SW1     1 = SW0
 
 [Q40] SPATIAL | מקביליות מרחבית | npub 1 | steps 3 | flat
@@ -751,10 +760,10 @@ S3: 1 = SW0
 B: HEX3 = stages     HEX2 HEX1 = tokens     HEX0 = Tc (ns)     answer: SW8..SW0
 S1: הרצאה 8, שקופית 29
 S1: צנרת: אסימון חדש נכנס בכל מחזור. בתצוגה:
-S1: HEX3 = stages
-S1: אחרי כמה מחזורים יוצא האסימון הראשון?
-S1: latency = stages
-S1: 1 = SW0 2 = SW1 3 = SW1+SW0 4 = SW2 5 = SW2+SW0
+S1: HEX3 = stages     HEX0 = Tc (ns)
+S1: כמה ננו-שניות עד שהאסימון הראשון יוצא?
+S1: latency = stages x Tc
+S1: 32 = SW5   16 = SW4   8 = SW3   4 = SW2   2 = SW1   1 = SW0
 S2: צנרת: אסימון חדש נכנס בכל מחזור. בתצוגה:
 S2: HEX3 = stages     HEX2 HEX1 = tokens
 S2: אחרי כמה מחזורים יוצא האסימון האחרון?
