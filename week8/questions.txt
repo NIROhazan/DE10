@@ -129,9 +129,6 @@ S2: @A
 S2: גדולה - הרימו:
 S2: SW0
 S2: לא גדולה - השאירו למטה.
-S2: @H
-S2: רמז: ההשהיה של הלוגיקה יכולה להיות גדולה מ-9, ואז התצוגה מראה אות:
-S2: A = 10   b = 11   C = 12   d = 13   E = 14
 
 [Q06] PATHS6 | שקופית 6: איזה מסלול לכל אילוץ | npub 1 | steps 3 | flat
 B: HEX3 = delay of path A     HEX2 = delay of path B
@@ -301,24 +298,39 @@ S2: רמז: העבירו אגף באילוץ ההחזקה:
 S2: tcd >= thold - tccq
 
 [Q13] SLACK | האם המעגל עומד בזמן? | npub 1 | steps 3 | flat
-B: Tc, tpcq, tpd on page 1; tsetup on page 2     SW9 = page 2     answer: SW8..SW0
+B: Tc, tpcq, tpd on page 1; tsetup on page 2     SW9 = page 2
+B: all times in units of 10 ps (5 = 50 ps)     answer: SW8..SW0
 S1: הרצאה 8, שקופיות 7-9
-S1: בתצוגה שני דפים (המתג השמאלי מחליף):
-S1: page 1 (SW9 = 0):  HEX3 HEX2 = Tc     HEX1 = tpcq     HEX0 = tpd
-S1: page 2 (SW9 = 1):    HEX1 = tsetup
-S1: all times in units of 10 ps (5 = 50 ps)
-S1: האם אילוץ ההתקנה מתקיים?
+S1: @G
+S1: נתון מסלול בין שני אוגרים. בתצוגה שני דפים, והמתג השמאלי מחליף ביניהם:
+S1: page 1 (SW9 = 0):
+S1: HEX3 HEX2 = Tc     HEX1 = tpcq     HEX0 = tpd
+S1: page 2 (SW9 = 1):
+S1: HEX1 = tsetup
+S1: זמן המחזור מוצג בשתי תצוגות, כמספר עשרוני: עשרות ואחדות.
+S1: אילוץ ההתקנה:
 S1: Tc >= tpcq + tpd + tsetup
+S1: @Q
+S1: בדקו אם אילוץ ההתקנה מתקיים.
+S1: @A
 S1: מתקיים - הרימו:
 S1: SW0
 S1: לא מתקיים - השאירו למטה.
-S2: בתצוגה שני דפים (המתג השמאלי מחליף):
-S2: page 1 (SW9 = 0):  HEX3 HEX2 = Tc     HEX1 = tpcq     HEX0 = tpd
-S2: page 2 (SW9 = 1):    HEX1 = tsetup
-S2: all times in units of 10 ps (5 = 50 ps)
-S2: בכמה זמן המחזור גדול (או קטן) מהדרוש? כתבו את ההפרש בערך מוחלט:
+S2: @G
+S2: אותו מסלול, ואותם נתונים בשני הדפים:
+S2: page 1 (SW9 = 0):
+S2: HEX3 HEX2 = Tc     HEX1 = tpcq     HEX0 = tpd
+S2: page 2 (SW9 = 1):
+S2: HEX1 = tsetup
+S2: @Q
+S2: חשבו בכמה זמן המחזור גדול מהזמן הדרוש, או קטן ממנו.
+S2: @A
+S2: שימו את ההפרש בלי סימן, כלומר בערך מוחלט, בבינארי על המתגים:
+S2: SW5 SW4 SW3 SW2 SW1 SW0
+S2: 40 = 101000 = SW5 + SW3
+S2: @H
+S2: רמז: הזמן הדרוש הוא אגף ימין של אילוץ ההתקנה:
 S2: | Tc - (tpcq + tpd + tsetup) |
-S2: 32 = SW5     16 = SW4     8 = SW3     4 = SW2     2 = SW1     1 = SW0
 
 [Q14] EXAMPLE | הדוגמה משקופיות 10-11: שני שערים בטור | npub 1 | steps 3 | flat
 B: tpcq tsetup tpd tcd / tccq thold     SW9 = page 2
@@ -402,19 +414,30 @@ S3: רמז: העבירו אגף באילוץ ההחזקה:
 S3: tcd(gate) >= (thold - tccq) / n_short
 
 [Q16] BUFFERS | כמה מאגרים לתקן את ההחזקה? | npub 1 | steps 3 | flat
-B: HEX3 = tccq     HEX2 = thold     HEX1 = tcd of one buffer     answer: SW8..SW0
-S1: בתצוגה מסלול בלי לוגיקה בין שני אוגרים (חוט ישר):
-S1: HEX3 = tccq     HEX2 = thold     HEX1 = tcd of one buffer
-S1: all times in units of 10 ps (5 = 50 ps)
-S1: האם אילוץ ההחזקה מתקיים בלי שום דבר באמצע? לחוט אין השהיה:
+B: HEX3 = tccq     HEX2 = thold     HEX1 = tcd of one buffer
+B: all times in units of 10 ps (5 = 50 ps)     answer: SW8..SW0
+S1: @G
+S1: נתון מסלול בין שני אוגרים בלי לוגיקה באמצע, חוט ישר. ההשהיה של החוט היא אפס:
 S1: tcd = 0
+S1: @Q
+S1: בדקו אם אילוץ ההחזקה מתקיים:
 S1: tccq + tcd >= thold
-S1: מתקיים - הרימו:
+S1: @A
+S1: אם מתקיים, הרימו את המתג:
 S1: SW0
-S1: לא מתקיים - השאירו למטה.
-S2: כמה מאגרים צריך לפחות להוסיף בדרך כדי שיתקיים? (0 אם הוא כבר מתקיים)
-S2: tccq + n tcd >= thold
-S2: 0 = all 0 1 = SW0 2 = SW1 3 = SW1+SW0 4 = SW2 5 = SW2+SW0 6 = SW2+SW1 7 = SW2+SW1+SW0 8 = SW3 9 = SW3+SW0
+S1: אם לא מתקיים, השאירו אותו למטה.
+S2: @G
+S2: מוסיפים מאגרים בטור על החוט.
+S2: @Q
+S2: חשבו כמה מאגרים צריך לפחות כדי שאילוץ ההחזקה יתקיים.
+S2: @A
+S2: אם האילוץ כבר מתקיים בלי מאגרים, התשובה היא 0.
+S2: שימו את המספר בבינארי על המתגים:
+S2: SW3 SW2 SW1 SW0
+S2: 12 = 1100 = SW3 + SW2
+S2: @H
+S2: רמז: עם כמה מאגרים בטור, האילוץ הוא:
+S2: tccq + n x tcd >= thold
 
 [Q17] SKEW14 | שקופית 14: השעון השני מקדים | npub 1 | steps 3 | flat
 B: HEX3 = tpcq     HEX2 = tpd     HEX1 = tsetup     HEX0 = tskew
@@ -771,22 +794,45 @@ S3: רמז: כל אילוץ מרשה הטיה משלו, וההטיה צריכה 
 S3: tskew <= min(Tc - (tpcq + tpd + tsetup), tccq + tcd - thold)
 
 [Q29] SYNC | מסנכרן | npub 1 | steps 4 | flat
-B: A = SW9 (the asynchronous input)     Q1 Q2 = SW8 SW7 (the flip-flops before the last one, now)     Y = LEDR0 = the synchronized output after the next clock edge     answer: SW3..SW0
+B: A = SW9 (the asynchronous input)
+B: Q1 Q2 = SW8 SW7 (the flip-flops before the last one, now)
+B: Y = LEDR0 = the synchronized output after the next clock edge
+B: answer: SW3..SW0
 S1: הרצאה 8, שקופיות 21-23
-S1: בלוח מסנכרן: שרשרת של דלגלגים. הכניסה האסינכרונית נכנסת לדלגלג הראשון, והיציאה היא הדלגלג האחרון.
+S1: @G
+S1: בלוח מסנכרן מוסתר: שרשרת של דלגלגים. הכניסה האסינכרונית נכנסת לדלגלג הראשון, והיציאה היא הדלגלג האחרון.
 S1: A -> Q1 -> Q2 -> ...
-S1: A = SW9 (the asynchronous input)     Q1 Q2 = SW8 SW7 (the flip-flops before the last one, now)
-S1: Y = LEDR0 = the synchronized output after the next clock edge
-S1: את איזה ערך היציאה מעתיקה בעליית השעון הבאה?
-S1: A = all 0     Q1 = SW0     Q2 = SW1
-S2: בלוח אותו מסנכרן:
-S2: A -> Q1 -> Q2 -> ...
-S2: A = SW9 (the asynchronous input)     Q1 Q2 = SW8 SW7 (the flip-flops before the last one, now)
-S2: Y = LEDR0 = the synchronized output after the next clock edge
-S2: כמה דלגלגים יש במסנכרן? (היציאה היא הדלגלג האחרון)
-S2: 1 = SW0 2 = SW1 3 = SW1+SW0
+S1: את הכניסה ואת הערכים של הדלגלגים שלפני האחרון קובעים בשלושת המתגים השמאליים. הנורה הימנית מראה את היציאה אחרי עליית השעון הבאה:
+S1: A = SW9     Q1 Q2 = SW8 SW7     Y = LEDR0
+S1: @Q
+S1: בדקו את איזה ערך היציאה מעתיקה בעליית השעון הבאה.
+S1: @A
+S1: שימו את התשובה על שני המתגים הימניים:
+S1: SW1 SW0
+S1: A -> 00
+S1: Q1 -> 01
+S1: Q2 -> 10
+S1: @H
+S1: רמז: שנו מתג אחד בכל פעם, וראו מתי הנורה משתנה.
+S2: @G
+S2: בלוח אותו מסנכרן.
+S2: היציאה היא הדלגלג האחרון.
+S2: @Q
+S2: ספרו כמה דלגלגים יש במסנכרן.
+S2: @A
+S2: שימו את המספר על שני המתגים הימניים, ושאר המתגים של התשובה למטה:
+S2: SW1 SW0
+S2: 1 -> 01
+S2: 2 -> 10
+S2: 3 -> 11
+S2: @H
+S2: רמז: היעזרו בתשובה של השלב הקודם: את איזה ערך היציאה מעתיקה.
+S3: @G
 S3: בלוח אותו מסנכרן.
-S3: מסנכרן טוב בנוי משני דלגלגים לפחות. הוא מספיק?
+S3: מסנכרן טוב בנוי משני דלגלגים לפחות.
+S3: @Q
+S3: האם המסנכרן בלוח מספיק?
+S3: @A
 S3: כן - הרימו:
 S3: SW0
 S3: לא - השאירו למטה.
@@ -1088,23 +1134,48 @@ S2: רמז: מחברים את ההשהיות של כל השורות לאורך �
 S2: t + delay(ab) + delay(n1)
 
 [Q39] LATENCY | זמן אחזור וקצב: עוגיות | npub 1 | steps 4 | flat
-B: HEX3 = minutes of step 1     HEX2 HEX1 = minutes of step 2     HEX0 = hours     answer: SW8..SW0
+B: HEX3 = minutes of step 1     HEX2 HEX1 = minutes of step 2     HEX0 = hours
+B: answer: SW8..SW0
 S1: הרצאה 8, שקופיות 29-31
-S1: אפייה בשני שלבים (הכנה ואפייה), מגש אחד בכל פעם. הזמנים בתצוגה:
-S1: HEX3 = minutes of step 1     HEX2 HEX1 = minutes of step 2
-S1: מה זמן האחזור של מגש אחד (בדקות)?
+S1: @G
+S1: אופים עוגיות בשני שלבים: קודם מכינים מגש, ואז אופים אותו בתנור.
+S1: זמן ההכנה בדקות מוצג על התצוגה השמאלית, וזמן האפייה בדקות על שתי התצוגות שלידה:
+S1: step 1 = HEX3     step 2 = HEX2 HEX1
+S1: @Q
+S1: חשבו את זמן האחזור של מגש אחד בדקות: מתחילת ההכנה עד שהמגש יוצא מהתנור.
+S1: @A
+S1: שימו את המספר בבינארי על המתגים:
+S1: SW5 SW4 SW3 SW2 SW1 SW0
+S1: 13 = 001101 = SW3 + SW2 + SW0
+S1: @H
+S1: רמז: מגש אחד עובר את שני השלבים בזה אחר זה:
 S1: latency = step 1 + step 2
-S1: 32 = SW5     16 = SW4     8 = SW3     4 = SW2     2 = SW1     1 = SW0
-S2: בלי מקביליות: מגש חדש מתחיל הכנה רק כשהקודם יוצא מהתנור. בתצוגה:
-S2: HEX3 = minutes of step 1     HEX2 HEX1 = minutes of step 2     HEX0 = hours
-S2: כמה מגשים יוצאים במספר השעות שבתצוגה?
+S2: @G
+S2: בלי מקביליות: מגש חדש מתחיל הכנה רק אחרי שהמגש הקודם יצא מהתנור.
+S2: מספר השעות מוצג על התצוגה הימנית:
+S2: hours = HEX0
+S2: @Q
+S2: חשבו כמה מגשים יוצאים במספר השעות הזה.
+S2: @A
+S2: שימו את המספר בבינארי על המתגים:
+S2: SW5 SW4 SW3 SW2 SW1 SW0
+S2: 7 = 000111 = SW2 + SW1 + SW0
+S2: @H
+S2: רמז: מחלקים את הזמן בדקות בזמן האחזור:
 S2: trays = hours x 60 / latency
-S2: 32 = SW5     16 = SW4     8 = SW3     4 = SW2     2 = SW1     1 = SW0
-S3: עם צנרת: מגש חדש מתחיל הכנה כשהקודם בתנור. בתצוגה:
-S3: HEX3 = minutes of step 1     HEX2 HEX1 = minutes of step 2     HEX0 = hours
-S3: כמה מגשים יוצאים במספר השעות שבתצוגה?
+S3: @G
+S3: עם צנרת: מגש חדש מתחיל הכנה בזמן שהמגש הקודם בתנור.
+S3: אותו מספר שעות:
+S3: hours = HEX0
+S3: @Q
+S3: חשבו כמה מגשים יוצאים עכשיו במספר השעות הזה.
+S3: @A
+S3: שימו את המספר בבינארי על המתגים:
+S3: SW5 SW4 SW3 SW2 SW1 SW0
+S3: 11 = 001011 = SW3 + SW1 + SW0
+S3: @H
+S3: רמז: בצנרת יוצא מגש בכל פעם שהשלב הארוך מסתיים:
 S3: trays = hours x 60 / the longest step
-S3: 32 = SW5     16 = SW4     8 = SW3     4 = SW2     2 = SW1     1 = SW0
 
 [Q40] SPATIAL | מקביליות מרחבית | npub 1 | steps 3 | flat
 B: HEX3 = workers     HEX2 HEX1 = minutes for one tray     answer: SW8..SW0
@@ -1227,24 +1298,45 @@ S3: רמז: האחזור גדל בגלל האוגרים. אסימון עובר �
 S3: latency = stages x Tc
 
 [Q44] NTOKENS | כמה זמן לכמה אסימונים? | npub 1 | steps 4 | flat
-B: HEX3 = stages     HEX2 HEX1 = tokens     HEX0 = Tc (ns)     answer: SW8..SW0
+B: HEX3 = stages     HEX2 HEX1 = tokens     HEX0 = Tc (ns)
+B: answer: SW8..SW0
 S1: הרצאה 8, שקופית 29
-S1: צנרת: אסימון חדש נכנס בכל מחזור. בתצוגה:
+S1: @G
+S1: נתונה צנרת. אסימון חדש נכנס בכל מחזור. בתצוגה מספר השלבים וזמן המחזור:
 S1: HEX3 = stages     HEX0 = Tc (ns)
-S1: כמה ננו-שניות עד שהאסימון הראשון יוצא?
+S1: @Q
+S1: חשבו כמה ננו-שניות עוברות עד שהאסימון הראשון יוצא.
+S1: @A
+S1: שימו את המספר בבינארי על המתגים:
+S1: SW5 SW4 SW3 SW2 SW1 SW0
+S1: 11 = 001011 = SW3 + SW1 + SW0
+S1: @H
+S1: רמז: האסימון עובר שלב אחד בכל מחזור:
 S1: latency = stages x Tc
-S1: 32 = SW5   16 = SW4   8 = SW3   4 = SW2   2 = SW1   1 = SW0
-S2: צנרת: אסימון חדש נכנס בכל מחזור. בתצוגה:
-S2: HEX3 = stages     HEX2 HEX1 = tokens
-S2: אחרי כמה מחזורים יוצא האסימון האחרון?
+S2: @G
+S2: אותה צנרת. מספר האסימונים בתצוגה:
+S2: HEX2 HEX1 = tokens
+S2: @Q
+S2: חשבו אחרי כמה מחזורים יוצא האסימון האחרון.
+S2: @A
+S2: שימו את המספר בבינארי על המתגים:
+S2: SW5 SW4 SW3 SW2 SW1 SW0
+S2: 50 = 110010 = SW5 + SW4 + SW1
+S2: @H
+S2: רמז: אחרי שהראשון יוצא, יוצא עוד אסימון בכל מחזור:
 S2: cycles = stages + tokens - 1
-S2: 32 = SW5   16 = SW4   8 = SW3   4 = SW2   2 = SW1   1 = SW0
-S3: צנרת: אסימון חדש נכנס בכל מחזור. בתצוגה:
-S3: HEX3 = stages     HEX2 HEX1 = tokens     HEX0 = Tc (ns)
-S3: כמה ננו-שניות עד שהאסימון האחרון יוצא?
+S3: @G
+S3: אותה צנרת, ואותו זמן מחזור:
+S3: HEX0 = Tc (ns)
+S3: @Q
+S3: חשבו כמה ננו-שניות עוברות עד שהאסימון האחרון יוצא.
+S3: @A
+S3: שימו את המספר בבינארי על המתגים:
+S3: SW8 SW7 SW6 SW5 SW4 SW3 SW2 SW1 SW0
+S3: 400 = 110010000 = SW8 + SW7 + SW4
+S3: @H
+S3: רמז:
 S3: t = (stages + tokens - 1) x Tc
-S3: 256 = SW8   128 = SW7   64 = SW6   32 = SW5   16 = SW4   8 = SW3
-S3: 4 = SW2   2 = SW1   1 = SW0
 
 [Q45] RETIME | איפה לשים את האוגר? | npub 1 | steps 4 | flat
 B: the 4 gate delays / tpcq + tsetup     SW9 = page 2

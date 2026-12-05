@@ -305,10 +305,7 @@
      "@A",
      "גדולה - הרימו:",
      "SW0",
-     "לא גדולה - השאירו למטה.",
-     "@H",
-     "רמז: ההשהיה של הלוגיקה יכולה להיות גדולה מ-9, ואז התצוגה מראה אות:",
-     "A = 10   b = 11   C = 12   d = 13   E = 14"
+     "לא גדולה - השאירו למטה."
     ]
    ]
   }
@@ -672,6 +669,10 @@
      "לא מתקיים - השאירו למטה."
     ],
     [
+     "בתצוגה שני דפים (המתג השמאלי מחליף):",
+     "page 1 (SW9 = 0):  HEX3 HEX2 = Tc     HEX1 = tpcq     HEX0 = tpd",
+     "page 2 (SW9 = 1):    HEX1 = tsetup",
+     "all times in units of 10 ps (5 = 50 ps)",
      "בכמה זמן המחזור גדול (או קטן) מהדרוש? כתבו את ההפרש בערך מוחלט:",
      "| Tc - (tpcq + tpd + tsetup) |",
      "32 = SW5     16 = SW4     8 = SW3     4 = SW2     2 = SW1     1 = SW0"
@@ -897,16 +898,17 @@
      "בתצוגה מסלול בלי לוגיקה בין שני אוגרים (חוט ישר):",
      "HEX3 = tccq     HEX2 = thold     HEX1 = tcd of one buffer",
      "all times in units of 10 ps (5 = 50 ps)",
-     "האם אילוץ ההחזקה מתקיים בלי שום דבר באמצע?",
+     "האם אילוץ ההחזקה מתקיים בלי שום דבר באמצע? לחוט אין השהיה:",
+     "tcd = 0",
      "tccq + tcd >= thold",
      "מתקיים - הרימו:",
      "SW0",
      "לא מתקיים - השאירו למטה."
     ],
     [
-     "כמה מאגרים צריך לפחות להוסיף בדרך כדי שיתקיים?",
+     "כמה מאגרים צריך לפחות להוסיף בדרך כדי שיתקיים? (0 אם הוא כבר מתקיים)",
      "tccq + n tcd >= thold",
-     "1 = SW0 2 = SW1 3 = SW1+SW0 4 = SW2 5 = SW2+SW0 6 = SW2+SW1 7 = SW2+SW1+SW0 8 = SW3 9 = SW3+SW0"
+     "0 = all 0 1 = SW0 2 = SW1 3 = SW1+SW0 4 = SW2 5 = SW2+SW0 6 = SW2+SW1 7 = SW2+SW1+SW0 8 = SW3 9 = SW3+SW0"
     ]
    ]
   },
@@ -935,9 +937,10 @@
      "@Q",
      "חשבו כמה מאגרים צריך לפחות כדי שאילוץ ההחזקה יתקיים.",
      "@A",
+     "אם האילוץ כבר מתקיים בלי מאגרים, התשובה היא 0.",
      "שימו את המספר בבינארי על המתגים:",
      "SW3 SW2 SW1 SW0",
-     "5 = 0101 = SW2 + SW0",
+     "12 = 1100 = SW3 + SW2",
      "@H",
      "רמז: עם כמה מאגרים בטור, האילוץ הוא:",
      "tccq + n x tcd >= thold"
@@ -1720,22 +1723,22 @@
   "name": "SYNC",
   "before": {
    "B": [
-    "A = SW9 (the asynchronous input)     Q1 Q2 Q3 = SW8 SW7 SW6 (the flip-flops, now)     Y = LEDR0 = the synchronized output after the next clock edge     answer: SW3..SW0"
+    "A = SW9 (the asynchronous input)     Q1 Q2 = SW8 SW7 (the flip-flops before the last one, now)     Y = LEDR0 = the synchronized output after the next clock edge     answer: SW3..SW0"
    ],
    "P": {},
    "S": [
     [
      "בלוח מסנכרן: שרשרת של דלגלגים. הכניסה האסינכרונית נכנסת לדלגלג הראשון, והיציאה היא הדלגלג האחרון.",
-     "A -> Q1 -> Q2 -> Q3 -> ...",
-     "A = SW9 (the asynchronous input)     Q1 Q2 Q3 = SW8 SW7 SW6 (the flip-flops, now)",
+     "A -> Q1 -> Q2 -> ...",
+     "A = SW9 (the asynchronous input)     Q1 Q2 = SW8 SW7 (the flip-flops before the last one, now)",
      "Y = LEDR0 = the synchronized output after the next clock edge",
      "את איזה ערך היציאה מעתיקה בעליית השעון הבאה?",
      "A = all 0     Q1 = SW0     Q2 = SW1"
     ],
     [
      "בלוח אותו מסנכרן:",
-     "A -> Q1 -> Q2 -> Q3 -> ...",
-     "A = SW9 (the asynchronous input)     Q1 Q2 Q3 = SW8 SW7 SW6 (the flip-flops, now)",
+     "A -> Q1 -> Q2 -> ...",
+     "A = SW9 (the asynchronous input)     Q1 Q2 = SW8 SW7 (the flip-flops before the last one, now)",
      "Y = LEDR0 = the synchronized output after the next clock edge",
      "כמה דלגלגים יש במסנכרן? (היציאה היא הדלגלג האחרון)",
      "1 = SW0 2 = SW1 3 = SW1+SW0"
@@ -1752,7 +1755,7 @@
   "after": {
    "B": [
     "A = SW9 (the asynchronous input)",
-    "Q1 Q2 Q3 = SW8 SW7 SW6 (the flip-flops, now)",
+    "Q1 Q2 = SW8 SW7 (the flip-flops before the last one, now)",
     "Y = LEDR0 = the synchronized output after the next clock edge",
     "answer: SW3..SW0"
    ],
@@ -1761,9 +1764,9 @@
     [
      "@G",
      "בלוח מסנכרן מוסתר: שרשרת של דלגלגים. הכניסה האסינכרונית נכנסת לדלגלג הראשון, והיציאה היא הדלגלג האחרון.",
-     "A -> Q1 -> Q2 -> Q3 -> ...",
-     "את הכניסה ואת הערכים של הדלגלגים עכשיו קובעים בארבעת המתגים השמאליים. הנורה הימנית מראה את היציאה אחרי עליית השעון הבאה:",
-     "A = SW9     Q1 Q2 Q3 = SW8 SW7 SW6     Y = LEDR0",
+     "A -> Q1 -> Q2 -> ...",
+     "את הכניסה ואת הערכים של הדלגלגים שלפני האחרון קובעים בשלושת המתגים השמאליים. הנורה הימנית מראה את היציאה אחרי עליית השעון הבאה:",
+     "A = SW9     Q1 Q2 = SW8 SW7     Y = LEDR0",
      "@Q",
      "בדקו את איזה ערך היציאה מעתיקה בעליית השעון הבאה.",
      "@A",
@@ -2474,7 +2477,7 @@
   "name": "LATENCY",
   "before": {
    "B": [
-    "HEX3 = minutes of step 1     HEX2 HEX1 = minutes of step 2     answer: SW8..SW0"
+    "HEX3 = minutes of step 1     HEX2 HEX1 = minutes of step 2     HEX0 = hours     answer: SW8..SW0"
    ],
    "P": {},
    "S": [
@@ -2486,20 +2489,25 @@
      "32 = SW5     16 = SW4     8 = SW3     4 = SW2     2 = SW1     1 = SW0"
     ],
     [
-     "כמה מגשים בשעה, בלי מקביליות?",
-     "throughput = 60 / latency",
+     "בלי מקביליות: מגש חדש מתחיל הכנה רק כשהקודם יוצא מהתנור. בתצוגה:",
+     "HEX3 = minutes of step 1     HEX2 HEX1 = minutes of step 2     HEX0 = hours",
+     "כמה מגשים יוצאים במספר השעות שבתצוגה?",
+     "trays = hours x 60 / latency",
      "32 = SW5     16 = SW4     8 = SW3     4 = SW2     2 = SW1     1 = SW0"
     ],
     [
-     "עם צנרת (מגש חדש מתחיל הכנה כשהקודם בתנור): כמה מגשים בשעה?",
-     "throughput = 60 / the longest step",
+     "עם צנרת: מגש חדש מתחיל הכנה כשהקודם בתנור. בתצוגה:",
+     "HEX3 = minutes of step 1     HEX2 HEX1 = minutes of step 2     HEX0 = hours",
+     "כמה מגשים יוצאים במספר השעות שבתצוגה?",
+     "trays = hours x 60 / the longest step",
      "32 = SW5     16 = SW4     8 = SW3     4 = SW2     2 = SW1     1 = SW0"
     ]
    ]
   },
   "after": {
    "B": [
-    "HEX3 = minutes of step 1     HEX2 HEX1 = minutes of step 2     answer: SW8..SW0"
+    "HEX3 = minutes of step 1     HEX2 HEX1 = minutes of step 2     HEX0 = hours",
+    "answer: SW8..SW0"
    ],
    "P": {},
    "S": [
@@ -2513,7 +2521,7 @@
      "@A",
      "שימו את המספר בבינארי על המתגים:",
      "SW5 SW4 SW3 SW2 SW1 SW0",
-     "29 = 11101 = SW4 + SW3 + SW2 + SW0",
+     "13 = 001101 = SW3 + SW2 + SW0",
      "@H",
      "רמז: מגש אחד עובר את שני השלבים בזה אחר זה:",
      "latency = step 1 + step 2"
@@ -2521,28 +2529,32 @@
     [
      "@G",
      "בלי מקביליות: מגש חדש מתחיל הכנה רק אחרי שהמגש הקודם יצא מהתנור.",
+     "מספר השעות מוצג על התצוגה הימנית:",
+     "hours = HEX0",
      "@Q",
-     "חשבו כמה מגשים יוצאים בשעה.",
+     "חשבו כמה מגשים יוצאים במספר השעות הזה.",
      "@A",
      "שימו את המספר בבינארי על המתגים:",
      "SW5 SW4 SW3 SW2 SW1 SW0",
-     "7 = 111 = SW2 + SW1 + SW0",
+     "7 = 000111 = SW2 + SW1 + SW0",
      "@H",
-     "רמז: מחלקים שעה, כלומר 60 דקות, בזמן האחזור:",
-     "throughput = 60 / latency"
+     "רמז: מחלקים את הזמן בדקות בזמן האחזור:",
+     "trays = hours x 60 / latency"
     ],
     [
      "@G",
      "עם צנרת: מגש חדש מתחיל הכנה בזמן שהמגש הקודם בתנור.",
+     "אותו מספר שעות:",
+     "hours = HEX0",
      "@Q",
-     "חשבו כמה מגשים יוצאים עכשיו בשעה.",
+     "חשבו כמה מגשים יוצאים עכשיו במספר השעות הזה.",
      "@A",
      "שימו את המספר בבינארי על המתגים:",
      "SW5 SW4 SW3 SW2 SW1 SW0",
-     "9 = 1001 = SW3 + SW0",
+     "11 = 001011 = SW3 + SW1 + SW0",
      "@H",
      "רמז: בצנרת יוצא מגש בכל פעם שהשלב הארוך מסתיים:",
-     "throughput = 60 / the longest step"
+     "trays = hours x 60 / the longest step"
     ]
    ]
   }
@@ -2812,10 +2824,10 @@
    "S": [
     [
      "צנרת: אסימון חדש נכנס בכל מחזור. בתצוגה:",
-     "HEX3 = stages",
-     "אחרי כמה מחזורים יוצא האסימון הראשון?",
-     "latency = stages",
-     "1 = SW0 2 = SW1 3 = SW1+SW0 4 = SW2 5 = SW2+SW0"
+     "HEX3 = stages     HEX0 = Tc (ns)",
+     "כמה ננו-שניות עד שהאסימון הראשון יוצא?",
+     "latency = stages x Tc",
+     "32 = SW5   16 = SW4   8 = SW3   4 = SW2   2 = SW1   1 = SW0"
     ],
     [
      "צנרת: אסימון חדש נכנס בכל מחזור. בתצוגה:",
@@ -2843,16 +2855,17 @@
    "S": [
     [
      "@G",
-     "נתונה צנרת. אסימון חדש נכנס בכל מחזור, ומספר השלבים בתצוגה:",
-     "HEX3 = stages",
+     "נתונה צנרת. אסימון חדש נכנס בכל מחזור. בתצוגה מספר השלבים וזמן המחזור:",
+     "HEX3 = stages     HEX0 = Tc (ns)",
      "@Q",
-     "חשבו אחרי כמה מחזורים יוצא האסימון הראשון.",
+     "חשבו כמה ננו-שניות עוברות עד שהאסימון הראשון יוצא.",
      "@A",
      "שימו את המספר בבינארי על המתגים:",
-     "SW2 SW1 SW0",
-     "3 = 011 = SW1 + SW0",
+     "SW5 SW4 SW3 SW2 SW1 SW0",
+     "11 = 001011 = SW3 + SW1 + SW0",
      "@H",
-     "רמז: האסימון עובר שלב אחד בכל מחזור."
+     "רמז: האסימון עובר שלב אחד בכל מחזור:",
+     "latency = stages x Tc"
     ],
     [
      "@G",
@@ -2863,21 +2876,21 @@
      "@A",
      "שימו את המספר בבינארי על המתגים:",
      "SW5 SW4 SW3 SW2 SW1 SW0",
-     "37 = 100101 = SW5 + SW2 + SW0",
+     "50 = 110010 = SW5 + SW4 + SW1",
      "@H",
      "רמז: אחרי שהראשון יוצא, יוצא עוד אסימון בכל מחזור:",
      "cycles = stages + tokens - 1"
     ],
     [
      "@G",
-     "אותה צנרת. זמן המחזור בתצוגה:",
+     "אותה צנרת, ואותו זמן מחזור:",
      "HEX0 = Tc (ns)",
      "@Q",
      "חשבו כמה ננו-שניות עוברות עד שהאסימון האחרון יוצא.",
      "@A",
      "שימו את המספר בבינארי על המתגים:",
      "SW8 SW7 SW6 SW5 SW4 SW3 SW2 SW1 SW0",
-     "150 = 010010110 = SW7 + SW4 + SW2 + SW1",
+     "400 = 110010000 = SW8 + SW7 + SW4",
      "@H",
      "רמז:",
      "t = (stages + tokens - 1) x Tc"
