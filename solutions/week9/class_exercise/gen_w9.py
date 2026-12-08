@@ -382,7 +382,9 @@ def pb_sum(p, a):
         s |= (x ^ y ^ c) << i
         c = gi | (pi & c)
     return s | (c << 4)
-VPB = [(b, k, g) for k in (1, 2, 3) for g in range(3) for b in range(16) if b & ((1 << k) - 1)]
+# 2026-12-08 (lecturer): OR and XOR both work, so "correct" was the answer in 2/3 of the variants; AND now drawn
+# 4 times as often -> the adder is right in 1/3 of the variants
+VPB = [(b, k, g) for k in (1, 2, 3) for g in (0, 1, 2, 2, 2, 2) for b in range(16) if b & ((1 << k) - 1)]
 VPB = random.Random(96).sample(VPB, len(VPB))
 W.append(Q(id="PBUG", name="PBUG", title="מעביר שנבנה משער אחר", inputs=[9, 8, 7, 6], flat=True,
     outs=[("G", i) for i in range(5)] + hexd(2), hexes=[None, None, None, [9, 8, 7, 6]], variants=VPB,
@@ -650,8 +652,9 @@ W.append(Q(id="MUX2W4", name="MUX2W4", title="הבורר עם הפרמטר מה�
 # topic 1, slide 5: the half adder; the display shows an output pair Cout S - how many input rows give it
 # 2026-12-08: was one pair Cout S (4 variants, and Cout S = 11 cannot happen in a half adder); now two different pairs
 # out of 00, 01, 10 (6 variants - the most this idea allows: a half adder has only 3 output pairs)
-HAN = [1, 2, 1]					# how many rows give Cout S = 00, 01, 10
-VHR = [(x, y) for x in range(3) for y in range(3) if x != y]
+# 2026-12-08 (lecturer): Cout S = 11 back in - "no row gives it" (answer 0) tests the idea; 12 variants
+HAN = [1, 2, 1, 0]				# how many rows give Cout S = 00, 01, 10, 11
+VHR = [(x, y) for x in range(4) for y in range(4) if x != y]
 W.append(Q(id="HAROWS", name="HAROWS", title="חצי המחבר: כמה שורות", inputs=[9, 8], flat=True,
     outs=[("G", 1), ("G", 0)] + hexd(3) + hexd(2) + hexd(1) + hexd(0), hexes=[None, None, None, None], variants=VHR,
     tables=lambda p: [[(r >> 1) & r & 1 for r in range(4)], [((r >> 1) ^ r) & 1 for r in range(4)]]
