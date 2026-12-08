@@ -13,15 +13,19 @@ def col(f, n):					# one output column over n inputs (MSB first)
     return [f(r) for r in range(1 << n)]
 
 # ================================================================ topic 1: adders
-# a half adder: which LED is the sum, which the carry
+# a half adder among 4 lamps (the sum, the carry and two other gates of the same inputs): which LED is the sum
+# (2026-12-08: was 2 lamps / 2 variants, neighbours shared the answer; now 24 variants, 4 answers)
+HAF = [lambda a, b: a ^ b, lambda a, b: a & b, lambda a, b: a | b, lambda a, b: 1 - (a ^ b)]	# S, Cout, OR, XNOR
+PERM4 = list(itertools.permutations(range(4)))
+LEDS4 = code(["LEDG0", "LEDG1", "LEDG2", "LEDG3"])
 W.append(Q(id="HALFADD", name="HALFADD", title="חצי מחבר", inputs=[9, 8], flat=True,
-    outs=[("G", 0), ("G", 1)], hexes=[[9], [8], None, None], variants=[0, 1],
-    tables=lambda p: [col(lambda r: (r >> 1) ^ (r & 1) if p == 0 else (r >> 1) & r & 1, 2),
-                      col(lambda r: (r >> 1) & r & 1 if p == 0 else (r >> 1) ^ (r & 1), 2)],
-    answer=lambda p: (p, 0x1), describe=lambda p: f"sum on LEDG{p}",
-    B=["A = SW9     B = SW8     LEDG1 LEDG0     answer: SW3..SW0"], L=[], F=[],
-    steps=[(["בלוח חצי מחבר של שני ביטים. נורה אחת היא הסכום ואחת הנשא.", "A = SW9     B = SW8",
-             "איזו נורה היא הסכום? (דולקת כשבדיוק כניסה אחת 1)"] + code(["LEDG0", "LEDG1"]), lambda q, p: (p, 0x1))]))
+    outs=[("G", i) for i in range(4)], hexes=[[9], [8], None, None], variants=PERM4,
+    tables=lambda p: [col(lambda r: HAF[p[i]]((r >> 1) & 1, r & 1), 2) for i in range(4)],
+    answer=lambda p: (p.index(0), 0x3), describe=lambda p: " ".join(f"LEDG{i}={['S', 'Cout', 'OR', 'XNOR'][p[i]]}" for i in range(4)),
+    B=["A = SW9     B = SW8     LEDG3..LEDG0     answer: SW3..SW0"], L=[], F=[],
+    steps=[(["בלוח חצי מחבר של שני ביטים, ועוד שתי נורות של שערים אחרים של אותן כניסות.", "A = SW9     B = SW8",
+             "S = A ^ B     Cout = AB",
+             "איזו נורה היא הסכום? (דולקת כשבדיוק כניסה אחת 1)"] + LEDS4, lambda q, p: (p.index(0), 0x3))]))
 
 # a full adder: Cout in a hidden LED, the majority
 VFA = list(itertools.permutations(range(3)))
@@ -98,14 +102,16 @@ def gp(a, b):
 LAB = "HEX3 = A (hex)     HEX2 = B (hex)"
 VAB = [(a, b) for a in range(16) for b in range(16)]
 VAB = random.Random(91).sample(VAB, 200)
+# 2026-12-08: was 2 lamps / 2 variants; now G among 4 lamps (G, P, kill = NOR, XOR), 24 variants, 4 answers
+GKF = [lambda a, b: a & b, lambda a, b: a | b, lambda a, b: 1 - (a | b), lambda a, b: a ^ b]	# G, P, kill, XOR
 W.append(Q(id="GENKILL", name="GENKILL", title="מייצר, מעביר או הורג", inputs=[9, 8], flat=True,
-    outs=[("G", 0), ("G", 1)], hexes=[[9], [8], None, None], variants=[0, 1],
-    tables=lambda p: [col(lambda r: ((r >> 1) & r & 1) if p == 0 else ((r >> 1) | (r & 1)), 2),
-                      col(lambda r: ((r >> 1) | (r & 1)) if p == 0 else ((r >> 1) & r & 1), 2)],
-    answer=lambda p: (p, 0x1), describe=lambda p: f"G on LEDG{p}",
-    B=["Ai = SW9     Bi = SW8     LEDG1 LEDG0     answer: SW3..SW0"], L=[], F=[],
-    steps=[(["בלוח עמודה אחת של מחבר: נורה אחת היא", "Gi = Ai Bi", "(מייצר נשא) והשנייה", "Pi = Ai + Bi", "(מעביר נשא).",
-             "Ai = SW9     Bi = SW8", "איזו נורה היא", "Gi", "?"] + code(["LEDG0", "LEDG1"]), lambda q, p: (p, 0x1))]))
+    outs=[("G", i) for i in range(4)], hexes=[[9], [8], None, None], variants=PERM4,
+    tables=lambda p: [col(lambda r: GKF[p[i]]((r >> 1) & 1, r & 1), 2) for i in range(4)],
+    answer=lambda p: (p.index(0), 0x3), describe=lambda p: " ".join(f"LEDG{i}={['G', 'P', 'K', 'XOR'][p[i]]}" for i in range(4)),
+    B=["Ai = SW9     Bi = SW8     LEDG3..LEDG0     answer: SW3..SW0"], L=[], F=[],
+    steps=[(["בלוח עמודה אחת של מחבר וארבע נורות. נורה אחת היא", "Gi = Ai Bi", "(מייצר נשא), נורה אחת היא", "Pi = Ai + Bi",
+             "(מעביר נשא), ושתי הנורות האחרות הן שערים אחרים של אותן כניסות.",
+             "Ai = SW9     Bi = SW8", "איזו נורה היא", "Gi", "?"] + LEDS4, lambda q, p: (p.index(0), 0x3))]))
 
 numq(W, "GENPROP", "אותות מייצר ומעביר", 2, VAB, lambda p: [[p[0], p[1]]], LAB,
      [(["בתצוגה שני מספרים של 4 ביטים:", LAB, "מה אותות המייצר של כל העמודות?", "Gi = Ai Bi", "SW3..SW0 = G3..G0"],
@@ -223,27 +229,40 @@ W.append(Q(id="SLT", name="SLT", title="קטן-מ עם סימן: האם יש ב�
              "ואז הוא טועה כשיש גלישה. נסו את כל הכניסות והשוו לחשבון.", "A = 1000 ... 0111",
              "האם המשווה נכון תמיד?"] + UP0("נכון תמיד", "טועה לפעמים"), lambda q, p: (p[1], 0x1))]))
 
-# a parameterized adder: what width was it built with
-VWD = [2, 3, 4]
-W.append(Q(id="WIDTH", name="WIDTH", title="מודול עם פרמטר", inputs=[9, 8, 7, 6, 5, 4], flat=True,
-    outs=[("G", i) for i in range(4)], hexes=[None, None, None, None], variants=VWD,
-    tables=lambda w: [col(lambda r: (((r >> 3) + (r & 7)) & ((1 << w) - 1)) >> k & 1 if k < w else 0, 6) for k in range(4)],
-    answer=lambda w: (w, 0x7), describe=lambda w: f"adder #(width = {w}), the inputs cut to {w} bits",
-    B=["a = SW9 SW8 SW7     b = SW6 SW5 SW4     y = LEDG3..LEDG0     answer: SW3..SW0"], L=[], F=[],
-    steps=[(["בלוח מחבר מודול עם פרמטר:", "module adder #(parameter width = 8) (input logic [width-1:0] a, b, output logic [width-1:0] y);",
-             "a = SW9 SW8 SW7     b = SW6 SW5 SW4     y = LEDG3..LEDG0",
-             "המודול נבנה עם רוחב קטן יותר. כמה ביטים יש ל-", "y", "?"] + cnt(4), lambda q, w: (w, 0x7))]))
+# a parameterized adder: two instances of the same adder, each built with its own width (2026-12-08: was one instance,
+# widths 2..4 = 3 variants, and the screen showed a SystemVerilog module header; now 16 variants, the idea in words)
+VWD = [(w1, w2) for w1 in range(1, 5) for w2 in range(1, 5)]
+def wadd(w, r):					# r = a (3 bits) b (3 bits); an adder of width w keeps the low w bits
+    return ((r >> 3) + (r & 7)) & ((1 << w) - 1)
+W.append(Q(id="WIDTH", name="WIDTH", title="מודול עם פרמטר", inputs=[9, 8, 7, 6, 5, 4], flat=True, small=True,
+    outs=[("G", i) for i in range(8)], hexes=[None, None, None, None], variants=VWD,
+    tables=lambda p: [col(lambda r: wadd(p[k // 4], r) >> (k % 4) & 1, 6) for k in range(8)],
+    answer=lambda p: (p[1], 0x7), describe=lambda p: f"two adders: y1 width {p[0]}, y2 width {p[1]}",
+    B=["a = SW9 SW8 SW7     b = SW6 SW5 SW4     y1 = LEDG3..LEDG0     y2 = LEDG7..LEDG4     answer: SW3..SW0"], L=[], F=[],
+    steps=[(["בלוח שני מופעים של אותו מחבר. כל מופע נבנה ברוחב משלו: מספר הביטים של הכניסות ושל היציאה.", "y = a + b",
+             "a = SW9 SW8 SW7     b = SW6 SW5 SW4     y1 = LEDG3..LEDG0     y2 = LEDG7..LEDG4",
+             "כל מופע משתמש רק בביטים הנמוכים של הכניסות, ונשא שלא נכנס ברוחב נזרק.",
+             "כמה ביטים יש ליציאה של המופע הראשון?", "y1"] + cnt(4), lambda q, p: (p[0], 0x7)),
+           (["וכמה ביטים יש ליציאה של המופע השני?", "y2 = LEDG7..LEDG4"] + cnt(4), lambda q, p: (p[1], 0x7))]))
 
-VMX = [(w, s) for w in (1, 2, 3) for s in range(2)]
+# 2026-12-08: was one instance (6 variants) and a SystemVerilog instance line; now two instances of the same mux (the
+# same select wiring), each with its own width 1..3: 18 variants, the idea in words
+VMX = [(w1, w2, s) for w1 in (1, 2, 3) for w2 in (1, 2, 3) for s in range(2)]
+def mxw(p, w, r):				# r = d0 (3) d1 (3) s; p[2] = 1: s = 0 passes d1
+    v = ((r >> 1) & 7) if ((r & 1) ^ p[2]) else ((r >> 4) & 7)
+    return v & ((1 << w) - 1)
 W.append(Q(id="MUXPARAM", name="MUXPARAM", title="בורר עם פרמטר", inputs=[9, 8, 7, 6, 5, 4, 3], flat=True,
-    outs=[("G", i) for i in range(3)], hexes=[None, None, None, None], variants=VMX,
-    tables=lambda p: [col(lambda r: (((r >> 1) & 7) if ((r & 1) ^ p[1]) else ((r >> 4) & 7)) >> k & 1 if k < p[0] else 0, 7)
-                      for k in range(3)], small=True,
-    answer=lambda p: (p[0], 0x3), describe=lambda p: f"mux2 #(width = {p[0]}), s = 0 passes d{p[1]}",
-    B=["d0 = SW9 SW8 SW7     d1 = SW6 SW5 SW4     s = SW3     y = LEDG2..LEDG0     answer: SW1 SW0"], L=[], F=[],
-    steps=[(["בלוח בורר עם פרמטר:", "mux2 #(width) (d0, d1, s, y)", "d0 = SW9 SW8 SW7     d1 = SW6 SW5 SW4     s = SW3",
-             "כש-", "s = 0", "איזו כניסה עוברת?"] + code(["d0", "d1"]), lambda q, p: (p[1], 0x1)),
-           (["מה הרוחב (כמה ביטים עוברים ליציאה)?"] + cnt(3), lambda q, p: (p[0], 0x3))]))
+    outs=[("G", i) for i in range(3)] + [("G", i) for i in range(4, 7)], hexes=[None, None, None, None], variants=VMX,
+    tables=lambda p: [col(lambda r: mxw(p, p[0], r) >> k & 1, 7) for k in range(3)]
+                     + [col(lambda r: mxw(p, p[1], r) >> k & 1, 7) for k in range(3)], small=True,
+    answer=lambda p: (p[1], 0x3), describe=lambda p: f"two muxes: y1 width {p[0]}, y2 width {p[1]}, s = 0 passes d{p[2]}",
+    B=["d0 = SW9 SW8 SW7     d1 = SW6 SW5 SW4     s = SW3     y1 = LEDG2..LEDG0     y2 = LEDG6..LEDG4     answer: SW1 SW0"], L=[], F=[],
+    steps=[(["בלוח שני מופעים של אותו בורר 2 ל-1. כל מופע נבנה ברוחב משלו: כמה ביטים עוברים בו מכניסה ליציאה.",
+             "שני המופעים מקבלים את אותן כניסות ואת אותו מתג בחירה.",
+             "d0 = SW9 SW8 SW7     d1 = SW6 SW5 SW4     s = SW3     y1 = LEDG2..LEDG0     y2 = LEDG6..LEDG4",
+             "כש-", "s = 0", "איזו כניסה עוברת?"] + code(["d0", "d1"]), lambda q, p: (p[2], 0x1)),
+           (["מה הרוחב של המופע הראשון? (כמה ביטים עוברים ליציאה)", "y1 = LEDG2..LEDG0"] + cnt(3), lambda q, p: (p[0], 0x3)),
+           (["ומה הרוחב של המופע השני?", "y2 = LEDG6..LEDG4"] + cnt(3), lambda q, p: (p[1], 0x3))]))
 
 # the carry out of a subtracter = no borrow (A >= B)
 W.append(Q(id="NOBORROW", name="NOBORROW", title="הנשא של המחסר", inputs=[9, 8, 7, 6], flat=True,
@@ -256,52 +275,68 @@ W.append(Q(id="NOBORROW", name="NOBORROW", title="הנשא של המחסר", inp
              "B = the smallest A with Cout = 1     SW3..SW0"], lambda q, b: (b, 0xF))]))
 
 # a prefix cell: black (G and P) or gray (G only), which LED is G
-VCE = [(gl, black) for gl in range(2) for black in range(2)]
-def cell(p, r):					# r = G_hi P_hi G_lo P_lo (SW9..SW6)
+# 2026-12-08: was 2 lamps / 4 variants; now G among 4 lamps (G, P - always 0 in a gray cell -, and two other gates:
+# G_hi + G_lo and P_hi + P_lo, never constant), 48 variants
+VCE = [(perm, black) for perm in PERM4 for black in range(2)]
+def cell(p, r):					# r = G_hi P_hi G_lo P_lo (SW9..SW6); p[1] = black
     gh, ph, gl_, pl = (r >> 3) & 1, (r >> 2) & 1, (r >> 1) & 1, r & 1
     return gh | (ph & gl_), (ph & pl) if p[1] else 0
+def cell4(p, r, k):				# k = 0 G, 1 P, 2 G_hi + G_lo, 3 P_hi + P_lo
+    gh, ph, gl_, pl = (r >> 3) & 1, (r >> 2) & 1, (r >> 1) & 1, r & 1
+    return [cell(p, r)[0], cell(p, r)[1], gh | gl_, ph | pl][k]
 W.append(Q(id="PREFIXCELL", name="PREFIXCELL", title="תא של מחבר תחיליות", inputs=[9, 8, 7, 6], flat=True,
-    outs=[("G", 0), ("G", 1)], hexes=[[9], [8], [7], [6]], variants=VCE,
-    tables=lambda p: [col(lambda r: cell(p, r)[0] if p[0] == 0 else cell(p, r)[1], 4),
-                      col(lambda r: cell(p, r)[1] if p[0] == 0 else cell(p, r)[0], 4)],
-    answer=lambda p: (p[1], 0x1), describe=lambda p: f"G on LEDG{p[0]}, {'black' if p[1] else 'gray'} cell",
-    B=["G_i:k = SW9   P_i:k = SW8   G_k-1:j = SW7   P_k-1:j = SW6     LEDG1 LEDG0     answer: SW3..SW0"], L=[], F=[],
-    steps=[(["בלוח תא אחד של מחבר תחיליות:", "G_i:j = G_i:k + P_i:k G_k-1:j     P_i:j = P_i:k P_k-1:j",
+    outs=[("G", i) for i in range(4)], hexes=[[9], [8], [7], [6]], variants=VCE,
+    tables=lambda p: [col(lambda r: cell4(p, r, p[0][i]), 4) for i in range(4)],
+    answer=lambda p: (p[1], 0x1), describe=lambda p: f"G on LEDG{p[0].index(0)}, P on LEDG{p[0].index(1)}, {'black' if p[1] else 'gray'} cell",
+    B=["G_i:k = SW9   P_i:k = SW8   G_k-1:j = SW7   P_k-1:j = SW6     LEDG3..LEDG0     answer: SW3..SW0"], L=[], F=[],
+    steps=[(["בלוח תא אחד של מחבר תחיליות וארבע נורות: המייצר, המעביר, ושתי נורות של שערים אחרים של אותן כניסות.",
+             "G_i:j = G_i:k + P_i:k G_k-1:j     P_i:j = P_i:k P_k-1:j",
              "G_i:k = SW9   P_i:k = SW8   G_k-1:j = SW7   P_k-1:j = SW6",
-             "איזו נורה היא", "G_i:j", "?"] + code(["LEDG0", "LEDG1"]), lambda q, p: (p[0], 0x1)),
-           (["תא שחור מחשב את שניהם; תא אפור (בשורה האחרונה) רק את", "G", ". איזה תא?"] + code(["gray", "black"]),
-            lambda q, p: (p[1], 0x1))]))
+             "איזו נורה היא", "G_i:j", "?"] + LEDS4, lambda q, p: (p[0].index(0), 0x3)),
+           (["תא שחור מחשב את שניהם; תא אפור (בשורה האחרונה) רק את", "G", ". בתא אפור נורת המעביר כבויה תמיד. איזה תא?"]
+            + code(["gray", "black"]), lambda q, p: (p[1], 0x1))]))
 
 # ================================================================ new questions (added): topic 1
 # a full adder whose Cin is tied to a hidden constant; S and Cout on hidden LEDs
-VFC = [(sl, c) for sl in range(2) for c in range(2)]
-def fc(p, r, k):				# k = 0 sum, 1 cout; r = A B
+# 2026-12-08: was 2 lamps / 4 variants; now S and Cout among 4 lamps (the other two: NAND and NOR of A B, which are
+# never S or Cout for either constant), 48 variants
+VFC = [(perm, c) for perm in PERM4 for c in range(2)]
+def fc(p, r, k):				# k = 0 sum, 1 cout, 2 NAND(A, B), 3 NOR(A, B); r = A B
     a, b, c = (r >> 1) & 1, r & 1, p[1]
-    return [a ^ b ^ c, int(a + b + c >= 2)][k]
+    return [a ^ b ^ c, int(a + b + c >= 2), 1 - (a & b), 1 - (a | b)][k]
 W.append(Q(id="FACIN", name="FACIN", title="מחבר מלא עם נשא כניסה קבוע", inputs=[9, 8], flat=True,
-    outs=[("G", 0), ("G", 1)], hexes=[[9], [8], None, None], variants=VFC,
-    tables=lambda p: [col(lambda r: fc(p, r, 0 if i == p[0] else 1), 2) for i in range(2)],
-    answer=lambda p: (p[1], 0x1), describe=lambda p: f"S on LEDG{p[0]}, Cin tied to {p[1]}",
-    B=["A = SW9     B = SW8     Cin = hidden constant     LEDG1 LEDG0     answer: SW3..SW0"], L=[], F=[],
+    outs=[("G", i) for i in range(4)], hexes=[[9], [8], None, None], variants=VFC,
+    tables=lambda p: [col(lambda r: fc(p, r, p[0][i]), 2) for i in range(4)],
+    answer=lambda p: (p[1], 0x1), describe=lambda p: f"S on LEDG{p[0].index(0)}, Cout on LEDG{p[0].index(1)}, Cin tied to {p[1]}",
+    B=["A = SW9     B = SW8     Cin = hidden constant     LEDG3..LEDG0     answer: SW3..SW0"], L=[], F=[],
     steps=[(["בלוח מחבר מלא. נשא הכניסה מחובר בפנים לקבוע מוסתר (0 או 1).", "A = SW9     B = SW8",
-             "S = A ^ B ^ Cin     Cout = AB + ACin + BCin", "נורה אחת היא הסכום ואחת הנשא.",
-             "איזו נורה היא הסכום? (משתנה בכל פעם שמזיזים מתג אחד)"] + code(["LEDG0", "LEDG1"]), lambda q, p: (p[0], 0x1)),
+             "S = A ^ B ^ Cin     Cout = AB + ACin + BCin",
+             "נורה אחת היא הסכום, אחת הנשא, ושתי הנורות האחרות הן שערים אחרים של שתי הכניסות.",
+             "איזו נורה היא הסכום? (משתנה בכל פעם שמזיזים מתג אחד)"] + LEDS4, lambda q, p: (p[0].index(0), 0x3)),
            (["מה הקבוע שמחובר לנשא הכניסה?", "Cin = ?"] + code(["0", "1"]), lambda q, p: (p[1], 0x1))]))
 
 # a full adder with a hidden inverter on one of its inputs
-VIN = [(sl, k) for sl in range(2) for k in range(3)]
-def inv_fa(p, r, kind):				# r = A B Cin; input k (0 = A, 1 = B, 2 = Cin) is inverted
+# 2026-12-08: was 2 lamps / 6 variants; now S and Cout among 4 lamps (the other two: AND and OR of the switches A B,
+# which do not depend on Cin, so they are never S or Cout), 72 variants
+VIN = [(perm, k) for perm in PERM4 for k in range(3)]
+def inv_fa(p, r, kind):				# r = A B Cin; input p[1] (0 = A, 1 = B, 2 = Cin) is inverted
+    if kind >= 2:				# kind 2 = A AND B, 3 = A OR B (the switches, no inverter)
+        a, b = (r >> 2) & 1, (r >> 1) & 1
+        return a & b if kind == 2 else a | b
     return fa_out(kind, r ^ (4 >> p[1]))
 W.append(Q(id="INVERTEDIN", name="INVERTEDIN", title="מחבר מלא עם מהפך מוסתר", inputs=[9, 8, 7], flat=True,
-    outs=[("G", 0), ("G", 1)], hexes=[[9], [8], [7], None], variants=VIN,
-    tables=lambda p: [col(lambda r: inv_fa(p, r, 0 if i == p[0] else 1), 3) for i in range(2)],
-    answer=lambda p: (p[1], 0x3), describe=lambda p: f"S on LEDG{p[0]}, input {['A', 'B', 'Cin'][p[1]]} inverted",
-    B=["A = SW9     B = SW8     Cin = SW7     LEDG1 LEDG0     answer: SW3..SW0"], L=[], F=[],
+    outs=[("G", i) for i in range(4)], hexes=[[9], [8], [7], None], variants=VIN,
+    tables=lambda p: [col(lambda r: inv_fa(p, r, p[0][i]), 3) for i in range(4)],
+    answer=lambda p: (p[1], 0x3),
+    describe=lambda p: f"S on LEDG{p[0].index(0)}, Cout on LEDG{p[0].index(1)}, input {['A', 'B', 'Cin'][p[1]]} inverted",
+    B=["A = SW9     B = SW8     Cin = SW7     LEDG3..LEDG0     answer: SW3..SW0"], L=[], F=[],
     steps=[(["בלוח מחבר מלא, אבל כניסה אחת עוברת דרך מהפך מוסתר.", "A = SW9     B = SW8     Cin = SW7",
-             "S = A ^ B ^ Cin     Cout = AB + ACin + BCin", "נורה אחת היא הסכום ואחת הנשא.",
-             "כשכל המתגים למטה, המחבר רואה בדיוק כניסה אחת שהיא 1.", "איזו נורה היא", "Cout", "?"] + code(["LEDG0", "LEDG1"]),
-            lambda q, p: (1 - p[0], 0x1)),
-           (["איזו כניסה עוברת דרך המהפך? הרימו מתג אחד בכל פעם: מתי שתי הנורות כבות?", "A = SW9     B = SW8     Cin = SW7"]
+             "S = A ^ B ^ Cin     Cout = AB + ACin + BCin",
+             "נורה אחת היא הסכום, אחת הנשא, ושתי הנורות האחרות הן שערים אחרים של שני המתגים השמאליים.",
+             "כשכל המתגים למטה, המחבר רואה בדיוק כניסה אחת שהיא 1.", "איזו נורה היא", "Cout", "?"] + LEDS4,
+            lambda q, p: (p[0].index(1), 0x3)),
+           (["איזו כניסה עוברת דרך המהפך? הרימו מתג אחד בכל פעם: מתי נורת הסכום ונורת הנשא כבות שתיהן?",
+             "A = SW9     B = SW8     Cin = SW7"]
             + code(["A", "B", "Cin"]), lambda q, p: (p[1], 0x3))]))
 
 # signed overflow of a 4-bit adder with a hidden B, only the overflow LED
@@ -352,7 +387,7 @@ VPB = random.Random(96).sample(VPB, len(VPB))
 W.append(Q(id="PBUG", name="PBUG", title="מעביר שנבנה משער אחר", inputs=[9, 8, 7, 6], flat=True,
     outs=[("G", i) for i in range(5)] + hexd(2), hexes=[None, None, None, [9, 8, 7, 6]], variants=VPB,
     tables=lambda p: [col(lambda a: (pb_sum(p, a) >> k) & 1, 4) for k in range(5)] + const(bitsof(p[0], 4), 4),
-    answer=lambda p: (p[1] + 1 if p[2] == 2 else 0, 0x7),
+    answer=lambda p: (p[1] if p[2] == 2 else 0, 0x3),
     describe=lambda p: f"B = {p[0]}, column {p[1]} P = {['OR', 'XOR', 'AND'][p[2]]}",
     B=["A = SW9..SW6 (HEX0)     B = HEX2     S = LEDG3..LEDG0     Cout = LEDG4     answer: SW3..SW0"], L=[], F=[],
     steps=[(["בלוח מחבר הצצה קדימה של 4 ביטים, והמספר השני מוצג בתצוגה:", "Ci = Gi + Pi C(i-1)     Si = Ai ^ Bi ^ C(i-1)",
@@ -360,8 +395,10 @@ W.append(Q(id="PBUG", name="PBUG", title="מעביר שנבנה משער אחר"
              "בעמודה אחת המעביר נבנה משער מוסתר, אחד מאלה:", "Pi = Ai + Bi     or     Pi = Ai ^ Bi     or     Pi = Ai Bi",
              "נסו כמה ערכים והשוו לחשבון. האם המחבר נכון תמיד?"] + UP0("נכון תמיד", "טועה לפעמים"),
             lambda q, p: (int(p[2] != 2), 0x1)),
-           (["באיזו עמודה התקלה? (0 = הימנית)"] + code(["correct", "column 0", "column 1", "column 2", "column 3"]),
-            lambda q, p: (p[1] + 1 if p[2] == 2 else 0, 0x7))]))
+           (["באיזו עמודה התקלה? (0 = הימנית)",
+             "עמודה 0 לא באפשרויות: נשא הכניסה אליה הוא 0, ולכן המעביר שלה לא משנה כלום."]
+            + code(["correct", "column 1", "column 2", "column 3"]),
+            lambda q, p: (p[1] if p[2] == 2 else 0, 0x3))]))
 
 # level 1 and 2 of a prefix tree
 def gpspan(a, b, hi, lo):			# G and P of the block hi:lo
@@ -386,28 +423,42 @@ numq(W, "PREFIXTREE", "עץ התחיליות", 2, VAB, lambda p: [[p[0], p[1]]],
         "SW1 = G3:0     SW0 = P3:0"], lambda q, p: (lvl2(p), 0x3))],
      lambda p: f"level1 {lvl1(p):04b} level2 {lvl2(p):02b}")
 
-# a race: ripple, CLA (4-bit blocks) and prefix from one gate delay and tFA (lecture slide 34)
+# a race: ripple, CLA (4-bit blocks) and prefix (lecture slide 34). 2026-12-08: with one tgate and fixed ratios
+# (tpg_block = 6 tgate, tpg_prefix = 2 tgate ...) tCLA - tPA = (3 + N/2 - 2 log2 N) tgate + 4 tFA > 0, so CLA never won
+# (prefix 150 / ripple 18 / CLA 0). Now every delay of the slide formulas is on the display (two pages, as CLADELAY and
+# PREFIXDELAY), and the variants are drawn so each adder is the single fastest in a third of them (no ties).
 def race(p):
-    n, tg, tfa = p
+    n, tpg, tpgb, tao, tfa, tpp, txor = p
     tr = n * tfa
-    tc = tg + 6 * tg + (n // 4 - 1) * 2 * tg + 4 * tfa
-    tp = tg + int(math.log2(n)) * 2 * tg + tg
+    tc = tpg + tpgb + (n // 4 - 1) * tao + 4 * tfa
+    tp = tpg + int(math.log2(n)) * tpp + txor
     return tr, tc, tp
-VRC = [(n, tg, tfa) for n in (4, 8, 16, 32) for tg in range(1, 10) for tfa in range(tg, 10)]
-VRC = [p for p in VRC if sorted(race(p))[0] < sorted(race(p))[1]]
-VRC = random.Random(97).sample(VRC, len(VRC))			# 168 variants, ripple wins in 18 (N = 4, tFA < 1.5 tgate)
-LRC = "HEX3 HEX2 = N bits     HEX1 = tgate     HEX0 = tFA"
-numq(W, "ADDERRACE", "מרוץ המחברים", 4, VRC, lambda p: [[p[0] // 10, p[0] % 10, p[1], p[2]]], LRC,
-     [(["בתצוגה מספר הביטים, השהיית שער של 2 כניסות והשהיית מחבר מלא (בננו-שניות):", LRC,
+def _race_variants(seed, per):
+    r, out, cnt_ = random.Random(seed), [], [0, 0, 0]
+    while min(cnt_) < per:
+        p = (r.choice((4, 8, 16, 32)),) + tuple(r.randint(1, 9) for _ in range(6))
+        t = race(p)
+        w = t.index(min(t))
+        if sorted(t)[0] == sorted(t)[1] or cnt_[w] >= per or p in out:
+            continue
+        out.append(p)
+        cnt_[w] += 1
+    return out
+VRC = _race_variants(97, 66)					# 198 variants: ripple, CLA and prefix each fastest in 66
+LRC = "page 1 (SW9 down):  HEX3 = tpg   HEX2 = tpg_block   HEX1 = tAND_OR   HEX0 = tFA"
+LRCb = "page 2 (SW9 up):    HEX3 HEX2 = N     HEX1 = tpg_prefix   HEX0 = tXOR"
+numq(W, "ADDERRACE", "מרוץ המחברים", 4, VRC, lambda p: [[p[1], p[2], p[3], p[4]], [p[0] // 10, p[0] % 10, p[5], p[6]]],
+     "tpg tpg_block tAND_OR tFA / N tpg_prefix tXOR",
+     [(["בתצוגה שני דפים: ההשהיות של חלקי המחברים (בננו-שניות) ומספר הביטים:", LRC, LRCb,
         "מה ההשהיה של מחבר אדווה?", "t_ripple = N tFA"] + binl(9), lambda q, p: (race(p)[0], 0x1FF)),
-      (["מה ההשהיה של מחבר תחיליות?", LRC, "tPA = tpg + log2(N) tpg_prefix + tXOR     tpg = tXOR = tgate     tpg_prefix = 2 tgate"]
+      (["מה ההשהיה של מחבר תחיליות?", LRC, LRCb, "tPA = tpg + log2(N) tpg_prefix + tXOR"]
        + binl(8), lambda q, p: (race(p)[2], 0xFF)),
-      (["מה ההשהיה של מחבר הצצה קדימה עם בלוקים של 4 ביטים?", LRC,
-        "tCLA = tpg + tpg_block + (N/4 - 1) tAND_OR + 4 tFA     tpg = tgate     tpg_block = 6 tgate     tAND_OR = 2 tgate"]
+      (["מה ההשהיה של מחבר הצצה קדימה עם בלוקים של 4 ביטים?", LRC, LRCb,
+        "tCLA = tpg + tpg_block + (N/4 - 1) tAND_OR + 4 tFA"]
        + binl(8), lambda q, p: (race(p)[1], 0xFF)),
-      (["איזה מחבר הכי מהיר? (לפי שלוש ההשהיות שחישבתם)", LRC] + code(["ripple", "CLA", "prefix"]),
+      (["איזה מחבר הכי מהיר? (לפי שלוש ההשהיות שחישבתם)"] + code(["ripple", "CLA", "prefix"]),
        lambda q, p: (race(p).index(min(race(p))), 0x3))],
-     lambda p: "ripple %d CLA %d prefix %d" % race(p))
+     lambda p: "ripple %d CLA %d prefix %d" % race(p), pages2=True)
 
 # ================================================================ new questions: topic 3
 # a subtracter with a bug: no +1, or one bit of B not inverted
@@ -450,36 +501,45 @@ W.append(Q(id="MINMAX", name="MINMAX", title="משווה ובורר: מינימ�
            (["מה המספר המוסתר?", "A = SW9..SW6     y = LEDG3..0", "B = ?     SW3..SW0"], lambda q, p: (p[0], 0xF))]))
 
 # four instances of one less-than module: which wiring
-VLT = [(b, w) for b in range(1, 15) for w in range(4)]
+# 2026-12-08: S2 was a fixed mapping of the S1 answer; now LEDG1 shows another instance (another wiring), found on the board
+VLT = [(b, w, w2) for b in range(1, 15) for w in range(4) for w2 in range(4) if w2 != w]
 VLT = random.Random(99).sample(VLT, len(VLT))
 LTW = ["lt(A, B)", "lt(B, A)", "~lt(A, B)", "~lt(B, A)"]	# the wirings (p[1]), in the order of the step-1 relations
 LTN = ["lt(B, A)", "~lt(A, B)", "lt(A, B)", "~lt(B, A)"]	# the step-2 list (another order)
-def ltw(p, a):
-    b, w = p
+def ltw(p, a, w=None):
+    b = p[0]
+    w = p[1] if w is None else w
     return [int(a < b), int(b < a), int(not a < b), int(not b < a)][w]
 W.append(Q(id="LTWIRING", name="LTWIRING", title="ארבעה מופעים של משווה קטן-מ", inputs=[9, 8, 7, 6], flat=True,
-    outs=[("G", 0)] + hexd(2), hexes=[None, None, None, [9, 8, 7, 6]], variants=VLT,
-    tables=lambda p: [col(lambda a: ltw(p, a), 4)] + const(bitsof(p[0], 4), 4),
-    answer=lambda p: (LTN.index(LTW[p[1]]), 0x3), describe=lambda p: f"B = {p[0]}, LEDG0 = {LTW[p[1]]}",
-    B=["A = SW9..SW6 (HEX0)     B = HEX2     LEDG0     answer: SW3..SW0"], L=[], F=[],
+    outs=[("G", 0), ("G", 1)] + hexd(2), hexes=[None, None, None, [9, 8, 7, 6]], variants=VLT,
+    tables=lambda p: [col(lambda a: ltw(p, a), 4), col(lambda a: ltw(p, a, p[2]), 4)] + const(bitsof(p[0], 4), 4),
+    answer=lambda p: (LTN.index(LTW[p[2]]), 0x3), describe=lambda p: f"B = {p[0]}, LEDG0 = {LTW[p[1]]}, LEDG1 = {LTW[p[2]]}",
+    B=["A = SW9..SW6 (HEX0)     B = HEX2     LEDG1 LEDG0     answer: SW3..SW0"], L=[], F=[],
     steps=[(["בלוח מודול משווה (בלי סימן), והמספר השני מוצג בתצוגה:", "lt(x, y) = (x < y)",
-             "A = SW9..SW6     B = HEX2     LEDG0", "הנורה מחוברת למופע אחד של המודול, אולי עם מהפך. איזה יחס היא מראה?"]
+             "A = SW9..SW6     B = HEX2     LEDG0", "כל נורה מחוברת למופע אחר של המודול, אולי עם מהפך. איזה יחס מראה הנורה",
+             "LEDG0", "?"]
             + code(["A < B", "A > B", "A >= B", "A <= B"]), lambda q, p: (p[1], 0x3)),
-           (["איזה מופע מחובר לנורה?", "lt(x, y) = (x < y)"] + code(LTN), lambda q, p: (LTN.index(LTW[p[1]]), 0x3))]))
+           (["איזה מופע מחובר לנורה השנייה?", "lt(x, y) = (x < y)     LEDG1"] + code(LTN), lambda q, p: (LTN.index(LTW[p[2]]), 0x3))]))
 
 # ================================================================ easy questions from the lecture slides (start of each topic)
 def show_c(vals, n):				# per-student constant digits on the display (one list per digit)
     return [c for v in vals for c in const(bitsof(v, 4), n)]
 # topic 1, slide 5: the half adder; set the A B shown on HEX1 HEX0, read Cout and S
+# 2026-12-08: was one row (4 variants, 3 answers); now two different rows, both outputs on 4 switches (12 variants)
+def ha_o(r):					# r = A B -> Cout S
+    return (((r >> 1) & r & 1) << 1) | (((r >> 1) ^ r) & 1)
+VHT = [(r1, r2) for r1 in range(4) for r2 in range(4) if r1 != r2]
 W.append(Q(id="HATABLE", name="HATABLE", title="חצי המחבר מהשקף", inputs=[9, 8], flat=True,
-    outs=[("G", 1), ("G", 0)] + hexd(1) + hexd(0), hexes=[[9], [8], None, None], variants=[(a, b) for a in range(2) for b in range(2)],
-    tables=lambda p: [[(r >> 1) & r & 1 for r in range(4)], [((r >> 1) ^ r) & 1 for r in range(4)]] + show_c(p, 2),
-    answer=lambda p: (((p[0] & p[1]) << 1) | (p[0] ^ p[1]), 0x3), describe=lambda p: f"row A B = {p[0]}{p[1]}",
-    B=["A = SW9 (HEX3)     B = SW8 (HEX2)     row = HEX1 HEX0     Cout = LEDG1     S = LEDG0     answer: SW1 SW0"], L=[], F=[],
+    outs=[("G", 1), ("G", 0)] + hexd(3) + hexd(2) + hexd(1) + hexd(0), hexes=[None, None, None, None], variants=VHT,
+    tables=lambda p: [[(r >> 1) & r & 1 for r in range(4)], [((r >> 1) ^ r) & 1 for r in range(4)]]
+                     + show_c([p[0] >> 1, p[0] & 1, p[1] >> 1, p[1] & 1], 2),
+    answer=lambda p: ((ha_o(p[0]) << 2) | ha_o(p[1]), 0xF), describe=lambda p: f"rows A B = {p[0]:02b}, {p[1]:02b}",
+    B=["A = SW9     B = SW8     row 1 = HEX3 HEX2     row 2 = HEX1 HEX0     Cout = LEDG1     S = LEDG0     answer: SW3..SW0"], L=[], F=[],
     steps=[(["בשקף 5: חצי מחבר. בלוח בדיוק המעגל של השקף.", "S = A ^ B     Cout = AB",
-             "A = SW9 (HEX3)     B = SW8 (HEX2)     Cout = LEDG1     S = LEDG0",
-             "שימו בכניסות את השורה שמוצגת בתצוגה:", "HEX1 = A     HEX0 = B", "מה היציאות?", "SW1 = Cout     SW0 = S"],
-            lambda q, p: (((p[0] & p[1]) << 1) | (p[0] ^ p[1]), 0x3))]))
+             "A = SW9     B = SW8     Cout = LEDG1     S = LEDG0",
+             "בתצוגה שתי שורות של טבלת האמת:", "row 1:  HEX3 = A   HEX2 = B     row 2:  HEX1 = A   HEX0 = B",
+             "שימו בכניסות כל שורה בתורה. מה היציאות?", "SW3 = Cout   SW2 = S  (row 1)     SW1 = Cout   SW0 = S  (row 2)"],
+            lambda q, p: ((ha_o(p[0]) << 2) | ha_o(p[1]), 0xF))]))
 
 # topic 1, slide 5: the full adder; set the A B Cin shown on HEX3 HEX2 HEX1, read Cout and S
 def fa_cs(p):
@@ -588,39 +648,50 @@ W.append(Q(id="MUX2W4", name="MUX2W4", title="הבורר עם הפרמטר מה�
 
 # ================================================================ more easy questions from the lecture slides
 # topic 1, slide 5: the half adder; the display shows an output pair Cout S - how many input rows give it
+# 2026-12-08: was one pair Cout S (4 variants, and Cout S = 11 cannot happen in a half adder); now two different pairs
+# out of 00, 01, 10 (6 variants - the most this idea allows: a half adder has only 3 output pairs)
+HAN = [1, 2, 1]					# how many rows give Cout S = 00, 01, 10
+VHR = [(x, y) for x in range(3) for y in range(3) if x != y]
 W.append(Q(id="HAROWS", name="HAROWS", title="חצי המחבר: כמה שורות", inputs=[9, 8], flat=True,
-    outs=[("G", 1), ("G", 0)] + hexd(1) + hexd(0), hexes=[[9], [8], None, None], variants=[(c, s) for c in range(2) for s in range(2)],
-    tables=lambda p: [[(r >> 1) & r & 1 for r in range(4)], [((r >> 1) ^ r) & 1 for r in range(4)]] + show_c(p, 2),
-    answer=lambda p: ([1, 2, 1, 0][2 * p[0] + p[1]], 0x3), describe=lambda p: f"Cout S = {p[0]}{p[1]}",
-    B=["A = SW9 (HEX3)     B = SW8 (HEX2)     Cout = LEDG1     S = LEDG0     HEX1 HEX0 = the outputs     answer: SW1 SW0"], L=[], F=[],
+    outs=[("G", 1), ("G", 0)] + hexd(3) + hexd(2) + hexd(1) + hexd(0), hexes=[None, None, None, None], variants=VHR,
+    tables=lambda p: [[(r >> 1) & r & 1 for r in range(4)], [((r >> 1) ^ r) & 1 for r in range(4)]]
+                     + show_c([p[0] >> 1, p[0] & 1, p[1] >> 1, p[1] & 1], 2),
+    answer=lambda p: ((HAN[p[0]] << 2) | HAN[p[1]], 0xF), describe=lambda p: f"Cout S = {p[0]:02b}, {p[1]:02b}",
+    B=["A = SW9     B = SW8     Cout = LEDG1     S = LEDG0     pair 1 = HEX3 HEX2     pair 2 = HEX1 HEX0     answer: SW3..SW0"], L=[], F=[],
     steps=[(["בשקף 5: חצי מחבר. בלוח בדיוק המעגל של השקף.", "S = A ^ B     Cout = AB",
-             "A = SW9 (HEX3)     B = SW8 (HEX2)     Cout = LEDG1     S = LEDG0",
-             "בתצוגה זוג יציאות:", "HEX1 = Cout     HEX0 = S",
-             "נסו את ארבע השורות. בכמה שורות היציאות בדיוק כמו בתצוגה?", "0 = all down"] + cnt(3),
-            lambda q, p: ([1, 2, 1, 0][2 * p[0] + p[1]], 0x3))]))
+             "A = SW9     B = SW8     Cout = LEDG1     S = LEDG0",
+             "בתצוגה שני זוגות של יציאות:", "pair 1:  HEX3 = Cout   HEX2 = S     pair 2:  HEX1 = Cout   HEX0 = S",
+             "נסו את ארבע השורות. בכמה שורות היציאות בדיוק כמו כל זוג?",
+             "SW3 SW2 = rows that give pair 1     SW1 SW0 = rows that give pair 2"],
+            lambda q, p: ((HAN[p[0]] << 2) | HAN[p[1]], 0xF))]))
 # topic 1, slide 5: the full adder counts the 1 inputs; the display shows how many inputs to raise
+# 2026-12-08: was one count (4 variants); now two different counts, both outputs on 4 switches (12 variants)
+VFK = [(x, y) for x in range(4) for y in range(4) if x != y]
 W.append(Q(id="FACOUNT", name="FACOUNT", title="המחבר המלא סופר אחדות", inputs=[9, 8, 7], flat=True,
-    outs=[("G", 1), ("G", 0)] + hexd(0), hexes=[[9], [8], [7], None], variants=[0, 1, 2, 3],
-    tables=lambda k: [col(lambda r: fa_out(1, r), 3), col(lambda r: fa_out(0, r), 3)] + show_c([k], 3),
-    answer=lambda k: (k, 0x3), describe=lambda k: f"{k} ones",
-    B=["A = SW9 (HEX3)     B = SW8 (HEX2)     Cin = SW7 (HEX1)     HEX0 = how many ones     Cout = LEDG1     S = LEDG0     answer: SW1 SW0"], L=[], F=[],
+    outs=[("G", 1), ("G", 0)] + hexd(1) + hexd(0), hexes=[None, None, None, None], variants=VFK,
+    tables=lambda p: [col(lambda r: fa_out(1, r), 3), col(lambda r: fa_out(0, r), 3)] + show_c(list(p), 3),
+    answer=lambda p: ((p[0] << 2) | p[1], 0xF), describe=lambda p: f"{p[0]} ones, then {p[1]} ones",
+    B=["A = SW9     B = SW8     Cin = SW7     HEX1 HEX0 = how many ones     Cout = LEDG1     S = LEDG0     answer: SW3..SW0"], L=[], F=[],
     steps=[(["בשקף 5: מחבר מלא. בלוח בדיוק המעגל של השקף.", "S = A ^ B ^ Cin     Cout = AB + ACin + BCin",
-             "A = SW9 (HEX3)     B = SW8 (HEX2)     Cin = SW7 (HEX1)     Cout = LEDG1     S = LEDG0",
-             "הרימו בדיוק כמה כניסות כמו המספר שבתצוגה (אילו שתרצו):", "HEX0 = how many inputs are 1",
-             "מה היציאות?", "SW1 = Cout     SW0 = S"], lambda q, k: (k, 0x3))]))
+             "A = SW9     B = SW8     Cin = SW7     Cout = LEDG1     S = LEDG0",
+             "בתצוגה שני מספרים. בכל פעם הרימו בדיוק כמה כניסות כמו המספר (אילו שתרצו):",
+             "HEX1 = how many inputs are 1 (first)     HEX0 = how many inputs are 1 (second)",
+             "מה היציאות בכל פעם?", "SW3 = Cout   SW2 = S  (HEX1)     SW1 = Cout   SW0 = S  (HEX0)"],
+            lambda q, p: ((p[0] << 2) | p[1], 0xF))]))
 # topic 1, slide 8: the ripple chain with its carry in; the A shown on HEX3, B on HEX2
 VRC1 = random.Random(85).sample([(a, b) for a in range(16) for b in range(16)], 100)
 LRC1 = "A = SW9..SW6 (HEX0)     Cin = SW5 (HEX1)     B = HEX2     S = LEDG3..LEDG0     Cout = LEDG4"
 W.append(Q(id="RIPPLECIN", name="RIPPLECIN", small=True, title="נשא הכניסה של שרשרת האדווה", inputs=[9, 8, 7, 6, 5], flat=True,
     outs=[("G", i) for i in range(5)] + hexd(3) + hexd(2), hexes=[None, None, [5], [9, 8, 7, 6]], variants=VRC1,
     tables=lambda p: [col(lambda r: (((r >> 1) + p[1] + (r & 1)) >> k) & 1, 5) for k in range(5)] + show_c(p, 5),
-    answer=lambda p: (p[0] + p[1] + 1, 0x1F), describe=lambda p: f"{p[0]} + {p[1]} + Cin",
+    answer=lambda p: (15 - p[1], 0xF), describe=lambda p: f"{p[0]} + {p[1]} + Cin; with Cin = 1 the smallest A with Cout is {15 - p[1]}",
     B=[LRC1 + "     HEX3 = the A to set     answer: SW4..SW0"], L=[], F=[],
     steps=[(["בשקף 8: מחבר אדווה, שרשרת של מחברים מלאים. בלוח שרשרת של 4 מהם, עם נשא כניסה.", "S = A + B + Cin", LRC1,
              "שימו במתגים את המספר שמוצג ב-", "HEX3", "ונשא כניסה 0. מה היציאות?", "SW4 = Cout     SW3..SW0 = S3..S0"],
             lambda q, p: (p[0] + p[1], 0x1F)),
-           (["עכשיו הרימו את נשא הכניסה:", "Cin = SW5 = 1", LRC1, "מה היציאות עכשיו?", "SW4 = Cout     SW3..SW0 = S3..S0"],
-            lambda q, p: (p[0] + p[1] + 1, 0x1F))]))
+           (["עכשיו הרימו את נשא הכניסה, ושנו את המספר שעל המתגים:", "Cin = SW5 = 1", LRC1,
+             "מה המספר הקטן ביותר על המתגים שמדליק את הנשא?", "SW3..SW0 = the smallest A with Cout = 1"],
+            lambda q, p: (15 - p[1], 0xF))]))
 # topic 1, slide 8: the carry out of every full adder in the chain
 def carries(a, b, c=0):
     return sum((((a & ((2 << i) - 1)) + (b & ((2 << i) - 1)) + c) >> (i + 1) & 1) << i for i in range(4))
@@ -636,15 +707,24 @@ W.append(Q(id="RIPPLEC", name="RIPPLEC", title="הנשא עובר בשרשרת",
              "מה הנשאים שיוצאים מהמחברים המלאים?", "SW3..SW0 = C3..C0"], lambda q, p: (carries(*p), 0xF))]))
 
 # topic 2, slide 11: one column's G and P; set the Ai Bi shown on HEX1 HEX0
-W.append(Q(id="GPROW", name="GPROW", title="מייצר ומעביר של עמודה מהשקף", inputs=[9, 8], flat=True,
-    outs=[("G", 1), ("G", 0)] + hexd(1) + hexd(0), hexes=[[9], [8], None, None], variants=[(a, b) for a in range(2) for b in range(2)],
-    tables=lambda p: [[(r >> 1) & r & 1 for r in range(4)], [((r >> 1) | r) & 1 for r in range(4)]] + show_c(p, 2),
-    answer=lambda p: (((p[0] & p[1]) << 1) | (p[0] | p[1]), 0x3), describe=lambda p: f"Ai Bi = {p[0]}{p[1]}",
-    B=["Ai = SW9 (HEX3)     Bi = SW8 (HEX2)     row = HEX1 HEX0     Gi = LEDG1     Pi = LEDG0     answer: SW1 SW0"], L=[], F=[],
-    steps=[(["בשקף 11: אותות מייצר ומעביר של עמודה אחת. בלוח המעגל של השקף.", "Gi = Ai Bi     Pi = Ai + Bi",
-             "Ai = SW9 (HEX3)     Bi = SW8 (HEX2)     Gi = LEDG1     Pi = LEDG0",
-             "שימו בכניסות את הערכים שמוצגים בתצוגה:", "HEX1 = Ai     HEX0 = Bi", "מה האותות?", "SW1 = Gi     SW0 = Pi"],
-            lambda q, p: (((p[0] & p[1]) << 1) | (p[0] | p[1]), 0x3))]))
+# 2026-12-08: was Ai Bi only (4 variants, 3 answers); now the row Ai Bi C(i-1) and the carry out Ci of slide 11 too
+def gpc(r):					# r = Ai Bi C(i-1) -> Ci Gi Pi
+    a, b, c = (r >> 2) & 1, (r >> 1) & 1, r & 1
+    g, p_ = a & b, a | b
+    return ((g | (p_ & c)) << 2) | (g << 1) | p_
+W.append(Q(id="GPROW", name="GPROW", title="מייצר ומעביר של עמודה מהשקף", inputs=[9, 8, 7], flat=True,
+    outs=[("G", 2), ("G", 1), ("G", 0)] + hexd(3) + hexd(2) + hexd(1), hexes=[None, None, None, None],
+    variants=list(itertools.product(range(2), repeat=3)),
+    tables=lambda p: [col(lambda r: (gpc(r) >> k) & 1, 3) for k in (2, 1, 0)] + show_c(p, 3),
+    answer=lambda p: (gpc((p[0] << 2) | (p[1] << 1) | p[2]), 0x7), describe=lambda p: f"Ai Bi C(i-1) = {p[0]}{p[1]}{p[2]}",
+    B=["Ai = SW9     Bi = SW8     C(i-1) = SW7     row = HEX3 HEX2 HEX1     Ci = LEDG2     Gi = LEDG1     Pi = LEDG0     answer: SW2 SW1 SW0"],
+    L=[], F=[],
+    steps=[(["בשקף 11: אותות מייצר ומעביר של עמודה אחת, והנשא שיוצא ממנה. בלוח המעגל של השקף.",
+             "Gi = Ai Bi     Pi = Ai + Bi     Ci = Gi + Pi C(i-1)",
+             "Ai = SW9     Bi = SW8     C(i-1) = SW7     Ci = LEDG2     Gi = LEDG1     Pi = LEDG0",
+             "שימו בכניסות את הערכים שמוצגים בתצוגה:", "HEX3 = Ai     HEX2 = Bi     HEX1 = C(i-1)", "מה האותות?",
+             "SW2 = Ci     SW1 = Gi     SW0 = Pi"],
+            lambda q, p: (gpc((p[0] << 2) | (p[1] << 1) | p[2]), 0x7))]))
 # topic 2, slide 18: the block carry out C3 = G3:0 + P3:0 Cin; A shown on HEX3, B on HEX2
 VBC = random.Random(87).sample([(a, b) for a in range(16) for b in range(16)], 100)
 LBC = "A = SW9..SW6 (HEX0)     Cin = SW5 (HEX1)     B = HEX2     C3 = LEDG0"
@@ -730,18 +810,18 @@ ORDER = ["HATABLE", "FATABLE", "RIPPLE4", "HAROWS", "FACOUNT", "RIPPLECIN", "RIP
          "SUBNOTB", "EQXNOR", "MUX2W4", "SUBCIN", "EQCOUNT", "SLTSIGN", "SUBTRACTER", "NOBORROW", "SUBBUG", "EQBUG", "COMPARE3", "MINMAX", "LTWIRING", "SIGNEDCMP", "SLT", "WIDTH",
          "MUXPARAM"]
 TOPICS = [(40, "מחברים: חצי, מלא ואדווה", 15), (40, "הצצה קדימה ותחיליות", 18), (40, "מחסרים, משווים ופרמטרים", 17)]
-DESC = {"HAROWS": "חצי המחבר מהשקף: כמה שורות נותנות את היציאות שבתצוגה",
-        "FACOUNT": "המחבר המלא מהשקף סופר אחדות",
-        "RIPPLECIN": "שרשרת האדווה מהשקף: עם נשא כניסה 0 ו-1",
+DESC = {"HAROWS": "חצי המחבר מהשקף: כמה שורות נותנות כל זוג יציאות שבתצוגה",
+        "FACOUNT": "המחבר המלא מהשקף סופר אחדות: שני מספרים",
+        "RIPPLECIN": "שרשרת האדווה מהשקף: עם נשא כניסה 0 ו-1, ומתי יש נשא",
         "RIPPLEC": "שרשרת האדווה מהשקף: הנשא מכל מחבר מלא",
-        "GPROW": "מייצר ומעביר של עמודה מהשקף: השורה שבתצוגה",
+        "GPROW": "מייצר, מעביר ונשא של עמודה מהשקף: השורה שבתצוגה",
         "BLOCKCIN": "הנשא שיוצא מהבלוק מהשקף: עם נשא כניסה 0 ו-1",
         "CLACHAIN": "שרשרת הבלוקים מהשקף: הנשאים בין הבלוקים",
         "PREFIXCIN": "מחבר התחיליות מהשקף: נשא הכניסה הוא עמודה מינוס 1",
         "SUBCIN": "המחסר מהשקף: ה-1 בנשא הכניסה",
         "EQCOUNT": "משווה השוויון מהשקף: כמה ביטים שווים",
         "SLTSIGN": "קטן-מ מהשקף: ההפרש וביט הסימן",
-        "HATABLE": "חצי המחבר מהשקף: השורה שבתצוגה",
+        "HATABLE": "חצי המחבר מהשקף: שתי השורות שבתצוגה",
         "FATABLE": "המחבר המלא מהשקף: השורה שבתצוגה",
         "RIPPLE4": "שרשרת האדווה מהשקף: הסכום והנשא",
         "GPCOLUMNS": "מעביר ומייצר של כל עמודה מהשקף, מספר מוסתר",
@@ -768,8 +848,8 @@ DESC = {"HAROWS": "חצי המחבר מהשקף: כמה שורות נותנות 
         "COMPARE3": "משווה עם שלוש יציאות: איזו נורה, ומה המספר",
         "SIGNEDCMP": "השוואה עם סימן או בלי",
         "SLT": "קטן-מ עם סימן: האם יש באג גלישה",
-        "WIDTH": "מחבר עם פרמטר: איזה רוחב",
-        "MUXPARAM": "בורר עם פרמטר: איזו כניסה, איזה רוחב",
+        "WIDTH": "שני מופעים של מחבר: איזה רוחב לכל אחד",
+        "MUXPARAM": "שני מופעים של בורר: איזו כניסה, איזה רוחב לכל אחד",
         "FACIN": "מחבר מלא עם נשא כניסה קבוע מוסתר",
         "INVERTEDIN": "מחבר מלא עם מהפך מוסתר באחת הכניסות",
         "OVERFLOW": "גלישה בחיבור עם סימן: מה המספר המוסתר",
@@ -779,7 +859,7 @@ DESC = {"HAROWS": "חצי המחבר מהשקף: כמה שורות נותנות 
         "ADDERRACE": "מרוץ המחברים: אדווה, הצצה קדימה ותחיליות",
         "SUBBUG": "מחסר עם באג: איזה",
         "MINMAX": "משווה ובורר: מינימום או מקסימום, ומה המספר",
-        "LTWIRING": "ארבעה מופעים של משווה קטן-מ: איזה מחובר"}
+        "LTWIRING": "ארבעה מופעים של משווה קטן-מ: איזה מחובר לכל נורה"}
 W = C.order(W, ORDER)
 if __name__ == "__main__":
     C.main(W, TOPICS, DESC, "מחברים, משווים ומודולים עם פרמטר - מהקל אל הקשה, ואי אפשר בלי הלוח")
