@@ -125,3 +125,14 @@ SLIDES = {
     "SUBBUG": ("מחסר", "36"), "MINMAX": ("משווים; מודולים", "37-38, 40"), "LTWIRING": ("משווים", "37-38"),
 }
 NOT_COVERED = [("1-4, 7, 10, 27, 35, 39", "שקפי כותרת ונושאים")]
+
+# 2026-12-15: the template versions (tpl_w9*.py) - their objective, each step's hint and the slides, written by mk_guide_w9.py
+import json as _json, os as _os
+_p = "C:/DE10/solutions/week9/class_exercise/explain_tpl_w9.json"
+if _os.path.exists(_p):
+    _t = _json.load(open(_p, encoding="utf-8"))
+    TEACH.update(_t["TEACH"])
+    EXPLAIN.update(_t["EXPLAIN"])
+    for _n, _s in _t["SLIDES"].items():
+        SLIDES[_n] = (SLIDES.get(_n, ("השוואה עם סימן", ""))[0], _s)
+NOT_COVERED = [("1-4, 7, 10, 27, 35", "שקפי כותרת ונושאים")]

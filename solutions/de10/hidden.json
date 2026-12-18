@@ -86,17 +86,17 @@
  },
  "9": {
   "hide": [
-   "Q18",
-   "Q22",
-   "Q30",
-   "Q31",
+   "Q17",
    "Q32",
    "Q36",
-   "Q47",
+   "Q37",
    "Q49",
    "Q50"
   ],
-  "why": "prefix adders not in the videos (Q18 Q22 Q30-32); SV parametric modules (Q36 Q49 Q50); Q47 hint fails. Q13/Q42 ambiguous variants filtered in gen_w9 + recompiled 2026-11-14"
+  "move": {
+   "Q15": 3
+  },
+  "why": "2026-12-15 template rewrite (lecturer's model question): merged into another question - Q17 -> Q25, Q32 -> Q33, Q37 -> Q34; parameterized modules are not in the week 9 deck and SV was dropped (Q36 Q49 Q50). Prefix adders (Q18 Q22 Q30 Q31) are back: the deck covers them (slides 28-31). Q15 (overflow, slide 38) is shown in topic 3, next to Q51 (carry vs overflow)."
  },
  "10": {
   "hide": [

@@ -811,9 +811,9 @@ ORDER = ["HATABLE", "FATABLE", "RIPPLE4", "HAROWS", "FACOUNT", "RIPPLECIN", "RIP
          "GPCOLUMNS", "BLOCK4", "BLACKCELL", "GPROW", "BLOCKCIN", "CLACHAIN", "PREFIXCIN", "GENKILL", "GENPROP", "BLOCKGP", "BLOCKHIDDEN", "CARRIES", "PBUG", "CLADELAY", "PREFIXCELL", "PREFIXTREE",
          "PREFIXDELAY", "ADDERRACE",
          "SUBNOTB", "EQXNOR", "MUX2W4", "SUBCIN", "EQCOUNT", "SLTSIGN", "SUBTRACTER", "NOBORROW", "SUBBUG", "EQBUG", "COMPARE3", "MINMAX", "LTWIRING", "SIGNEDCMP", "SLT", "WIDTH",
-         "MUXPARAM"]
-TOPICS = [(40, "מחברים: חצי, מלא ואדווה", 15), (40, "הצצה קדימה ותחיליות", 18), (40, "מחסרים, משווים ופרמטרים", 17)]
-DESC = {"HAROWS": "חצי המחבר מהשקף: כמה שורות נותנות כל זוג יציאות שבתצוגה",
+         "MUXPARAM", "CARRYOVF"]
+TOPICS = [(40, "מחברים: חצי, מלא ואדווה", 15), (40, "הצצה קדימה ותחיליות", 18), (40, "מחסרים ומשווים", 18)]
+DESC = {"CARRYOVF": "נשא מול גלישה באותו חיבור","HAROWS": "חצי המחבר מהשקף: כמה שורות נותנות כל זוג יציאות שבתצוגה",
         "FACOUNT": "המחבר המלא מהשקף סופר אחדות: שני מספרים",
         "RIPPLECIN": "שרשרת האדווה מהשקף: עם נשא כניסה 0 ו-1, ומתי יש נשא",
         "RIPPLEC": "שרשרת האדווה מהשקף: הנשא מכל מחבר מלא",
@@ -863,6 +863,31 @@ DESC = {"HAROWS": "חצי המחבר מהשקף: כמה שורות נותנות 
         "SUBBUG": "מחסר עם באג: איזה",
         "MINMAX": "משווה ובורר: מינימום או מקסימום, ומה המספר",
         "LTWIRING": "ארבעה מופעים של משווה קטן-מ: איזה מחובר לכל נורה"}
+# 2026-12-15: the questions in the lecturer's template (tpl_w9*.py) replace the old ones of the same name
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import importlib, tpl_w9
+_QS = list(tpl_w9.QS)
+for _part in os.environ.get("W9_PARTS", "a,b,c").split(","):	# the parts tpl_w9_a/b/c.py (W9_PARTS=a: only part a)
+    if _part and os.path.exists(f"{os.path.dirname(os.path.abspath(__file__))}/tpl_w9_{_part}.py"):
+        _QS += importlib.import_module(f"tpl_w9_{_part}").QS
+_NEW = {q.name: q for q in _QS}
+assert len(_NEW) == len(_QS), "a template question is defined twice"
+W = [_NEW.pop(q.name, q) for q in W] + list(_NEW.values())
+DESC.update({		# 2026-12-15: the template versions
+    "HATABLE": "חצי המחבר מהשקף: הסכום והנשא של השורה שבתצוגה", "FATABLE": "המחבר המלא מהשקף: הסכום והנשא של השורה שבתצוגה",
+    "RIPPLE4": "שרשרת האדווה מהשקף: הסכום והנשא", "HAROWS": "חצי המחבר מהשקף: כמה שורות נותנות כל זוג יציאות",
+    "FACOUNT": "המחבר המלא מהשקף: כמה שורות נותנות זוג יציאות, ומה השורה הקטנה", "RIPPLECIN": "שרשרת האדווה: ה-A הקטן ביותר שנותן נשא",
+    "RIPPLEC": "שרשרת האדווה מהשקף: הנשא מכל מחבר מלא", "HALFADD": "חצי מחבר: איזו נורה הסכום ואיזו הנשא",
+    "RIPPLE": "מחבר אדווה עם מספר מוסתר: רק נורת הנשא", "RIPPLEDELAY": "השהיה של מחבר אדווה",
+    "OVERFLOW": "גלישה בחיבור עם סימן: מה המספר המוסתר", "BLACKCELL": "התא השחור מהשקף: מייצר ומעביר של הבלוק",
+    "GPROW": "מייצר, מעביר ונשא של עמודה", "BLOCKCIN": "הנשא שיוצא מהבלוק: עם נשא כניסה 0 ו-1",
+    "PREFIXCIN": "מחבר התחיליות: נשא הכניסה הוא עמודה מינוס 1, והסכום", "GENKILL": "עמודה אחת: איזו נורה המייצר ואיזו המעביר",
+    "CLADELAY": "השהיה של מחבר הצצה קדימה", "PREFIXCELL": "תא של מחבר תחיליות: איזו נורה, שחור או אפור",
+    "PREFIXTREE": "עץ התחיליות: מייצר ומעביר של זוגות ושל הבלוק", "ADDERRACE": "מרוץ המחברים: השהיות, מי מנצח, ומה המחיר",
+    "SUBNOTB": "המחסר מהשקף: המהפכים, החיבור והתוצאה", "EQXNOR": "משווה השוויון מהשקף: מה המספר המוסתר",
+    "EQCOUNT": "משווה השוויון מהשקף: כמה ביטים שווים", "SLTSIGN": "קטן-מ מהשקף: ההפרש וביט הסימן",
+})
 W = C.order(W, ORDER)
 if __name__ == "__main__":
-    C.main(W, TOPICS, DESC, "מחברים, משווים ומודולים עם פרמטר - מהקל אל הקשה, ואי אפשר בלי הלוח")
+    C.main(W, TOPICS, DESC, "מחברים, מחסרים ומשווים - מחשבים בעצמכם, והלוח רק בודק")
