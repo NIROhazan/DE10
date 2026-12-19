@@ -733,7 +733,7 @@ W.append(Q(id="DIVTVEX", name="DIVTVEX", title="בדיקת המחלק עם וק�
            (["הבודק משווה את", "Q", "ואת", "R", "לערכים הצפויים.", LDT, LDT2, "האם הבדיקה עוברת?"] + UP0("עוברת", "שגיאה"),
             lambda q, p: (1 - p[2], 0x1))]))
 
-ORDER = ["ALUEX", "FLAGEX", "SLTEX", "ADDCEX", "OVFEX", "CMPEX", "XOREX",
+ORDER = ["ALUEX", "ADDCEX", "FLAGEX", "OVFEX", "SLTEX", "CMPEX", "XOREX",	# 2026-12-18: Q02..Q05 reordered (Itay Meny)
          "ALUCODES", "ALUHIDDEN", "ZEROAND", "FLAGLEDS", "CARRYC", "OVERFLOWV", "OVFSUB", "CMPFLAGS", "FLAGFORM", "SLTFIX",
          "SHIFTEX", "MULEX", "DIVEX", "ROTEX", "SHMULEX", "SRAEX", "MULPPEX",
          "SHIFTKIND", "SHIFTSEQ", "SHIFTMUL", "SHIFTDIV", "SRADIV", "SLLNEG", "SHIFTBUG",
@@ -791,6 +791,40 @@ DESC = {"ALUEX": "ה-ALU של השקופית: חיבור, OR וחיסור",
         "REMHIDDEN": "מחלק מוסתר שמראה רק שארית",
         "TBTIME": "בודק פשוט: הכניסות והיציאה בזמן נתון",
         "TBCOMPARE": "שעון הבודק: מתי נכנס ומתי נבדק וקטור"}
+# 2026-12-18: the questions in the lecturer's template (tpl_w10_a/b.py) replace the old ones of the same name (their LEDs
+# showed the answer). W10_PARTS=a: only part a.
+import os, importlib
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+_QS = []
+for _part in os.environ.get("W10_PARTS", "a,b,c,d").split(","):
+    if _part and os.path.exists(f"{os.path.dirname(os.path.abspath(__file__))}/tpl_w10_{_part}.py"):
+        _QS += importlib.import_module(f"tpl_w10_{_part}").QS
+_NEW = {q.name: q for q in _QS}
+assert len(_NEW) == len(_QS), "a template question is defined twice"
+assert all(n in ORDER for n in _NEW), "a template question is not in ORDER"
+W = [_NEW.pop(q.name, q) for q in W] + list(_NEW.values())
+DESC.update({		# 2026-12-18: the template versions
+    "ALUEX": "ה-ALU מהשקף: חיבור, OR וחיסור לפי אות הבקרה שבתצוגה", "ADDCEX": "המחבר שבתוך ה-ALU בחיסור: ~B והסכום",
+    "FLAGEX": "הדגלים N, Z, C מהשקף, בלי נורות", "OVFEX": "דגל הגלישה V בחיבור ובחיסור, בלי נורות",
+    "SLTEX": "ה-ALU עם SLT: החיסור ותוצאת ההשוואה", "CMPEX": "השוואה עם סימן ובלי סימן מהדגלים של A-B",
+    "XOREX": "פעולת XOR, ו-XOR עם 1111", "OVERFLOWV": "גלישה בחיבור: מספר מוסתר מנורת V, ואז 0111 + B",
+    "SHIFTEX": "ההזזות מהשקף: >>, >>> ו-<<", "MULEX": "המכפל מהשקף: מכפלות חלקיות והמכפלה",
+    "DIVEX": "המחלק מהשקף: מנה ושארית", "ROTEX": "המסובב מהשקף: ROR ו-ROL",
+    "SHMULEX": "הזזה שמאלה ככפל ב-8 ביטים", "SRAEX": "הזזה אריתמטית ולוגית ימינה של מספר שלילי",
+    "MULPPEX": "מכפלות חלקיות כש-B הוא 2 ביטים",
+    # 2026-12-19: topic 1 and 2 investigate/compute questions in the template (tpl_w10_c/d.py)
+    "ALUCODES": "הקודים המעורבבים של ALU של 2 ביטים: AND, OR, חיבור", "ALUHIDDEN": "ALU עם פעולה ומספר מוסתרים: הפעולה, ואז B",
+    "ZEROAND": "דגל האפס של AND עם מסכה מוסתרת: המסכה, ואז כמה A נותנים Z", "FLAGLEDS": "דגלי N Z C V בנורות בסדר מוסתר: Z, N, ואז B",
+    "CARRYC": "דגל הנשא בחיסור: B מוסתר, ואז כמה A נותנים נשא", "OVFSUB": "גלישה בחיסור: B מוסתר עם סימן, ואז כמה A גולשים",
+    "CMPFLAGS": "השוואות משולבות (<=, >) מהדגלים בלבד", "SLTFIX": "SLT עם תיקון הגלישה או בלי, ואז B המוסתר",
+    "SHIFTKIND": "מזיז מוסתר: הסוג ואז כמה מקומות", "SHIFTSEQ": "אוגר מזיז: הסוג, ערך אחרי 2 עליות שעון, מתי נעצר",
+    "SHIFTMUL": "כפל בחזקה של 2 כהזזה: כמה מקומות, ואז המכפלה", "SHIFTDIV": "חילוק שלם בהזזה ימינה: A בבינארי, ואז A >> N",
+    "SRADIV": "מספר שלילי במשלים ל-2, ואז >>>", "SLLNEG": "הזזה שמאלה של שלילי ב-5 ביטים, ומתי זה כבר לא כפל",
+    "SHIFTBUG": "מזיז עם יציאה תקועה: כיוון, איזו יציאה, איזה ערך", "PARTIAL": "מכפלה חלקית PP2 ואז המכפלה",
+    "MULTHIDDEN": "מכפל עם B מוסתר, ואז 15 x B", "ARRAYBUG": "מכפל מערך עם שורה שבורה: איזו שורה ואיך",
+    "DIVIDE": "A מהמנה, השארית והמחלק; השארית הגדולה האפשרית", "REMHIDDEN": "מחלק מוסתר מהשארית, ואז 15 / B",
+    "DIVSTEP": "האלגוריתם של המחלק סיבוב אחרי סיבוב", "DIVARRAY": "גודל מחלק מערך N על N, וביטי המכפלה",
+})
 W = C.order(W, ORDER)
 if __name__ == "__main__":
     C.main(W, TOPICS, DESC, "ALU, הזזות, כפל, חילוק ובודקים - מהקל אל הקשה, ואי אפשר בלי הלוח")

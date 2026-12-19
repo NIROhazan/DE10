@@ -133,3 +133,13 @@ SLIDES = {
     "TBCOMPARE": ("שעון הבודק", "34-35"),
 }
 NOT_COVERED = [("1, 18, 29", "שקפי כותרת")]
+
+# 2026-12-18: the template versions (tpl_w10_a/b.py) - their objective, each step's hint and the slides, written by mk_guide_w10.py
+import json as _json, os as _os
+_p = "C:/DE10/solutions/week10/class_exercise/explain_tpl_w10.json"
+if _os.path.exists(_p):
+    _t = _json.load(open(_p, encoding="utf-8"))
+    TEACH.update(_t["TEACH"])
+    EXPLAIN.update(_t["EXPLAIN"])
+    for _n, _s in _t["SLIDES"].items():
+        SLIDES[_n] = (SLIDES.get(_n, ("ALU", ""))[0], _s)
